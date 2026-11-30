@@ -1,0 +1,34 @@
+cff-version: 1.2.0
+message: "If you use this repository, please cite the paper given under preferred-citation."
+type: software
+title: "QC4SI: Quantum Computing for Earth Observation and Climate Modeling, a reading list and a benchmark on unseen data"
+abstract: >-
+  A curated reading list of the fundamental works on quantum computing for Earth observation and
+  for weather and climate modeling, and a benchmark suite that implements the method papers on the
+  list numerically and tests each on data it has not seen, beside classical models on the same
+  inputs. All quantum circuits are simulated exactly, and annealing formulations are solved by
+  simulated annealing.
+authors:
+  - family-names: Otgonbaatar
+    given-names: Soronzonbold
+repository-code: "https://github.com/sozoluffy/QC4SI"
+url: "https://github.com/sozoluffy/QC4SI"
+license: CC-BY-NC-4.0
+keywords:
+  - quantum machine learning
+  - Earth observation
+  - remote sensing
+  - hyperspectral image classification
+  - climate modeling
+  - benchmark
+  - generalization
+preferred-citation:
+  type: unpublished
+  title: "Benchmarking Quantum Models for Climate Modeling and Earth Observation: Capacity, Generalization, and Potential Quantum Advantage"
+  authors:
+    - family-names: Otgonbaatar
+      given-names: Soronzonbold
+  year: 2026
+  month: 11
+  notes: "Preprint. The PDF is report/QC4SI_paper.pdf of this repository."
+  url: "https://github.com/sozoluffy/QC4SI"

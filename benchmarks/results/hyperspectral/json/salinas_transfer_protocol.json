@@ -1,0 +1,183 @@
+{
+  "scene": "Salinas, corrected hyperspectral cube",
+  "source": "https://doi.org/10.5281/zenodo.15771735",
+  "attribution": "NASA/JPL AVIRIS; Zenodo archive credits NASA as original source.",
+  "license": "No license text is displayed in the Zenodo record.",
+  "md5": {
+    "Salinas_corrected.mat": "485d8802f4a6b4ebc0767d48dd0da06b",
+    "Salinas_gt.mat": "7b8da653a61bb0271b27b37fb926390f"
+  },
+  "protocols": {
+    "blocks": "Fixed 10 by 5 blocks; 30% train regions selected by existing label-count balance algorithm; classes with >=150 pixels on each side retained; up to 100 train pixels/class, three draws.",
+    "random_10": "Random stratified 10% train/90% test pixels, all 16 classes, three draws. Neighborhoods overlap between training and test."
+  },
+  "features": [
+    "spectra",
+    "mean3"
+  ],
+  "svm_grid": {
+    "svc__C": [
+      1,
+      10,
+      100,
+      1000,
+      10000,
+      100000
+    ],
+    "svc__gamma": [
+      "scale",
+      0.001,
+      0.01,
+      0.1,
+      1.0
+    ]
+  },
+  "voting_settings": [
+    [
+      0,
+      0.0
+    ],
+    [
+      1,
+      0.5
+    ],
+    [
+      1,
+      1.0
+    ],
+    [
+      1,
+      2.0
+    ],
+    [
+      1,
+      4.0
+    ],
+    [
+      1,
+      "inf"
+    ],
+    [
+      3,
+      0.5
+    ],
+    [
+      3,
+      1.0
+    ],
+    [
+      3,
+      2.0
+    ],
+    [
+      3,
+      4.0
+    ],
+    [
+      3,
+      "inf"
+    ],
+    [
+      5,
+      0.5
+    ],
+    [
+      5,
+      1.0
+    ],
+    [
+      5,
+      2.0
+    ],
+    [
+      5,
+      4.0
+    ],
+    [
+      5,
+      "inf"
+    ],
+    [
+      7,
+      0.5
+    ],
+    [
+      7,
+      1.0
+    ],
+    [
+      7,
+      2.0
+    ],
+    [
+      7,
+      4.0
+    ],
+    [
+      7,
+      "inf"
+    ],
+    [
+      9,
+      0.5
+    ],
+    [
+      9,
+      1.0
+    ],
+    [
+      9,
+      2.0
+    ],
+    [
+      9,
+      4.0
+    ],
+    [
+      9,
+      "inf"
+    ],
+    [
+      14,
+      0.5
+    ],
+    [
+      14,
+      1.0
+    ],
+    [
+      14,
+      2.0
+    ],
+    [
+      14,
+      4.0
+    ],
+    [
+      14,
+      "inf"
+    ],
+    [
+      20,
+      0.5
+    ],
+    [
+      28,
+      0.5
+    ]
+  ],
+  "pseudo_labeling": {
+    "caps": [
+      0,
+      50,
+      150
+    ],
+    "sampled_target_pool": 3000,
+    "min_margin": 0.1,
+    "weight": 0.25,
+    "iterations": 1
+  },
+  "selection": "Select feature and SVM by training-only 3-fold CV; then voting setting on same folds; then pseudo-label cap on same folds. Spatially grouped folds for blocks, stratified folds for random. Random CV uses up to 100/class while final fit uses all training pixels. Preprocessing refit in each fold. Reuse of folds makes validation scores optimistic.",
+  "target": "Blocks: all pixels in each geometric held-out block, including unlabeled background; random: all pixels except labeled source for pseudolabel pool and all pixels for final prediction. Only source labels enter fitting.",
+  "limits": "Different site and sensor acquisition than Indian Pines, but one Salinas scene and three draws on one fixed partition. Existing block partition and class eligibility use label counts from the whole scene. No test-driven choice; class counts used by split construction. A decision-margin pseudo-label is uncalibrated and unknown/background pixels may be assigned known classes. SVM C and voting grids are finite."
+}

@@ -1,0 +1,214 @@
+{
+  "design": "What the projected quantum kernel is at the settings validation chose for it.\n\n    python benchmarks/hyperspectral/projected_check.py\n\n``projected_study.py`` finds that a projected quantum kernel (Huang et al. 2021) scores the same as\nan RBF kernel on the same inputs, and that it loses accuracy when its expectation values are\nestimated from a finite number of shots. This script asks why, on the training pixels of the\nIndian Pines held-out blocks (three draws) and of the standard sets, for the two settings of the\nentangling chain that were chosen on training folds: without shot noise (``projected_study.py``)\nand under 10,000 shots (``shot_aware.py``). It trains nothing and uses no test label.\n\nTwo numbers per setting:\n\n* how far the kernel matrix is from the nearest RBF kernel on the same standardized inputs, the\n  nearest being searched over the RBF bandwidth. Kernel values lie between 0 and 1. A gap near\n  zero means the \"quantum\" kernel is an RBF kernel in another notation.\n* how large a measured expectation value is. The circuit's features are <X> and <Y> of each\n  qubit; at small encoding angles <X> is close to 1 for every pixel and the information sits in\n  <Y>, whose typical size is compared with the shot noise of one estimate, 1 / sqrt(shots).\n\nWrites ``indian_pines_projected_check.json``.\n",
+  "shots": 10000,
+  "protocols": {
+    "blocks": {
+      "runs": [
+        {
+          "seed": 0,
+          "training_pixels": 900,
+          "inputs": 200,
+          "chosen_without_shot_noise": {
+            "encoding_scale": 0.0125,
+            "width_multiplier": 500.0,
+            "C": 100.0,
+            "mean_gap_to_nearest_rbf_kernel": 0.0001694939987265439,
+            "kernel_value_spread": 0.32647641187010473,
+            "correlation_with_the_selected_rbf_kernel": 0.99799511696196,
+            "typical_size_of_y_expectation": 0.021412372350153808,
+            "shot_noise_of_one_estimate": 0.01,
+            "signal_to_shot_noise": 2.1412372350153808
+          },
+          "chosen_under_shot_noise": {
+            "encoding_scale": 0.2,
+            "width_multiplier": 5.0,
+            "C": 100.0,
+            "mean_gap_to_nearest_rbf_kernel": 0.015222193086356103,
+            "kernel_value_spread": 0.29878689322781177,
+            "correlation_with_the_selected_rbf_kernel": 0.9323878513152385,
+            "typical_size_of_y_expectation": 0.2887816103950274,
+            "shot_noise_of_one_estimate": 0.01,
+            "signal_to_shot_noise": 28.878161039502743
+          }
+        },
+        {
+          "seed": 1,
+          "training_pixels": 900,
+          "inputs": 200,
+          "chosen_without_shot_noise": {
+            "encoding_scale": 0.05,
+            "width_multiplier": 0.5,
+            "C": 10000.0,
+            "mean_gap_to_nearest_rbf_kernel": 0.00017544125991156455,
+            "kernel_value_spread": 0.017281272110393174,
+            "correlation_with_the_selected_rbf_kernel": 0.9996225597438891,
+            "typical_size_of_y_expectation": 0.0848030546657342,
+            "shot_noise_of_one_estimate": 0.01,
+            "signal_to_shot_noise": 8.480305466573421
+          },
+          "chosen_under_shot_noise": {
+            "encoding_scale": 0.2,
+            "width_multiplier": 0.005,
+            "C": 100000.0,
+            "mean_gap_to_nearest_rbf_kernel": 0.00027250622543632564,
+            "kernel_value_spread": 0.001997527708731503,
+            "correlation_with_the_selected_rbf_kernel": 0.9872206412653675,
+            "typical_size_of_y_expectation": 0.2894893319127496,
+            "shot_noise_of_one_estimate": 0.01,
+            "signal_to_shot_noise": 28.94893319127496
+          }
+        },
+        {
+          "seed": 2,
+          "training_pixels": 900,
+          "inputs": 200,
+          "chosen_without_shot_noise": {
+            "encoding_scale": 0.05,
+            "width_multiplier": 5.0,
+            "C": 1000.0,
+            "mean_gap_to_nearest_rbf_kernel": 0.001393943839537358,
+            "kernel_value_spread": 0.1393308492477842,
+            "correlation_with_the_selected_rbf_kernel": 0.9699374358366615,
+            "typical_size_of_y_expectation": 0.08461355410269948,
+            "shot_noise_of_one_estimate": 0.01,
+            "signal_to_shot_noise": 8.461355410269949
+          },
+          "chosen_under_shot_noise": {
+            "encoding_scale": 0.2,
+            "width_multiplier": 0.05,
+            "C": 1000.0,
+            "mean_gap_to_nearest_rbf_kernel": 0.0026789625871349613,
+            "kernel_value_spread": 0.01960517349388961,
+            "correlation_with_the_selected_rbf_kernel": 0.9729663246718202,
+            "typical_size_of_y_expectation": 0.28818237067816443,
+            "shot_noise_of_one_estimate": 0.01,
+            "signal_to_shot_noise": 28.818237067816444
+          }
+        }
+      ],
+      "summary": {
+        "chosen_without_shot_noise": {
+          "mean_gap_to_nearest_rbf_kernel": {
+            "smallest": 0.0001694939987265439,
+            "largest": 0.001393943839537358
+          },
+          "kernel_value_spread": {
+            "smallest": 0.017281272110393174,
+            "largest": 0.32647641187010473
+          },
+          "typical_size_of_y_expectation": {
+            "smallest": 0.021412372350153808,
+            "largest": 0.0848030546657342
+          },
+          "signal_to_shot_noise": {
+            "smallest": 2.1412372350153808,
+            "largest": 8.480305466573421
+          },
+          "encoding_scale": {
+            "smallest": 0.0125,
+            "largest": 0.05
+          }
+        },
+        "chosen_under_shot_noise": {
+          "mean_gap_to_nearest_rbf_kernel": {
+            "smallest": 0.00027250622543632564,
+            "largest": 0.015222193086356103
+          },
+          "kernel_value_spread": {
+            "smallest": 0.001997527708731503,
+            "largest": 0.29878689322781177
+          },
+          "typical_size_of_y_expectation": {
+            "smallest": 0.28818237067816443,
+            "largest": 0.2894893319127496
+          },
+          "signal_to_shot_noise": {
+            "smallest": 28.818237067816444,
+            "largest": 28.94893319127496
+          },
+          "encoding_scale": {
+            "smallest": 0.2,
+            "largest": 0.2
+          }
+        }
+      }
+    },
+    "standard": {
+      "runs": [
+        {
+          "seed": 0,
+          "training_pixels": 695,
+          "inputs": 197,
+          "chosen_without_shot_noise": {
+            "encoding_scale": 0.2,
+            "width_multiplier": 5.0,
+            "C": 10.0,
+            "mean_gap_to_nearest_rbf_kernel": 0.011962735135181318,
+            "kernel_value_spread": 0.09122344178655782,
+            "correlation_with_the_selected_rbf_kernel": 0.9213190878379961,
+            "typical_size_of_y_expectation": 0.26932760518390264,
+            "shot_noise_of_one_estimate": 0.01,
+            "signal_to_shot_noise": 26.932760518390264
+          },
+          "chosen_under_shot_noise": {
+            "encoding_scale": 0.2,
+            "width_multiplier": 5.0,
+            "C": 10.0,
+            "mean_gap_to_nearest_rbf_kernel": 0.011962735135181318,
+            "kernel_value_spread": 0.09122344178655782,
+            "correlation_with_the_selected_rbf_kernel": 0.9213190878379961,
+            "typical_size_of_y_expectation": 0.26932760518390264,
+            "shot_noise_of_one_estimate": 0.01,
+            "signal_to_shot_noise": 26.932760518390264
+          }
+        }
+      ],
+      "summary": {
+        "chosen_without_shot_noise": {
+          "mean_gap_to_nearest_rbf_kernel": {
+            "smallest": 0.011962735135181318,
+            "largest": 0.011962735135181318
+          },
+          "kernel_value_spread": {
+            "smallest": 0.09122344178655782,
+            "largest": 0.09122344178655782
+          },
+          "typical_size_of_y_expectation": {
+            "smallest": 0.26932760518390264,
+            "largest": 0.26932760518390264
+          },
+          "signal_to_shot_noise": {
+            "smallest": 26.932760518390264,
+            "largest": 26.932760518390264
+          },
+          "encoding_scale": {
+            "smallest": 0.2,
+            "largest": 0.2
+          }
+        },
+        "chosen_under_shot_noise": {
+          "mean_gap_to_nearest_rbf_kernel": {
+            "smallest": 0.011962735135181318,
+            "largest": 0.011962735135181318
+          },
+          "kernel_value_spread": {
+            "smallest": 0.09122344178655782,
+            "largest": 0.09122344178655782
+          },
+          "typical_size_of_y_expectation": {
+            "smallest": 0.26932760518390264,
+            "largest": 0.26932760518390264
+          },
+          "signal_to_shot_noise": {
+            "smallest": 26.932760518390264,
+            "largest": 26.932760518390264
+          },
+          "encoding_scale": {
+            "smallest": 0.2,
+            "largest": 0.2
+          }
+        }
+      }
+    }
+  }
+}

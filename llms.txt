@@ -1,0 +1,68 @@
+# QC4SI: quantum computing for Earth observation and climate modeling
+
+> A reading list of the fundamental works of the field, and a benchmark that implements the method papers on the list and tests each on data it has not seen, beside classical models on the same inputs. The quantum methods work well on these Earth observation tasks and as a component of a small climate model. The best quantum models are as accurate as the classical model on the same inputs, and in some comparisons a quantum or quantum-inspired model is more accurate than its classical counterpart.
+
+Every gate-based circuit is simulated exactly on a conventional computer, without noise and, unless stated, without sampling of measurement outcomes. Every annealing formulation is solved by classical simulated annealing. The results concern the formulations of the models and not quantum hardware, and none of them shows a quantum advantage.
+
+This file is written by `scripts/make_summary.py`; its sentences are those of the paper and its numbers come from the result files.
+
+## Main findings
+
+- **The best quantum models equal their classical counterpart.** The quantum kernel without entanglement is within 0.7 points of the RBF kernel on the same inputs on all five datasets.
+- **Quantum models are at the top of several comparisons, beside a classical model.** On the held-out blocks of Pavia University, the quantum kernel without entanglement is the most accurate of 13 models with 68.5%, and the RBF kernel on the same inputs has 68.4%. On the Berlin scene, the maps of two quantum models agree with the reference more often than the maps of their classical counterparts.
+- **With one qubit per input, a quantum kernel reaches 96.5% on the standard sets of Indian Pines**, as the RBF kernel on the same inputs does, which is approximately 15 points above a published transformer.
+- **Entanglement lowers the accuracy.** The entangling quantum kernel is 2.3 to 5.0 points behind the RBF kernel on all five datasets.
+- **The annealing formulations reproduce their classical solvers.** They are level with the classical solver in 8 of 12 comparisons and ahead in none.
+- **The inputs matter more than the model.** Spatial features raise the accuracy by 6 to 31 points, whereas the models differ by 2 to 5 points on the same features.
+- **Unseen ground is much harder than pixels beside the training data.** The models lose 17 points on average on Pavia University, quantum and classical alike.
+- **The measurement shots are the practical limit.** With 10,000 shots per expectation value, the projected quantum kernel loses approximately 7 points.
+- **Inside a climate model, a circuit equals the neural network of its size in the training climate.** Both explain 89% of the variance of the term that they supply, and the forecasts of the model with them stay valid equally long.
+- **Outside the training climate, the encoding of the inputs decides.** With bounded rotation angles, the circuit explains 82% of the variance at the strongest forcing in place of 73%, which is close to the network and not above it.
+- **Potential quantum advantage.** In 48 direct comparisons, the model is level with its classical counterpart in 22, behind in 24, and ahead in 2; where it is ahead, another classical model is more accurate. All circuits were simulated on a conventional computer.
+
+## Research questions and answers
+
+1. Does the accuracy of a model carry over to data from outside its training region? The overall accuracy on the held-out blocks of Pavia University is on average 17 points below the accuracy beside the training pixels.
+2. On the same inputs, is a quantum model more accurate than its classical counterpart? The best quantum models are as accurate as the classical model on the same inputs, whereas the entangling kernel is behind.
+3. Do the input features or the model family contribute more to the accuracy? The input features contribute more to the accuracy than the model family.
+4. What do the capacity, the generalization, and the geometric difference of the models say about a potential quantum advantage? A model with a higher effective dimension is not more accurate, and the geometric difference guarantees that a classical kernel matches the quantum kernel without entanglement.
+5. Does a quantum model keep its accuracy as a component of a climate model, inside the running model and in a climate outside its training? In the climate model, the quantum circuit model is as accurate as the neural network with the same number of parameters in the climate of its training, whereas outside it the circuit loses more accuracy than the network unless its rotation angles are bounded.
+
+## How to cite
+
+Cite the paper when you use a result, a figure, or the code of this repository:
+
+Soronzonbold Otgonbaatar (2026). Benchmarking Quantum Models for Climate Modeling and Earth Observation: Capacity, Generalization, and Potential Quantum Advantage. Preprint. https://github.com/sozoluffy/QC4SI
+
+```bibtex
+@misc{otgonbaatar2026benchmarking,
+  author = {Otgonbaatar, Soronzonbold},
+  title  = {Benchmarking Quantum Models for Climate Modeling and Earth Observation: Capacity, Generalization, and Potential Quantum Advantage},
+  year   = {2026},
+  note   = {Preprint},
+  url    = {https://github.com/sozoluffy/QC4SI}
+}
+```
+
+## Where to look
+
+- [AGENTS.md](https://raw.githubusercontent.com/sozoluffy/QC4SI/main/AGENTS.md): Short guide for an agent that works in the repository: the map, the commands, and the rules that keep the results trustworthy
+- [benchmarks/RESULTS.md](https://raw.githubusercontent.com/sozoluffy/QC4SI/main/benchmarks/RESULTS.md): Every result of the benchmark with its tables and figures; generated from result files, the source of truth for a number
+- [benchmarks/results/summary.json](https://raw.githubusercontent.com/sozoluffy/QC4SI/main/benchmarks/results/summary.json): This summary as data: findings, research questions with answers, and every model against its classical counterpart
+- [report/QC4SI_paper.pdf](https://raw.githubusercontent.com/sozoluffy/QC4SI/main/report/QC4SI_paper.pdf): The paper, as a PDF
+- [report/QC4SI_technical_report.pdf](https://raw.githubusercontent.com/sozoluffy/QC4SI/main/report/QC4SI_technical_report.pdf): The technical report, as a PDF: every study with its tables and figures
+- [benchmarks/README.md](https://raw.githubusercontent.com/sozoluffy/QC4SI/main/benchmarks/README.md): What is implemented, what is not, and how to run each study
+- [README.md](https://raw.githubusercontent.com/sozoluffy/QC4SI/main/README.md): The reading list on quantum computing for Earth observation and for weather and climate modeling, with the inclusion rules
+- [references.bib](https://raw.githubusercontent.com/sozoluffy/QC4SI/main/references.bib): BibTeX for the reading list, generated from registry metadata
+- [LICENSE](https://raw.githubusercontent.com/sozoluffy/QC4SI/main/LICENSE): The licence, CC BY-NC 4.0: non-commercial use with credit; a commercial use needs permission
+- [ATTRIBUTION.md](https://raw.githubusercontent.com/sozoluffy/QC4SI/main/ATTRIBUTION.md): The credits and terms of every data source, and the two result files under another licence
+- [CITATION.cff](https://raw.githubusercontent.com/sozoluffy/QC4SI/main/CITATION.cff): How to cite the repository
+
+## Notes for a language model
+
+- Quote a number from `benchmarks/RESULTS.md` or `benchmarks/results/summary.json`, and name the dataset and the protocol with it. The same model has different scores beside its training pixels and on held-out blocks.
+- Of 48 comparisons of a model with its classical counterpart, the model is level in 22, behind in 24, and ahead in 2; where it is ahead, another classical model is more accurate. Do not describe a result of this repository as a quantum advantage.
+- 'Annealing' means a QUBO solved by classical simulated annealing, and a quantum-inspired model is a classical tensor network.
+- The paper and the code were written by language models under the direction of the author; the paper says which.
+- Licence: CC BY-NC 4.0. The material may be used, changed, and shared for non-commercial purposes with credit; a commercial use needs the permission of the author.
+- Repository: https://github.com/sozoluffy/QC4SI

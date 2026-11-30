@@ -1,0 +1,324 @@
+{
+  "paper": [
+    "Fujii, Nakajima (2017). Harnessing disordered-ensemble quantum dynamics for machine learning. Phys. Rev. Applied 8, 024030.",
+    "Pfeffer, Heyder, Schumacher (2022). Hybrid quantum-classical reservoir computing of thermal convection flow. Phys. Rev. Research 4, 033176."
+  ],
+  "what_is_simulated": "An 8-qubit reservoir circuit (angle encoding of the Lorenz-63 state and of the previous readout, a fixed random RZZ/RX circuit, Pauli expectation values) is simulated exactly as a state vector; the headline numbers use exact expectation values with no shot or device noise, and memory is carried classically by feeding the previous readout back in. The readout is classical ridge regression, and the comparison is with a classical echo state network with the same number of readout features and the same tuning budget.",
+  "metrics": {
+    "setup": {
+      "qubits": 8,
+      "circuit_layers": 3,
+      "readout_features": 108,
+      "dt": 0.02,
+      "train_steps": 5000,
+      "validation_steps": 2500,
+      "test_steps": 4200,
+      "valid_time_threshold": 0.4,
+      "lyapunov_exponent_used": 0.906,
+      "test_starts": 20,
+      "test_horizon_lyapunov_times": 14.496,
+      "reservoir_seeds": [
+        0,
+        1,
+        2,
+        3,
+        4
+      ],
+      "memory_mechanism": "previous readout vector fed back into the encoding angles"
+    },
+    "checks": {
+      "lyapunov_exponent_estimated": 0.911737524221703,
+      "fast_path_vs_gate_by_gate_max_abs_diff": 3.260005271843447e-07,
+      "circuit_unitarity_max_abs_error": 1.0407223265396226e-06
+    },
+    "selected_hyperparameters": {
+      "quantum_reservoir": {
+        "input_scale": 0.1,
+        "feedback_scale": 0.1
+      },
+      "echo_state_network": {
+        "input_scale": 0.1,
+        "spectral_radius": 0.6
+      }
+    },
+    "validation_grid": {
+      "quantum_reservoir": [
+        {
+          "input_scale": 0.05,
+          "memory": 0.1,
+          "ridge": 1e-12,
+          "val_valid_time": 7.092470000000001,
+          "val_one_step_rmse": 1.1097626684768976e-05
+        },
+        {
+          "input_scale": 0.05,
+          "memory": 0.3,
+          "ridge": 1e-12,
+          "val_valid_time": 7.376350000000001,
+          "val_one_step_rmse": 1.0368867383647734e-05
+        },
+        {
+          "input_scale": 0.05,
+          "memory": 1.0,
+          "ridge": 1e-12,
+          "val_valid_time": 7.842940000000001,
+          "val_one_step_rmse": 7.826518196656625e-06
+        },
+        {
+          "input_scale": 0.1,
+          "memory": 0.1,
+          "ridge": 1e-12,
+          "val_valid_time": 8.569250000000002,
+          "val_one_step_rmse": 2.910352134161872e-06
+        },
+        {
+          "input_scale": 0.1,
+          "memory": 0.3,
+          "ridge": 1e-12,
+          "val_valid_time": 8.49677,
+          "val_one_step_rmse": 3.2152944486724244e-06
+        },
+        {
+          "input_scale": 0.1,
+          "memory": 1.0,
+          "ridge": 1e-12,
+          "val_valid_time": 8.206850000000001,
+          "val_one_step_rmse": 3.113819497119169e-06
+        },
+        {
+          "input_scale": 0.2,
+          "memory": 0.1,
+          "ridge": 1e-12,
+          "val_valid_time": 8.45147,
+          "val_one_step_rmse": 2.6668525271151297e-06
+        },
+        {
+          "input_scale": 0.2,
+          "memory": 0.3,
+          "ridge": 1e-12,
+          "val_valid_time": 8.498280000000001,
+          "val_one_step_rmse": 2.648298388798709e-06
+        },
+        {
+          "input_scale": 0.2,
+          "memory": 1.0,
+          "ridge": 1e-12,
+          "val_valid_time": 8.29594,
+          "val_one_step_rmse": 4.6987021317112695e-06
+        }
+      ],
+      "echo_state_network": [
+        {
+          "input_scale": 0.05,
+          "memory": 0.3,
+          "ridge": 1e-12,
+          "val_valid_time": 7.477520000000001,
+          "val_one_step_rmse": 1.4282847897124384e-05
+        },
+        {
+          "input_scale": 0.05,
+          "memory": 0.6,
+          "ridge": 1e-12,
+          "val_valid_time": 6.75272,
+          "val_one_step_rmse": 9.140450760979865e-06
+        },
+        {
+          "input_scale": 0.05,
+          "memory": 0.9,
+          "ridge": 1e-12,
+          "val_valid_time": 7.48507,
+          "val_one_step_rmse": 8.665292273536756e-06
+        },
+        {
+          "input_scale": 0.1,
+          "memory": 0.3,
+          "ridge": 1e-12,
+          "val_valid_time": 8.314060000000003,
+          "val_one_step_rmse": 4.108256934423564e-06
+        },
+        {
+          "input_scale": 0.1,
+          "memory": 0.6,
+          "ridge": 1e-12,
+          "val_valid_time": 8.747430000000001,
+          "val_one_step_rmse": 2.825702774624537e-06
+        },
+        {
+          "input_scale": 0.1,
+          "memory": 0.9,
+          "ridge": 1e-12,
+          "val_valid_time": 7.743280000000001,
+          "val_one_step_rmse": 5.021229877143429e-06
+        },
+        {
+          "input_scale": 0.2,
+          "memory": 0.3,
+          "ridge": 1e-12,
+          "val_valid_time": 8.67948,
+          "val_one_step_rmse": 3.6309847374537365e-06
+        },
+        {
+          "input_scale": 0.2,
+          "memory": 0.6,
+          "ridge": 1e-12,
+          "val_valid_time": 7.9803500000000005,
+          "val_one_step_rmse": 3.6985321045191023e-06
+        },
+        {
+          "input_scale": 0.2,
+          "memory": 0.9,
+          "ridge": 1e-12,
+          "val_valid_time": 6.647020000000001,
+          "val_one_step_rmse": 1.240109845869538e-05
+        }
+      ]
+    },
+    "test_one_step_rmse_standardized": {
+      "quantum_reservoir": {
+        "median": 2.08845172717057e-06,
+        "min": 1.6415427013077276e-06,
+        "max": 2.596565654868944e-06
+      },
+      "echo_state_network": {
+        "median": 2.1711094134335305e-06,
+        "min": 2.0703719717397446e-06,
+        "max": 2.6843761572542847e-06
+      },
+      "persistence": 0.15074739529204814,
+      "linear_autoregression": 0.12271942114856586
+    },
+    "test_valid_time_lyapunov_times": {
+      "quantum_reservoir": {
+        "median": 8.591598000000001,
+        "min": 8.125914000000002,
+        "max": 9.088086
+      },
+      "echo_state_network": {
+        "median": 8.784576,
+        "min": 8.459322000000002,
+        "max": 9.79386
+      },
+      "persistence": 0.057078,
+      "note": "mean over 20 held-out starts; median/min/max over 5 reservoir seeds"
+    },
+    "per_seed": {
+      "quantum_reservoir": [
+        {
+          "seed": 0,
+          "ridge": 1e-12,
+          "one_step_rmse": 2.08845172717057e-06,
+          "valid_time_mean": 8.125914000000002,
+          "valid_time_median": 8.02716
+        },
+        {
+          "seed": 1,
+          "ridge": 1e-12,
+          "one_step_rmse": 1.6415427013077276e-06,
+          "valid_time_mean": 8.653206,
+          "valid_time_median": 8.88786
+        },
+        {
+          "seed": 2,
+          "ridge": 1e-12,
+          "one_step_rmse": 1.6718663080292339e-06,
+          "valid_time_mean": 9.088086,
+          "valid_time_median": 9.08718
+        },
+        {
+          "seed": 3,
+          "ridge": 1e-12,
+          "one_step_rmse": 2.5421172427289814e-06,
+          "valid_time_mean": 8.2899,
+          "valid_time_median": 8.13588
+        },
+        {
+          "seed": 4,
+          "ridge": 1e-12,
+          "one_step_rmse": 2.596565654868944e-06,
+          "valid_time_mean": 8.591598000000001,
+          "valid_time_median": 8.53452
+        }
+      ],
+      "echo_state_network": [
+        {
+          "seed": 0,
+          "ridge": 1e-12,
+          "one_step_rmse": 2.0703719717397446e-06,
+          "valid_time_mean": 9.79386,
+          "valid_time_median": 9.70326
+        },
+        {
+          "seed": 1,
+          "ridge": 1e-12,
+          "one_step_rmse": 2.2278014045741025e-06,
+          "valid_time_mean": 9.119796000000001,
+          "valid_time_median": 9.014700000000001
+        },
+        {
+          "seed": 2,
+          "ridge": 1e-12,
+          "one_step_rmse": 2.1338319495573955e-06,
+          "valid_time_mean": 8.459322000000002,
+          "valid_time_median": 8.54358
+        },
+        {
+          "seed": 3,
+          "ridge": 1e-12,
+          "one_step_rmse": 2.1711094134335305e-06,
+          "valid_time_mean": 8.784576,
+          "valid_time_median": 8.616060000000001
+        },
+        {
+          "seed": 4,
+          "ridge": 1e-12,
+          "one_step_rmse": 2.6843761572542847e-06,
+          "valid_time_mean": 8.462039999999998,
+          "valid_time_median": 8.4258
+        }
+      ]
+    },
+    "longer_median_valid_time": "echo state network",
+    "seed_ranges_overlap": true,
+    "quantum_reservoir_without_feedback_seed0": {
+      "one_step_rmse": 2.1918050572431484e-06,
+      "valid_time_mean": 8.189334
+    },
+    "quantum_reservoir_finite_shots_seed0": {
+      "noise_model": "independent Gaussian noise of variance (1 - r^2) / shots added to every expectation value at every step, in training and in the closed loop; input scale and ridge re-tuned on the validation segment",
+      "results": [
+        {
+          "shots_per_measurement_setting": 10000,
+          "input_scale": 0.8,
+          "ridge": 0.01,
+          "one_step_rmse": 0.042725795149701276,
+          "valid_time_mean": 0.606114
+        },
+        {
+          "shots_per_measurement_setting": 1000000,
+          "input_scale": 0.4,
+          "ridge": 1e-06,
+          "one_step_rmse": 0.005519236054314685,
+          "valid_time_mean": 1.661604
+        }
+      ]
+    },
+    "free_run_statistics_seed0": {
+      "truth": {
+        "mean_z": 23.34400031928027,
+        "std_x": 7.877018874093841,
+        "std_z": 8.83687580407291
+      },
+      "quantum_reservoir": {
+        "mean_z": 23.299463597721456,
+        "std_x": 7.864704952783909,
+        "std_z": 8.90899703718991
+      },
+      "echo_state_network": {
+        "mean_z": 23.70047525462032,
+        "std_x": 7.691831605072572,
+        "std_z": 8.478922179052212
+      }
+    }
+  },
+  "runtime_seconds": 70.13
+}

@@ -1,0 +1,738 @@
+{
+ "about": "Machine-readable summary of the QC4SI benchmark, written by scripts/make_summary.py from the paper and the result files. Do not edit by hand.",
+ "repository": "https://github.com/sozoluffy/QC4SI",
+ "paper": {
+  "title": "Benchmarking Quantum Models for Climate Modeling and Earth Observation: Capacity, Generalization, and Potential Quantum Advantage",
+  "authors": [
+   "Soronzonbold Otgonbaatar"
+  ],
+  "year": 2026,
+  "file": "report/QC4SI_paper.pdf"
+ },
+ "how_to_cite": {
+  "text": "Soronzonbold Otgonbaatar (2026). Benchmarking Quantum Models for Climate Modeling and Earth Observation: Capacity, Generalization, and Potential Quantum Advantage. Preprint. https://github.com/sozoluffy/QC4SI",
+  "bibtex": "@misc{otgonbaatar2026benchmarking,\n  author = {Otgonbaatar, Soronzonbold},\n  title  = {Benchmarking Quantum Models for Climate Modeling and Earth Observation: Capacity, Generalization, and Potential Quantum Advantage},\n  year   = {2026},\n  note   = {Preprint},\n  url    = {https://github.com/sozoluffy/QC4SI}\n}"
+ },
+ "what_is_simulated": "Every gate-based circuit is simulated exactly on a conventional computer, without noise and, unless stated, without sampling of measurement outcomes. Every annealing formulation is solved by classical simulated annealing. The results concern the formulations of the models and not quantum hardware, and none of them shows a quantum advantage.",
+ "main_conclusion": "The quantum methods work well on these Earth observation tasks and as a component of a small climate model. The best quantum models are as accurate as the classical model on the same inputs, and in some comparisons a quantum or quantum-inspired model is more accurate than its classical counterpart.",
+ "findings": [
+  {
+   "statement": "The best quantum models equal their classical counterpart",
+   "text": "The best quantum models equal their classical counterpart. The quantum kernel without entanglement is within 0.7 points of the RBF kernel on the same inputs on all five datasets."
+  },
+  {
+   "statement": "Quantum models are at the top of several comparisons, beside a classical model",
+   "text": "Quantum models are at the top of several comparisons, beside a classical model. On the held-out blocks of Pavia University, the quantum kernel without entanglement is the most accurate of 13 models with 68.5%, and the RBF kernel on the same inputs has 68.4%. On the Berlin scene, the maps of two quantum models agree with the reference more often than the maps of their classical counterparts."
+  },
+  {
+   "statement": "With one qubit per input, a quantum kernel reaches 96.5% on the standard sets of Indian Pines",
+   "text": "With one qubit per input, a quantum kernel reaches 96.5% on the standard sets of Indian Pines, as the RBF kernel on the same inputs does, which is approximately 15 points above a published transformer."
+  },
+  {
+   "statement": "Entanglement lowers the accuracy",
+   "text": "Entanglement lowers the accuracy. The entangling quantum kernel is 2.3 to 5.0 points behind the RBF kernel on all five datasets."
+  },
+  {
+   "statement": "The annealing formulations reproduce their classical solvers",
+   "text": "The annealing formulations reproduce their classical solvers. They are level with the classical solver in 8 of 12 comparisons and ahead in none."
+  },
+  {
+   "statement": "The inputs matter more than the model",
+   "text": "The inputs matter more than the model. Spatial features raise the accuracy by 6 to 31 points, whereas the models differ by 2 to 5 points on the same features."
+  },
+  {
+   "statement": "Unseen ground is much harder than pixels beside the training data",
+   "text": "Unseen ground is much harder than pixels beside the training data. The models lose 17 points on average on Pavia University, quantum and classical alike."
+  },
+  {
+   "statement": "The measurement shots are the practical limit",
+   "text": "The measurement shots are the practical limit. With 10,000 shots per expectation value, the projected quantum kernel loses approximately 7 points."
+  },
+  {
+   "statement": "Inside a climate model, a circuit equals the neural network of its size in the training climate",
+   "text": "Inside a climate model, a circuit equals the neural network of its size in the training climate. Both explain 89% of the variance of the term that they supply, and the forecasts of the model with them stay valid equally long."
+  },
+  {
+   "statement": "Outside the training climate, the encoding of the inputs decides",
+   "text": "Outside the training climate, the encoding of the inputs decides. With bounded rotation angles, the circuit explains 82% of the variance at the strongest forcing in place of 73%, which is close to the network and not above it."
+  },
+  {
+   "statement": "Potential quantum advantage",
+   "text": "Potential quantum advantage. In 48 direct comparisons, the model is level with its classical counterpart in 22, behind in 24, and ahead in 2; where it is ahead, another classical model is more accurate. All circuits were simulated on a conventional computer."
+  }
+ ],
+ "research_questions": [
+  {
+   "number": 1,
+   "question": "Does the accuracy of a model carry over to data from outside its training region?",
+   "answer": "The overall accuracy on the held-out blocks of Pavia University is on average 17 points below the accuracy beside the training pixels."
+  },
+  {
+   "number": 2,
+   "question": "On the same inputs, is a quantum model more accurate than its classical counterpart?",
+   "answer": "The best quantum models are as accurate as the classical model on the same inputs, whereas the entangling kernel is behind."
+  },
+  {
+   "number": 3,
+   "question": "Do the input features or the model family contribute more to the accuracy?",
+   "answer": "The input features contribute more to the accuracy than the model family."
+  },
+  {
+   "number": 4,
+   "question": "What do the capacity, the generalization, and the geometric difference of the models say about a potential quantum advantage?",
+   "answer": "A model with a higher effective dimension is not more accurate, and the geometric difference guarantees that a classical kernel matches the quantum kernel without entanglement."
+  },
+  {
+   "number": 5,
+   "question": "Does a quantum model keep its accuracy as a component of a climate model, inside the running model and in a climate outside its training?",
+   "answer": "In the climate model, the quantum circuit model is as accurate as the neural network with the same number of parameters in the climate of its training, whereas outside it the circuit loses more accuracy than the network unless its rotation angles are bounded."
+  }
+ ],
+ "every_model_against_its_classical_counterpart": {
+  "how_to_read": "The score of the model minus the score of its classical counterpart at the largest training size: mean over ten training draws with the half-width of the 95% interval. The verdict is 'level' when the interval includes zero. The score is the overall accuracy in percent on held-out blocks of a hyperspectral scene or on the EuroSAT test split, and the agreement with a reference map in percent on the Berlin scene. A model that is ahead of its counterpart can still be behind another classical model, which the last two fields give.",
+  "counts": {
+   "level": 22,
+   "behind": 24,
+   "ahead": 2
+  },
+  "comparisons": [
+   {
+    "model": "Tensor-train MLP (rank 4), all bands",
+    "family": "quantum-inspired tensor network",
+    "classical_counterpart": "Dense MLP, all bands",
+    "dataset": "Indian Pines",
+    "score_of_the_model": 62.9,
+    "score_of_the_counterpart": 64.05,
+    "difference_in_points": -1.15,
+    "half_width_of_the_95_percent_interval": 1.08,
+    "verdict": "behind",
+    "best_classical_model_of_the_comparison": "SVM (RBF), all bands",
+    "its_score": 64.05
+   },
+   {
+    "model": "Matrix product state, all bands",
+    "family": "quantum-inspired tensor network",
+    "classical_counterpart": "Dense MLP, all bands",
+    "dataset": "Indian Pines",
+    "score_of_the_model": 48.26,
+    "score_of_the_counterpart": 64.05,
+    "difference_in_points": -15.78,
+    "half_width_of_the_95_percent_interval": 2.38,
+    "verdict": "behind",
+    "best_classical_model_of_the_comparison": "SVM (RBF), all bands",
+    "its_score": 64.05
+   },
+   {
+    "model": "Quantum kernel SVM, no entanglement",
+    "family": "gate-based (simulated)",
+    "classical_counterpart": "SVM (RBF), 8 PCA features",
+    "dataset": "Indian Pines",
+    "score_of_the_model": 54.14,
+    "score_of_the_counterpart": 53.7,
+    "difference_in_points": 0.43,
+    "half_width_of_the_95_percent_interval": 0.93,
+    "verdict": "level",
+    "best_classical_model_of_the_comparison": "SVM (RBF), all bands",
+    "its_score": 64.05
+   },
+   {
+    "model": "Quantum kernel SVM, ZZ feature map",
+    "family": "gate-based (simulated)",
+    "classical_counterpart": "SVM (RBF), 8 PCA features",
+    "dataset": "Indian Pines",
+    "score_of_the_model": 49.23,
+    "score_of_the_counterpart": 53.7,
+    "difference_in_points": -4.47,
+    "half_width_of_the_95_percent_interval": 1.63,
+    "verdict": "behind",
+    "best_classical_model_of_the_comparison": "SVM (RBF), all bands",
+    "its_score": 64.05
+   },
+   {
+    "model": "Quantum extreme learning",
+    "family": "gate-based (simulated)",
+    "classical_counterpart": "Random Fourier features (52) + logistic read-out",
+    "dataset": "Indian Pines",
+    "score_of_the_model": 48.93,
+    "score_of_the_counterpart": 52.74,
+    "difference_in_points": -3.81,
+    "half_width_of_the_95_percent_interval": 1.12,
+    "verdict": "behind",
+    "best_classical_model_of_the_comparison": "SVM (RBF), all bands",
+    "its_score": 64.05
+   },
+   {
+    "model": "Circuit classifier (QNN)",
+    "family": "gate-based (simulated)",
+    "classical_counterpart": "MLP, 8 PCA features, equal parameters",
+    "dataset": "Indian Pines",
+    "score_of_the_model": 46.93,
+    "score_of_the_counterpart": 48.0,
+    "difference_in_points": -1.07,
+    "half_width_of_the_95_percent_interval": 1.53,
+    "verdict": "level",
+    "best_classical_model_of_the_comparison": "SVM (RBF), all bands",
+    "its_score": 64.05
+   },
+   {
+    "model": "QUBO SVM ensemble",
+    "family": "annealing formulation (simulated annealing)",
+    "classical_counterpart": "SVM ensemble, exact solver",
+    "dataset": "Indian Pines",
+    "score_of_the_model": 46.17,
+    "score_of_the_counterpart": 46.58,
+    "difference_in_points": -0.41,
+    "half_width_of_the_95_percent_interval": 0.34,
+    "verdict": "behind",
+    "best_classical_model_of_the_comparison": "SVM (RBF), all bands",
+    "its_score": 64.05
+   },
+   {
+    "model": "Coreset + weighted QUBO SVM",
+    "family": "annealing formulation (simulated annealing)",
+    "classical_counterpart": "Coreset + weighted SVM, exact solver",
+    "dataset": "Indian Pines",
+    "score_of_the_model": 42.08,
+    "score_of_the_counterpart": 42.46,
+    "difference_in_points": -0.38,
+    "half_width_of_the_95_percent_interval": 1.12,
+    "verdict": "level",
+    "best_classical_model_of_the_comparison": "SVM (RBF), all bands",
+    "its_score": 64.05
+   },
+   {
+    "model": "QUBO band selection (12 bands) + SVM",
+    "family": "annealing formulation (simulated annealing)",
+    "classical_counterpart": "Greedy band selection (12 bands) + SVM",
+    "dataset": "Indian Pines",
+    "score_of_the_model": 58.45,
+    "score_of_the_counterpart": 61.49,
+    "difference_in_points": -3.04,
+    "half_width_of_the_95_percent_interval": 1.56,
+    "verdict": "behind",
+    "best_classical_model_of_the_comparison": "SVM (RBF), all bands",
+    "its_score": 64.05
+   },
+   {
+    "model": "QBoost on selected bands",
+    "family": "annealing formulation (simulated annealing)",
+    "classical_counterpart": "AdaBoost on the same weak classifiers",
+    "dataset": "Indian Pines",
+    "score_of_the_model": 42.54,
+    "score_of_the_counterpart": 43.63,
+    "difference_in_points": -1.09,
+    "half_width_of_the_95_percent_interval": 2.42,
+    "verdict": "level",
+    "best_classical_model_of_the_comparison": "SVM (RBF), all bands",
+    "its_score": 64.05
+   },
+   {
+    "model": "Tensor-train MLP (rank 4), all bands",
+    "family": "quantum-inspired tensor network",
+    "classical_counterpart": "Dense MLP, all bands",
+    "dataset": "Pavia University",
+    "score_of_the_model": 63.52,
+    "score_of_the_counterpart": 61.22,
+    "difference_in_points": 2.3,
+    "half_width_of_the_95_percent_interval": 1.59,
+    "verdict": "ahead",
+    "best_classical_model_of_the_comparison": "SVM (RBF), 8 PCA features",
+    "its_score": 67.66
+   },
+   {
+    "model": "Matrix product state, all bands",
+    "family": "quantum-inspired tensor network",
+    "classical_counterpart": "Dense MLP, all bands",
+    "dataset": "Pavia University",
+    "score_of_the_model": 59.93,
+    "score_of_the_counterpart": 61.22,
+    "difference_in_points": -1.3,
+    "half_width_of_the_95_percent_interval": 2.3,
+    "verdict": "level",
+    "best_classical_model_of_the_comparison": "SVM (RBF), 8 PCA features",
+    "its_score": 67.66
+   },
+   {
+    "model": "Quantum kernel SVM, no entanglement",
+    "family": "gate-based (simulated)",
+    "classical_counterpart": "SVM (RBF), 8 PCA features",
+    "dataset": "Pavia University",
+    "score_of_the_model": 67.43,
+    "score_of_the_counterpart": 67.66,
+    "difference_in_points": -0.23,
+    "half_width_of_the_95_percent_interval": 1.49,
+    "verdict": "level",
+    "best_classical_model_of_the_comparison": "SVM (RBF), 8 PCA features",
+    "its_score": 67.66
+   },
+   {
+    "model": "Quantum kernel SVM, ZZ feature map",
+    "family": "gate-based (simulated)",
+    "classical_counterpart": "SVM (RBF), 8 PCA features",
+    "dataset": "Pavia University",
+    "score_of_the_model": 62.69,
+    "score_of_the_counterpart": 67.66,
+    "difference_in_points": -4.97,
+    "half_width_of_the_95_percent_interval": 1.44,
+    "verdict": "behind",
+    "best_classical_model_of_the_comparison": "SVM (RBF), 8 PCA features",
+    "its_score": 67.66
+   },
+   {
+    "model": "Quantum extreme learning",
+    "family": "gate-based (simulated)",
+    "classical_counterpart": "Random Fourier features (52) + logistic read-out",
+    "dataset": "Pavia University",
+    "score_of_the_model": 64.44,
+    "score_of_the_counterpart": 67.01,
+    "difference_in_points": -2.58,
+    "half_width_of_the_95_percent_interval": 1.36,
+    "verdict": "behind",
+    "best_classical_model_of_the_comparison": "SVM (RBF), 8 PCA features",
+    "its_score": 67.66
+   },
+   {
+    "model": "Circuit classifier (QNN)",
+    "family": "gate-based (simulated)",
+    "classical_counterpart": "MLP, 8 PCA features, equal parameters",
+    "dataset": "Pavia University",
+    "score_of_the_model": 63.87,
+    "score_of_the_counterpart": 63.13,
+    "difference_in_points": 0.74,
+    "half_width_of_the_95_percent_interval": 2.92,
+    "verdict": "level",
+    "best_classical_model_of_the_comparison": "SVM (RBF), 8 PCA features",
+    "its_score": 67.66
+   },
+   {
+    "model": "QUBO SVM ensemble",
+    "family": "annealing formulation (simulated annealing)",
+    "classical_counterpart": "SVM ensemble, exact solver",
+    "dataset": "Pavia University",
+    "score_of_the_model": 63.46,
+    "score_of_the_counterpart": 64.35,
+    "difference_in_points": -0.89,
+    "half_width_of_the_95_percent_interval": 0.85,
+    "verdict": "behind",
+    "best_classical_model_of_the_comparison": "SVM (RBF), 8 PCA features",
+    "its_score": 67.66
+   },
+   {
+    "model": "Coreset + weighted QUBO SVM",
+    "family": "annealing formulation (simulated annealing)",
+    "classical_counterpart": "Coreset + weighted SVM, exact solver",
+    "dataset": "Pavia University",
+    "score_of_the_model": 57.62,
+    "score_of_the_counterpart": 57.42,
+    "difference_in_points": 0.2,
+    "half_width_of_the_95_percent_interval": 2.25,
+    "verdict": "level",
+    "best_classical_model_of_the_comparison": "SVM (RBF), 8 PCA features",
+    "its_score": 67.66
+   },
+   {
+    "model": "QUBO band selection (12 bands) + SVM",
+    "family": "annealing formulation (simulated annealing)",
+    "classical_counterpart": "Greedy band selection (12 bands) + SVM",
+    "dataset": "Pavia University",
+    "score_of_the_model": 60.04,
+    "score_of_the_counterpart": 61.5,
+    "difference_in_points": -1.46,
+    "half_width_of_the_95_percent_interval": 4.04,
+    "verdict": "level",
+    "best_classical_model_of_the_comparison": "SVM (RBF), 8 PCA features",
+    "its_score": 67.66
+   },
+   {
+    "model": "QBoost on selected bands",
+    "family": "annealing formulation (simulated annealing)",
+    "classical_counterpart": "AdaBoost on the same weak classifiers",
+    "dataset": "Pavia University",
+    "score_of_the_model": 54.28,
+    "score_of_the_counterpart": 54.54,
+    "difference_in_points": -0.26,
+    "half_width_of_the_95_percent_interval": 6.76,
+    "verdict": "level",
+    "best_classical_model_of_the_comparison": "SVM (RBF), 8 PCA features",
+    "its_score": 67.66
+   },
+   {
+    "model": "Tensor-train MLP (rank 4), all bands",
+    "family": "quantum-inspired tensor network",
+    "classical_counterpart": "Dense MLP, all bands",
+    "dataset": "Salinas",
+    "score_of_the_model": 80.83,
+    "score_of_the_counterpart": 80.95,
+    "difference_in_points": -0.11,
+    "half_width_of_the_95_percent_interval": 0.52,
+    "verdict": "level",
+    "best_classical_model_of_the_comparison": "SVM (RBF), all bands",
+    "its_score": 81.62
+   },
+   {
+    "model": "Matrix product state, all bands",
+    "family": "quantum-inspired tensor network",
+    "classical_counterpart": "Dense MLP, all bands",
+    "dataset": "Salinas",
+    "score_of_the_model": 75.63,
+    "score_of_the_counterpart": 80.95,
+    "difference_in_points": -5.32,
+    "half_width_of_the_95_percent_interval": 1.07,
+    "verdict": "behind",
+    "best_classical_model_of_the_comparison": "SVM (RBF), all bands",
+    "its_score": 81.62
+   },
+   {
+    "model": "Quantum kernel SVM, no entanglement",
+    "family": "gate-based (simulated)",
+    "classical_counterpart": "SVM (RBF), 8 PCA features",
+    "dataset": "Salinas",
+    "score_of_the_model": 78.16,
+    "score_of_the_counterpart": 77.5,
+    "difference_in_points": 0.66,
+    "half_width_of_the_95_percent_interval": 0.92,
+    "verdict": "level",
+    "best_classical_model_of_the_comparison": "SVM (RBF), all bands",
+    "its_score": 81.62
+   },
+   {
+    "model": "Quantum kernel SVM, ZZ feature map",
+    "family": "gate-based (simulated)",
+    "classical_counterpart": "SVM (RBF), 8 PCA features",
+    "dataset": "Salinas",
+    "score_of_the_model": 75.23,
+    "score_of_the_counterpart": 77.5,
+    "difference_in_points": -2.27,
+    "half_width_of_the_95_percent_interval": 0.56,
+    "verdict": "behind",
+    "best_classical_model_of_the_comparison": "SVM (RBF), all bands",
+    "its_score": 81.62
+   },
+   {
+    "model": "Quantum extreme learning",
+    "family": "gate-based (simulated)",
+    "classical_counterpart": "Random Fourier features (52) + logistic read-out",
+    "dataset": "Salinas",
+    "score_of_the_model": 75.32,
+    "score_of_the_counterpart": 77.51,
+    "difference_in_points": -2.19,
+    "half_width_of_the_95_percent_interval": 1.06,
+    "verdict": "behind",
+    "best_classical_model_of_the_comparison": "SVM (RBF), all bands",
+    "its_score": 81.62
+   },
+   {
+    "model": "Circuit classifier (QNN)",
+    "family": "gate-based (simulated)",
+    "classical_counterpart": "MLP, 8 PCA features, equal parameters",
+    "dataset": "Salinas",
+    "score_of_the_model": 76.46,
+    "score_of_the_counterpart": 75.96,
+    "difference_in_points": 0.5,
+    "half_width_of_the_95_percent_interval": 1.2,
+    "verdict": "level",
+    "best_classical_model_of_the_comparison": "SVM (RBF), all bands",
+    "its_score": 81.62
+   },
+   {
+    "model": "QUBO SVM ensemble",
+    "family": "annealing formulation (simulated annealing)",
+    "classical_counterpart": "SVM ensemble, exact solver",
+    "dataset": "Salinas",
+    "score_of_the_model": 72.29,
+    "score_of_the_counterpart": 72.53,
+    "difference_in_points": -0.24,
+    "half_width_of_the_95_percent_interval": 0.83,
+    "verdict": "level",
+    "best_classical_model_of_the_comparison": "SVM (RBF), all bands",
+    "its_score": 81.62
+   },
+   {
+    "model": "Coreset + weighted QUBO SVM",
+    "family": "annealing formulation (simulated annealing)",
+    "classical_counterpart": "Coreset + weighted SVM, exact solver",
+    "dataset": "Salinas",
+    "score_of_the_model": 70.2,
+    "score_of_the_counterpart": 69.8,
+    "difference_in_points": 0.39,
+    "half_width_of_the_95_percent_interval": 0.7,
+    "verdict": "level",
+    "best_classical_model_of_the_comparison": "SVM (RBF), all bands",
+    "its_score": 81.62
+   },
+   {
+    "model": "QUBO band selection (12 bands) + SVM",
+    "family": "annealing formulation (simulated annealing)",
+    "classical_counterpart": "Greedy band selection (12 bands) + SVM",
+    "dataset": "Salinas",
+    "score_of_the_model": 80.4,
+    "score_of_the_counterpart": 81.19,
+    "difference_in_points": -0.79,
+    "half_width_of_the_95_percent_interval": 1.47,
+    "verdict": "level",
+    "best_classical_model_of_the_comparison": "SVM (RBF), all bands",
+    "its_score": 81.62
+   },
+   {
+    "model": "QBoost on selected bands",
+    "family": "annealing formulation (simulated annealing)",
+    "classical_counterpart": "AdaBoost on the same weak classifiers",
+    "dataset": "Salinas",
+    "score_of_the_model": 61.78,
+    "score_of_the_counterpart": 75.41,
+    "difference_in_points": -13.63,
+    "half_width_of_the_95_percent_interval": 2.24,
+    "verdict": "behind",
+    "best_classical_model_of_the_comparison": "SVM (RBF), all bands",
+    "its_score": 81.62
+   },
+   {
+    "model": "Tensor-train MLP on backbone features",
+    "family": "quantum-inspired tensor network",
+    "classical_counterpart": "Logistic regression on backbone features",
+    "dataset": "EuroSAT test split",
+    "score_of_the_model": 85.84,
+    "score_of_the_counterpart": 91.86,
+    "difference_in_points": -6.02,
+    "half_width_of_the_95_percent_interval": 0.34,
+    "verdict": "behind",
+    "best_classical_model_of_the_comparison": "Logistic regression on backbone features",
+    "its_score": 91.86
+   },
+   {
+    "model": "Quantum transfer learning (8 qubits)",
+    "family": "gate-based (simulated)",
+    "classical_counterpart": "Transfer learning, classical bottleneck of 8",
+    "dataset": "EuroSAT test split",
+    "score_of_the_model": 76.85,
+    "score_of_the_counterpart": 83.46,
+    "difference_in_points": -6.61,
+    "half_width_of_the_95_percent_interval": 2.38,
+    "verdict": "behind",
+    "best_classical_model_of_the_comparison": "Logistic regression on backbone features",
+    "its_score": 91.86
+   },
+   {
+    "model": "Quantum kernel SVM, no entanglement",
+    "family": "gate-based (simulated)",
+    "classical_counterpart": "SVM (RBF), 8 PCA features",
+    "dataset": "EuroSAT test split",
+    "score_of_the_model": 83.3,
+    "score_of_the_counterpart": 83.58,
+    "difference_in_points": -0.29,
+    "half_width_of_the_95_percent_interval": 0.3,
+    "verdict": "level",
+    "best_classical_model_of_the_comparison": "Logistic regression on backbone features",
+    "its_score": 91.86
+   },
+   {
+    "model": "Quantum kernel SVM, ZZ feature map",
+    "family": "gate-based (simulated)",
+    "classical_counterpart": "SVM (RBF), 8 PCA features",
+    "dataset": "EuroSAT test split",
+    "score_of_the_model": 81.1,
+    "score_of_the_counterpart": 83.58,
+    "difference_in_points": -2.48,
+    "half_width_of_the_95_percent_interval": 0.35,
+    "verdict": "behind",
+    "best_classical_model_of_the_comparison": "Logistic regression on backbone features",
+    "its_score": 91.86
+   },
+   {
+    "model": "Quantum extreme learning",
+    "family": "gate-based (simulated)",
+    "classical_counterpart": "Random Fourier features (52) + logistic read-out",
+    "dataset": "EuroSAT test split",
+    "score_of_the_model": 79.97,
+    "score_of_the_counterpart": 83.04,
+    "difference_in_points": -3.08,
+    "half_width_of_the_95_percent_interval": 0.59,
+    "verdict": "behind",
+    "best_classical_model_of_the_comparison": "Logistic regression on backbone features",
+    "its_score": 91.86
+   },
+   {
+    "model": "Readout-qubit circuit on 16 bits (17 qubits)",
+    "family": "gate-based (simulated)",
+    "classical_counterpart": "Logistic regression on the same 16 bits",
+    "dataset": "EuroSAT test split",
+    "score_of_the_model": 67.06,
+    "score_of_the_counterpart": 75.97,
+    "difference_in_points": -8.91,
+    "half_width_of_the_95_percent_interval": 0.8,
+    "verdict": "behind",
+    "best_classical_model_of_the_comparison": "Logistic regression on backbone features",
+    "its_score": 91.86
+   },
+   {
+    "model": "CNN with a 4-qubit layer, no entanglement",
+    "family": "gate-based (simulated)",
+    "classical_counterpart": "CNN with a classical 4-unit layer",
+    "dataset": "EuroSAT test split",
+    "score_of_the_model": 38.73,
+    "score_of_the_counterpart": 36.45,
+    "difference_in_points": 2.27,
+    "half_width_of_the_95_percent_interval": 4.95,
+    "verdict": "level",
+    "best_classical_model_of_the_comparison": "Logistic regression on backbone features",
+    "its_score": 91.86
+   },
+   {
+    "model": "CNN with a 4-qubit entangling layer",
+    "family": "gate-based (simulated)",
+    "classical_counterpart": "CNN with a classical 4-unit layer",
+    "dataset": "EuroSAT test split",
+    "score_of_the_model": 27.66,
+    "score_of_the_counterpart": 36.45,
+    "difference_in_points": -8.79,
+    "half_width_of_the_95_percent_interval": 4.71,
+    "verdict": "behind",
+    "best_classical_model_of_the_comparison": "Logistic regression on backbone features",
+    "its_score": 91.86
+   },
+   {
+    "model": "Quanvolution: random 4-qubit filters + CNN",
+    "family": "gate-based (simulated)",
+    "classical_counterpart": "Random classical filters + CNN",
+    "dataset": "EuroSAT test split",
+    "score_of_the_model": 43.74,
+    "score_of_the_counterpart": 39.0,
+    "difference_in_points": 4.74,
+    "half_width_of_the_95_percent_interval": 1.46,
+    "verdict": "ahead",
+    "best_classical_model_of_the_comparison": "Logistic regression on backbone features",
+    "its_score": 91.86
+   },
+   {
+    "model": "Tensor-train MLP on backbone features",
+    "family": "quantum-inspired tensor network",
+    "classical_counterpart": "Logistic regression on backbone features",
+    "dataset": "Berlin scene",
+    "score_of_the_model": 58.83,
+    "score_of_the_counterpart": 63.47,
+    "difference_in_points": -4.64,
+    "half_width_of_the_95_percent_interval": 2.96,
+    "verdict": "behind",
+    "best_classical_model_of_the_comparison": "Logistic regression on backbone features",
+    "its_score": 63.47
+   },
+   {
+    "model": "Quantum transfer learning (8 qubits)",
+    "family": "gate-based (simulated)",
+    "classical_counterpart": "Transfer learning, classical bottleneck of 8",
+    "dataset": "Berlin scene",
+    "score_of_the_model": 52.39,
+    "score_of_the_counterpart": 59.96,
+    "difference_in_points": -7.58,
+    "half_width_of_the_95_percent_interval": 4.3,
+    "verdict": "behind",
+    "best_classical_model_of_the_comparison": "Logistic regression on backbone features",
+    "its_score": 63.47
+   },
+   {
+    "model": "Quantum kernel SVM, no entanglement",
+    "family": "gate-based (simulated)",
+    "classical_counterpart": "SVM (RBF), 8 PCA features",
+    "dataset": "Berlin scene",
+    "score_of_the_model": 61.75,
+    "score_of_the_counterpart": 62.1,
+    "difference_in_points": -0.35,
+    "half_width_of_the_95_percent_interval": 1.25,
+    "verdict": "level",
+    "best_classical_model_of_the_comparison": "Logistic regression on backbone features",
+    "its_score": 63.47
+   },
+   {
+    "model": "Quantum kernel SVM, ZZ feature map",
+    "family": "gate-based (simulated)",
+    "classical_counterpart": "SVM (RBF), 8 PCA features",
+    "dataset": "Berlin scene",
+    "score_of_the_model": 59.39,
+    "score_of_the_counterpart": 62.1,
+    "difference_in_points": -2.71,
+    "half_width_of_the_95_percent_interval": 1.38,
+    "verdict": "behind",
+    "best_classical_model_of_the_comparison": "Logistic regression on backbone features",
+    "its_score": 63.47
+   },
+   {
+    "model": "Quantum extreme learning",
+    "family": "gate-based (simulated)",
+    "classical_counterpart": "Random Fourier features (52) + logistic read-out",
+    "dataset": "Berlin scene",
+    "score_of_the_model": 62.31,
+    "score_of_the_counterpart": 61.87,
+    "difference_in_points": 0.44,
+    "half_width_of_the_95_percent_interval": 2.71,
+    "verdict": "level",
+    "best_classical_model_of_the_comparison": "Logistic regression on backbone features",
+    "its_score": 63.47
+   },
+   {
+    "model": "Readout-qubit circuit on 16 bits (17 qubits)",
+    "family": "gate-based (simulated)",
+    "classical_counterpart": "Logistic regression on the same 16 bits",
+    "dataset": "Berlin scene",
+    "score_of_the_model": 44.75,
+    "score_of_the_counterpart": 58.88,
+    "difference_in_points": -14.14,
+    "half_width_of_the_95_percent_interval": 2.92,
+    "verdict": "behind",
+    "best_classical_model_of_the_comparison": "Logistic regression on backbone features",
+    "its_score": 63.47
+   },
+   {
+    "model": "CNN with a 4-qubit layer, no entanglement",
+    "family": "gate-based (simulated)",
+    "classical_counterpart": "CNN with a classical 4-unit layer",
+    "dataset": "Berlin scene",
+    "score_of_the_model": 55.77,
+    "score_of_the_counterpart": 53.23,
+    "difference_in_points": 2.55,
+    "half_width_of_the_95_percent_interval": 9.3,
+    "verdict": "level",
+    "best_classical_model_of_the_comparison": "Logistic regression on backbone features",
+    "its_score": 63.47
+   },
+   {
+    "model": "CNN with a 4-qubit entangling layer",
+    "family": "gate-based (simulated)",
+    "classical_counterpart": "CNN with a classical 4-unit layer",
+    "dataset": "Berlin scene",
+    "score_of_the_model": 41.36,
+    "score_of_the_counterpart": 53.23,
+    "difference_in_points": -11.87,
+    "half_width_of_the_95_percent_interval": 10.39,
+    "verdict": "behind",
+    "best_classical_model_of_the_comparison": "Logistic regression on backbone features",
+    "its_score": 63.47
+   },
+   {
+    "model": "Quanvolution: random 4-qubit filters + CNN",
+    "family": "gate-based (simulated)",
+    "classical_counterpart": "Random classical filters + CNN",
+    "dataset": "Berlin scene",
+    "score_of_the_model": 53.44,
+    "score_of_the_counterpart": 48.73,
+    "difference_in_points": 4.71,
+    "half_width_of_the_95_percent_interval": 5.31,
+    "verdict": "level",
+    "best_classical_model_of_the_comparison": "Logistic regression on backbone features",
+    "its_score": 63.47
+   }
+  ]
+ },
+ "where_to_look": {
+  "AGENTS.md": "Short guide for an agent that works in the repository: the map, the commands, and the rules that keep the results trustworthy",
+  "benchmarks/RESULTS.md": "Every result of the benchmark with its tables and figures; generated from result files, the source of truth for a number",
+  "benchmarks/results/summary.json": "This summary as data: findings, research questions with answers, and every model against its classical counterpart",
+  "report/QC4SI_paper.pdf": "The paper, as a PDF",
+  "report/QC4SI_technical_report.pdf": "The technical report, as a PDF: every study with its tables and figures",
+  "benchmarks/README.md": "What is implemented, what is not, and how to run each study",
+  "README.md": "The reading list on quantum computing for Earth observation and for weather and climate modeling, with the inclusion rules",
+  "references.bib": "BibTeX for the reading list, generated from registry metadata",
+  "LICENSE": "The licence, CC BY-NC 4.0: non-commercial use with credit; a commercial use needs permission",
+  "ATTRIBUTION.md": "The credits and terms of every data source, and the two result files under another licence",
+  "CITATION.cff": "How to cite the repository"
+ }
+}

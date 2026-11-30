@@ -1,0 +1,52 @@
+{
+ "what": "Forecasts of the reduced model as fields X_k(t): first test trajectory, first training draw, closures fitted again with the setting and the seed of that draw.",
+ "inputs": "stencil",
+ "input_label": "X_k and two neighbours on each side",
+ "forcings": [
+  20.0,
+  28.0
+ ],
+ "time_units": 4.0,
+ "save_interval": 0.05,
+ "valid_time_threshold": 0.4,
+ "std_of_x": {
+  "20": 5.07515648,
+  "28": 7.14960438
+ },
+ "closures": {
+  "cubic": {
+   "setting": 1e-05,
+   "largest_difference_from_the_saved_forecast": {
+    "20": 0.0,
+    "28": 0.0
+   },
+   "valid_time_of_this_forecast": {
+    "20": 1.15,
+    "28": 0.75
+   }
+  },
+  "mlp_equal": {
+   "setting": 0.1,
+   "largest_difference_from_the_saved_forecast": {
+    "20": 0.0,
+    "28": 0.0
+   },
+   "valid_time_of_this_forecast": {
+    "20": 1.3,
+    "28": 0.85
+   }
+  },
+  "circuit": {
+   "setting": 0.3,
+   "largest_difference_from_the_saved_forecast": {
+    "20": 0.0,
+    "28": 0.0
+   },
+   "valid_time_of_this_forecast": {
+    "20": 1.35,
+    "28": 0.85
+   }
+  }
+ },
+ "runtime_seconds": 87.4684094
+}

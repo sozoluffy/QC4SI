@@ -1,0 +1,958 @@
+{
+  "design": {
+    "scene": "Salinas, corrected hyperspectral cube",
+    "source": "https://doi.org/10.5281/zenodo.15771735",
+    "attribution": "NASA/JPL AVIRIS; Zenodo archive credits NASA as original source.",
+    "license": "No license text is displayed in the Zenodo record.",
+    "md5": {
+      "Salinas_corrected.mat": "485d8802f4a6b4ebc0767d48dd0da06b",
+      "Salinas_gt.mat": "7b8da653a61bb0271b27b37fb926390f"
+    },
+    "protocols": {
+      "blocks": "Fixed 10 by 5 blocks; 30% train regions selected by existing label-count balance algorithm; classes with >=150 pixels on each side retained; up to 100 train pixels/class, three draws.",
+      "random_10": "Random stratified 10% train/90% test pixels, all 16 classes, three draws. Neighborhoods overlap between training and test."
+    },
+    "features": [
+      "spectra",
+      "mean3"
+    ],
+    "svm_grid": {
+      "svc__C": [
+        1,
+        10,
+        100,
+        1000,
+        10000,
+        100000
+      ],
+      "svc__gamma": [
+        "scale",
+        0.001,
+        0.01,
+        0.1,
+        1.0
+      ]
+    },
+    "voting_settings": [
+      [
+        0,
+        0.0
+      ],
+      [
+        1,
+        0.5
+      ],
+      [
+        1,
+        1.0
+      ],
+      [
+        1,
+        2.0
+      ],
+      [
+        1,
+        4.0
+      ],
+      [
+        1,
+        "inf"
+      ],
+      [
+        3,
+        0.5
+      ],
+      [
+        3,
+        1.0
+      ],
+      [
+        3,
+        2.0
+      ],
+      [
+        3,
+        4.0
+      ],
+      [
+        3,
+        "inf"
+      ],
+      [
+        5,
+        0.5
+      ],
+      [
+        5,
+        1.0
+      ],
+      [
+        5,
+        2.0
+      ],
+      [
+        5,
+        4.0
+      ],
+      [
+        5,
+        "inf"
+      ],
+      [
+        7,
+        0.5
+      ],
+      [
+        7,
+        1.0
+      ],
+      [
+        7,
+        2.0
+      ],
+      [
+        7,
+        4.0
+      ],
+      [
+        7,
+        "inf"
+      ],
+      [
+        9,
+        0.5
+      ],
+      [
+        9,
+        1.0
+      ],
+      [
+        9,
+        2.0
+      ],
+      [
+        9,
+        4.0
+      ],
+      [
+        9,
+        "inf"
+      ],
+      [
+        14,
+        0.5
+      ],
+      [
+        14,
+        1.0
+      ],
+      [
+        14,
+        2.0
+      ],
+      [
+        14,
+        4.0
+      ],
+      [
+        14,
+        "inf"
+      ],
+      [
+        20,
+        0.5
+      ],
+      [
+        28,
+        0.5
+      ]
+    ],
+    "pseudo_labeling": {
+      "caps": [
+        0,
+        50,
+        150
+      ],
+      "sampled_target_pool": 3000,
+      "min_margin": 0.1,
+      "weight": 0.25,
+      "iterations": 1
+    },
+    "selection": "Select feature and SVM by training-only 3-fold CV; then voting setting on same folds; then pseudo-label cap on same folds. Spatially grouped folds for blocks, stratified folds for random. Random CV uses up to 100/class while final fit uses all training pixels. Preprocessing refit in each fold. Reuse of folds makes validation scores optimistic.",
+    "target": "Blocks: all pixels in each geometric held-out block, including unlabeled background; random: all pixels except labeled source for pseudolabel pool and all pixels for final prediction. Only source labels enter fitting.",
+    "limits": "Different site and sensor acquisition than Indian Pines, but one Salinas scene and three draws on one fixed partition. Existing block partition and class eligibility use label counts from the whole scene. No test-driven choice; class counts used by split construction. A decision-margin pseudo-label is uncalibrated and unknown/background pixels may be assigned known classes. SVM C and voting grids are finite."
+  },
+  "protocols": {
+    "blocks": {
+      "classes": [
+        "Class 1",
+        "Class 2",
+        "Class 3",
+        "Class 4",
+        "Class 5",
+        "Class 6",
+        "Class 7",
+        "Class 8",
+        "Class 9",
+        "Class 10",
+        "Class 11",
+        "Class 12",
+        "Class 13",
+        "Class 14",
+        "Class 15",
+        "Class 16"
+      ],
+      "train_blocks": [
+        1,
+        2,
+        4,
+        6,
+        8,
+        9,
+        18,
+        20,
+        21,
+        26,
+        31,
+        38,
+        41,
+        45,
+        49
+      ],
+      "runs": [
+        {
+          "seed": 0,
+          "feature": "mean3",
+          "filter": [
+            9,
+            0.5
+          ],
+          "selected_cap": 0,
+          "pseudo_count_by_predicted_class": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "svm": {
+            "overall_accuracy": 85.21373510861949,
+            "average_accuracy": 89.38513255628806,
+            "kappa": 83.14620535088376,
+            "per_class_accuracy": [
+              100.0,
+              99.44,
+              43.35,
+              99.88,
+              77.99,
+              99.93,
+              99.74,
+              75.32,
+              98.75,
+              90.09,
+              94.37,
+              100.0,
+              100.0,
+              85.6,
+              72.99,
+              92.71
+            ]
+          },
+          "voting": {
+            "overall_accuracy": 89.24024760569961,
+            "average_accuracy": 92.23115687299013,
+            "kappa": 87.72581947520295,
+            "per_class_accuracy": [
+              100.0,
+              100.0,
+              47.14,
+              99.65,
+              81.61,
+              100.0,
+              99.95,
+              81.31,
+              100.0,
+              96.35,
+              98.12,
+              99.25,
+              100.0,
+              96.32,
+              82.24,
+              93.75
+            ]
+          },
+          "self_training": {
+            "overall_accuracy": 89.24024760569961,
+            "average_accuracy": 92.23115687299013,
+            "kappa": 87.72581947520295,
+            "per_class_accuracy": [
+              100.0,
+              100.0,
+              47.14,
+              99.65,
+              81.61,
+              100.0,
+              99.95,
+              81.31,
+              100.0,
+              96.35,
+              98.12,
+              99.25,
+              100.0,
+              96.32,
+              82.24,
+              93.75
+            ]
+          },
+          "svm_parameters": {
+            "svc__C": 1000,
+            "svc__gamma": 0.01
+          }
+        },
+        {
+          "seed": 1,
+          "feature": "mean3",
+          "filter": [
+            5,
+            4.0
+          ],
+          "selected_cap": 0,
+          "pseudo_count_by_predicted_class": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "svm": {
+            "overall_accuracy": 86.0517402476057,
+            "average_accuracy": 90.3867554702906,
+            "kappa": 84.04151061655834,
+            "per_class_accuracy": [
+              100.0,
+              99.21,
+              41.96,
+              99.53,
+              93.64,
+              100.0,
+              99.79,
+              79.74,
+              99.85,
+              92.27,
+              96.42,
+              99.81,
+              99.47,
+              88.51,
+              62.24,
+              93.75
+            ]
+          },
+          "voting": {
+            "overall_accuracy": 88.11317449194114,
+            "average_accuracy": 91.96454750765642,
+            "kappa": 86.38354168164707,
+            "per_class_accuracy": [
+              100.0,
+              100.0,
+              42.81,
+              97.41,
+              94.44,
+              99.67,
+              100.0,
+              83.61,
+              100.0,
+              97.77,
+              99.66,
+              99.72,
+              99.47,
+              98.32,
+              64.81,
+              93.75
+            ]
+          },
+          "self_training": {
+            "overall_accuracy": 88.11317449194114,
+            "average_accuracy": 91.96454750765642,
+            "kappa": 86.38354168164707,
+            "per_class_accuracy": [
+              100.0,
+              100.0,
+              42.81,
+              97.41,
+              94.44,
+              99.67,
+              100.0,
+              83.61,
+              100.0,
+              97.77,
+              99.66,
+              99.72,
+              99.47,
+              98.32,
+              64.81,
+              93.75
+            ]
+          },
+          "svm_parameters": {
+            "svc__C": 1000,
+            "svc__gamma": "scale"
+          }
+        },
+        {
+          "seed": 2,
+          "feature": "mean3",
+          "filter": [
+            7,
+            0.5
+          ],
+          "selected_cap": 0,
+          "pseudo_count_by_predicted_class": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "svm": {
+            "overall_accuracy": 84.53924316748423,
+            "average_accuracy": 87.5333223107065,
+            "kappa": 82.25083297286207,
+            "per_class_accuracy": [
+              100.0,
+              100.0,
+              52.24,
+              100.0,
+              53.4,
+              100.0,
+              99.79,
+              85.06,
+              99.6,
+              91.75,
+              88.23,
+              100.0,
+              100.0,
+              81.62,
+              55.62,
+              93.23
+            ]
+          },
+          "voting": {
+            "overall_accuracy": 86.43424433543565,
+            "average_accuracy": 89.37230713575921,
+            "kappa": 84.39931524656792,
+            "per_class_accuracy": [
+              100.0,
+              100.0,
+              56.11,
+              100.0,
+              49.24,
+              100.0,
+              99.95,
+              89.92,
+              100.0,
+              95.16,
+              97.95,
+              99.81,
+              100.0,
+              92.04,
+              56.03,
+              93.75
+            ]
+          },
+          "self_training": {
+            "overall_accuracy": 86.43424433543565,
+            "average_accuracy": 89.37230713575921,
+            "kappa": 84.39931524656792,
+            "per_class_accuracy": [
+              100.0,
+              100.0,
+              56.11,
+              100.0,
+              49.24,
+              100.0,
+              99.95,
+              89.92,
+              100.0,
+              95.16,
+              97.95,
+              99.81,
+              100.0,
+              92.04,
+              56.03,
+              93.75
+            ]
+          },
+          "svm_parameters": {
+            "svc__C": 100000,
+            "svc__gamma": 0.001
+          }
+        }
+      ],
+      "summary": {
+        "overall_accuracy": {
+          "svm": {
+            "mean": 85.26823950790315,
+            "std": 0.6186759526062849
+          },
+          "voting": {
+            "mean": 87.9292221443588,
+            "std": 1.1529071768992785
+          },
+          "self_training": {
+            "mean": 87.9292221443588,
+            "std": 1.1529071768992785
+          },
+          "voting_minus_svm": {
+            "mean": 2.6609826364556617,
+            "std": 0.9679630993040493
+          },
+          "self_training_minus_voting": {
+            "mean": 0.0,
+            "std": 0.0
+          }
+        },
+        "average_accuracy": {
+          "svm": {
+            "mean": 89.10173677909506,
+            "std": 1.1820194792392793
+          },
+          "voting": {
+            "mean": 91.18933717213525,
+            "std": 1.2894362471613818
+          },
+          "self_training": {
+            "mean": 91.18933717213525,
+            "std": 1.2894362471613818
+          },
+          "voting_minus_svm": {
+            "mean": 2.087600393040205,
+            "std": 0.5467848779132475
+          },
+          "self_training_minus_voting": {
+            "mean": 0.0,
+            "std": 0.0
+          }
+        }
+      }
+    },
+    "random_10": {
+      "classes": [
+        "Class 1",
+        "Class 2",
+        "Class 3",
+        "Class 4",
+        "Class 5",
+        "Class 6",
+        "Class 7",
+        "Class 8",
+        "Class 9",
+        "Class 10",
+        "Class 11",
+        "Class 12",
+        "Class 13",
+        "Class 14",
+        "Class 15",
+        "Class 16"
+      ],
+      "train_blocks": [
+        1,
+        2,
+        4,
+        6,
+        8,
+        9,
+        18,
+        20,
+        21,
+        26,
+        31,
+        38,
+        41,
+        45,
+        49
+      ],
+      "runs": [
+        {
+          "seed": 0,
+          "feature": "mean3",
+          "filter": [
+            9,
+            1.0
+          ],
+          "selected_cap": 0,
+          "pseudo_count_by_predicted_class": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "svm": {
+            "overall_accuracy": 97.54280083754156,
+            "average_accuracy": 98.41663373710905,
+            "kappa": 97.26373495209754,
+            "per_class_accuracy": [
+              99.61,
+              100.0,
+              100.0,
+              99.84,
+              98.67,
+              99.97,
+              99.88,
+              94.93,
+              99.84,
+              98.51,
+              96.98,
+              100.0,
+              99.64,
+              95.22,
+              92.49,
+              99.08
+            ]
+          },
+          "voting": {
+            "overall_accuracy": 99.81114258734655,
+            "average_accuracy": 99.8320071709141,
+            "kappa": 99.78972509644831,
+            "per_class_accuracy": [
+              100.0,
+              100.0,
+              100.0,
+              99.92,
+              99.25,
+              100.0,
+              100.0,
+              99.52,
+              100.0,
+              99.53,
+              100.0,
+              99.94,
+              100.0,
+              99.17,
+              99.98,
+              100.0
+            ]
+          },
+          "self_training": {
+            "overall_accuracy": 99.81114258734655,
+            "average_accuracy": 99.8320071709141,
+            "kappa": 99.78972509644831,
+            "per_class_accuracy": [
+              100.0,
+              100.0,
+              100.0,
+              99.92,
+              99.25,
+              100.0,
+              100.0,
+              99.52,
+              100.0,
+              99.53,
+              100.0,
+              99.94,
+              100.0,
+              99.17,
+              99.98,
+              100.0
+            ]
+          },
+          "svm_parameters": {
+            "svc__C": 100000,
+            "svc__gamma": "scale"
+          }
+        },
+        {
+          "seed": 1,
+          "feature": "mean3",
+          "filter": [
+            9,
+            1.0
+          ],
+          "selected_cap": 0,
+          "pseudo_count_by_predicted_class": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "svm": {
+            "overall_accuracy": 97.7213942603769,
+            "average_accuracy": 98.64913370300319,
+            "kappa": 97.46215788034412,
+            "per_class_accuracy": [
+              99.72,
+              100.0,
+              99.33,
+              98.8,
+              99.5,
+              99.94,
+              99.81,
+              95.72,
+              100.0,
+              98.64,
+              99.06,
+              100.0,
+              100.0,
+              97.3,
+              91.96,
+              98.59
+            ]
+          },
+          "voting": {
+            "overall_accuracy": 99.85425134458266,
+            "average_accuracy": 99.79766076228995,
+            "kappa": 99.83771125808344,
+            "per_class_accuracy": [
+              100.0,
+              100.0,
+              100.0,
+              99.04,
+              99.63,
+              100.0,
+              100.0,
+              99.78,
+              100.0,
+              99.8,
+              100.0,
+              100.0,
+              100.0,
+              98.65,
+              99.86,
+              100.0
+            ]
+          },
+          "self_training": {
+            "overall_accuracy": 99.85425134458266,
+            "average_accuracy": 99.79766076228995,
+            "kappa": 99.83771125808344,
+            "per_class_accuracy": [
+              100.0,
+              100.0,
+              100.0,
+              99.04,
+              99.63,
+              100.0,
+              100.0,
+              99.78,
+              100.0,
+              99.8,
+              100.0,
+              100.0,
+              100.0,
+              98.65,
+              99.86,
+              100.0
+            ]
+          },
+          "svm_parameters": {
+            "svc__C": 1000,
+            "svc__gamma": 0.1
+          }
+        },
+        {
+          "seed": 2,
+          "feature": "mean3",
+          "filter": [
+            7,
+            "inf"
+          ],
+          "selected_cap": 0,
+          "pseudo_count_by_predicted_class": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "svm": {
+            "overall_accuracy": 96.70115367245556,
+            "average_accuracy": 98.33211659125685,
+            "kappa": 96.32478918681905,
+            "per_class_accuracy": [
+              99.67,
+              100.0,
+              99.78,
+              99.52,
+              99.42,
+              99.97,
+              99.94,
+              94.13,
+              99.91,
+              98.95,
+              98.44,
+              100.0,
+              99.76,
+              98.23,
+              86.27,
+              99.32
+            ]
+          },
+          "voting": {
+            "overall_accuracy": 99.40468859054891,
+            "average_accuracy": 99.63044563941676,
+            "kappa": 99.33730931358198,
+            "per_class_accuracy": [
+              100.0,
+              100.0,
+              100.0,
+              99.12,
+              100.0,
+              100.0,
+              100.0,
+              97.89,
+              100.0,
+              99.49,
+              100.0,
+              99.94,
+              99.88,
+              98.23,
+              99.53,
+              100.0
+            ]
+          },
+          "self_training": {
+            "overall_accuracy": 99.40468859054891,
+            "average_accuracy": 99.63044563941676,
+            "kappa": 99.33730931358198,
+            "per_class_accuracy": [
+              100.0,
+              100.0,
+              100.0,
+              99.12,
+              100.0,
+              100.0,
+              100.0,
+              97.89,
+              100.0,
+              99.49,
+              100.0,
+              99.94,
+              99.88,
+              98.23,
+              99.53,
+              100.0
+            ]
+          },
+          "svm_parameters": {
+            "svc__C": 10000,
+            "svc__gamma": 0.001
+          }
+        }
+      ],
+      "summary": {
+        "overall_accuracy": {
+          "svm": {
+            "mean": 97.321782923458,
+            "std": 0.4448665740570633
+          },
+          "voting": {
+            "mean": 99.6900275074927,
+            "std": 0.20253117353402533
+          },
+          "self_training": {
+            "mean": 99.6900275074927,
+            "std": 0.20253117353402533
+          },
+          "voting_minus_svm": {
+            "mean": 2.3682445840347035,
+            "std": 0.2434525686015029
+          },
+          "self_training_minus_voting": {
+            "mean": 0.0,
+            "std": 0.0
+          }
+        },
+        "average_accuracy": {
+          "svm": {
+            "mean": 98.46596134378969,
+            "std": 0.13403947645035477
+          },
+          "voting": {
+            "mean": 99.75337119087361,
+            "std": 0.08804520561268668
+          },
+          "self_training": {
+            "mean": 99.75337119087361,
+            "std": 0.08804520561268668
+          },
+          "voting_minus_svm": {
+            "mean": 1.2874098470839073,
+            "std": 0.10921284604688623
+          },
+          "self_training_minus_voting": {
+            "mean": 0.0,
+            "std": 0.0
+          }
+        }
+      }
+    }
+  },
+  "seconds": 236.30614495277405
+}

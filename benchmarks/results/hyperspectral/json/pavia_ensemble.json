@@ -1,0 +1,310 @@
+{
+  "scene": "Pavia University",
+  "members": 5,
+  "protocols": {
+    "blocks": {
+      "runs": [
+        {
+          "seed": 0,
+          "parameters": {
+            "C": 1,
+            "gamma": "scale"
+          },
+          "train_pixels": 900,
+          "baseline": {
+            "overall_accuracy": 85.64223488570119,
+            "average_accuracy": 88.46732833383368,
+            "kappa": 80.4700100834267,
+            "per_class_accuracy": [
+              81.64,
+              85.99,
+              74.93,
+              92.41,
+              100.0,
+              90.44,
+              99.14,
+              71.67,
+              100.0
+            ]
+          },
+          "ensemble": {
+            "overall_accuracy": 84.95447697648522,
+            "average_accuracy": 88.14006247452554,
+            "kappa": 79.61259760153861,
+            "per_class_accuracy": [
+              82.23,
+              84.66,
+              73.21,
+              91.85,
+              100.0,
+              89.93,
+              99.51,
+              71.87,
+              100.0
+            ]
+          }
+        },
+        {
+          "seed": 1,
+          "parameters": {
+            "C": 1,
+            "gamma": "scale"
+          },
+          "train_pixels": 900,
+          "baseline": {
+            "overall_accuracy": 83.29403288137813,
+            "average_accuracy": 88.1250745324325,
+            "kappa": 77.67573421326243,
+            "per_class_accuracy": [
+              83.54,
+              79.77,
+              67.11,
+              94.15,
+              100.0,
+              91.6,
+              99.88,
+              77.28,
+              99.81
+            ]
+          },
+          "ensemble": {
+            "overall_accuracy": 82.94032881378136,
+            "average_accuracy": 88.25807838056944,
+            "kappa": 77.25059998415753,
+            "per_class_accuracy": [
+              83.77,
+              79.05,
+              70.83,
+              94.1,
+              100.0,
+              91.92,
+              99.88,
+              74.96,
+              99.81
+            ]
+          }
+        },
+        {
+          "seed": 2,
+          "parameters": {
+            "C": 1,
+            "gamma": "1.0"
+          },
+          "train_pixels": 900,
+          "baseline": {
+            "overall_accuracy": 78.21117442850593,
+            "average_accuracy": 79.58195986856119,
+            "kappa": 71.01620244214482,
+            "per_class_accuracy": [
+              81.17,
+              76.41,
+              46.71,
+              99.74,
+              77.28,
+              65.59,
+              94.7,
+              83.13,
+              91.51
+            ]
+          },
+          "ensemble": {
+            "overall_accuracy": 75.12608895002292,
+            "average_accuracy": 78.33651691875248,
+            "kappa": 67.66693230202496,
+            "per_class_accuracy": [
+              82.17,
+              69.92,
+              54.91,
+              99.74,
+              71.03,
+              67.08,
+              91.99,
+              81.71,
+              86.49
+            ]
+          }
+        }
+      ],
+      "baseline": {
+        "mean": 82.38248073186175,
+        "std": 3.1014362662685495,
+        "values": [
+          85.64223488570119,
+          83.29403288137813,
+          78.21117442850593
+        ]
+      },
+      "ensemble": {
+        "mean": 81.00696491342984,
+        "std": 4.238924767600369,
+        "values": [
+          84.95447697648522,
+          82.94032881378136,
+          75.12608895002292
+        ]
+      },
+      "paired_delta": {
+        "mean": -1.3755158184319118,
+        "std": 1.2165166964741456,
+        "values": [
+          -0.6877579092159607,
+          -0.353704067596766,
+          -3.085085478483009
+        ]
+      }
+    },
+    "random_10": {
+      "runs": [
+        {
+          "seed": 0,
+          "parameters": {
+            "C": 1,
+            "gamma": "scale"
+          },
+          "train_pixels": 4277,
+          "baseline": {
+            "overall_accuracy": 99.55843008909322,
+            "average_accuracy": 99.41173906972467,
+            "kappa": 99.41476921250964,
+            "per_class_accuracy": [
+              99.51,
+              99.89,
+              98.31,
+              99.02,
+              100.0,
+              99.8,
+              99.83,
+              98.46,
+              99.88
+            ]
+          },
+          "ensemble": {
+            "overall_accuracy": 99.52985791838749,
+            "average_accuracy": 99.32181815080676,
+            "kappa": 99.3768745733445,
+            "per_class_accuracy": [
+              99.46,
+              99.91,
+              98.09,
+              98.88,
+              100.0,
+              99.87,
+              99.67,
+              98.37,
+              99.65
+            ]
+          }
+        },
+        {
+          "seed": 1,
+          "parameters": {
+            "C": 10,
+            "gamma": "scale"
+          },
+          "train_pixels": 4277,
+          "baseline": {
+            "overall_accuracy": 99.52726044832333,
+            "average_accuracy": 99.23654069161678,
+            "kappa": 99.37345200196567,
+            "per_class_accuracy": [
+              99.65,
+              99.96,
+              96.29,
+              99.49,
+              100.0,
+              99.98,
+              99.75,
+              98.01,
+              100.0
+            ]
+          },
+          "ensemble": {
+            "overall_accuracy": 99.51946803813087,
+            "average_accuracy": 99.21897893469135,
+            "kappa": 99.36311278204255,
+            "per_class_accuracy": [
+              99.65,
+              99.96,
+              96.29,
+              99.46,
+              100.0,
+              100.0,
+              99.67,
+              97.95,
+              100.0
+            ]
+          }
+        },
+        {
+          "seed": 2,
+          "parameters": {
+            "C": 10,
+            "gamma": "0.1"
+          },
+          "train_pixels": 4277,
+          "baseline": {
+            "overall_accuracy": 99.64674407127458,
+            "average_accuracy": 99.51354219165535,
+            "kappa": 99.53191176494607,
+            "per_class_accuracy": [
+              99.72,
+              99.93,
+              98.57,
+              99.75,
+              100.0,
+              99.93,
+              99.75,
+              97.98,
+              100.0
+            ]
+          },
+          "ensemble": {
+            "overall_accuracy": 99.61297696044053,
+            "average_accuracy": 99.47224237474033,
+            "kappa": 99.48718108259185,
+            "per_class_accuracy": [
+              99.55,
+              99.92,
+              98.2,
+              99.71,
+              100.0,
+              99.98,
+              99.92,
+              98.1,
+              99.88
+            ]
+          }
+        }
+      ],
+      "baseline": {
+        "mean": 99.57747820289705,
+        "std": 0.050604393867210905,
+        "values": [
+          99.55843008909322,
+          99.52726044832333,
+          99.64674407127458
+        ]
+      },
+      "ensemble": {
+        "mean": 99.55410097231963,
+        "std": 0.041847133600333764,
+        "values": [
+          99.52985791838749,
+          99.51946803813087,
+          99.61297696044053
+        ]
+      },
+      "paired_delta": {
+        "mean": -0.023377230577414327,
+        "std": 0.011222353305124326,
+        "values": [
+          -0.02857217070572915,
+          -0.007792410192465127,
+          -0.03376711083404871
+        ]
+      }
+    }
+  },
+  "design": "Predeclared five-member bagging follow-up to the best Pavia CORAL/LDA SVM.\n\nSame 100 labels/class and seeds 0,1,2; random_10 also uses three draws. Member\nzero reproduces the original model. Four class-stratified bootstrap members\nrefit LDA and angle scaling, retaining member zero's training-selected SVM\nparameters. Equal averaging of OVR scores is fixed in advance. The engineered\nfeature matrix and CORAL transform are shared. No test labels select members.\n",
+  "limitations": "Baseline reproduces legacy CV with LDA fitted before SVM CV; inner scores are optimistic. Bootstrap ensemble is fixed, not selected by those scores. CORAL uses unlabeled target statistics. Three draws on the existing label-count-informed partition, not independent scenes. Random-pixel neighbourhoods overlap."
+}

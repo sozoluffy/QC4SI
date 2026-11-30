@@ -1,0 +1,437 @@
+{
+  "theory": {
+    "papers": [
+      "Cristianini et al. 2001, On kernel-target alignment",
+      "Huang et al. 2021, Power of data in quantum machine learning"
+    ],
+    "kernels": [
+      {
+        "variant": "spectral",
+        "kernel": "rbf8",
+        "label": "SVM (RBF), 8 PCA features",
+        "alignment": 0.5157724259798153,
+        "held_out_accuracy": 65.89375777821445,
+        "in_region_accuracy": 82.20772350555458
+      },
+      {
+        "variant": "spectral",
+        "kernel": "product",
+        "label": "Quantum kernel, no entanglement",
+        "alignment": 0.4980642929435632,
+        "held_out_accuracy": 65.73000589506779,
+        "in_region_accuracy": 81.75806736025392,
+        "geometric_difference_vs_rbf": 1.6629214185725867
+      },
+      {
+        "variant": "spectral",
+        "kernel": "zz",
+        "label": "Quantum kernel, ZZ feature map",
+        "alignment": 0.30473694777647126,
+        "held_out_accuracy": 59.95938953297963,
+        "in_region_accuracy": 75.54223241050961,
+        "geometric_difference_vs_rbf": 48.13526325141572
+      },
+      {
+        "variant": "spatial",
+        "kernel": "rbf8",
+        "label": "SVM (RBF), 8 PCA features",
+        "alignment": 0.6866642534794124,
+        "held_out_accuracy": 77.71664374140303,
+        "in_region_accuracy": 97.91042144242638
+      },
+      {
+        "variant": "spatial",
+        "kernel": "product",
+        "label": "Quantum kernel, no entanglement",
+        "alignment": 0.645260126860711,
+        "held_out_accuracy": 68.40243662802122,
+        "in_region_accuracy": 97.04637630047611,
+        "geometric_difference_vs_rbf": 2.0347551583871892
+      },
+      {
+        "variant": "spatial",
+        "kernel": "zz",
+        "label": "Quantum kernel, ZZ feature map",
+        "alignment": 0.5349438184752919,
+        "held_out_accuracy": 57.97471670924216,
+        "in_region_accuracy": 97.40786457414919,
+        "geometric_difference_vs_rbf": 28.46458460077028
+      }
+    ],
+    "alignment_accuracy_rank_correlation": 0.942857142857143,
+    "sqrt_training_size": 30.0,
+    "engineered_labels": {
+      "quantum": {
+        "geometric_difference": 12.455439406731825,
+        "sqrt_n": 24.49489742783178,
+        "quantum_kernel_accuracy": {
+          "mean": 67.4,
+          "std": 3.7202150475476548
+        },
+        "classical_kernel_accuracy": {
+          "mean": 54.1,
+          "std": 1.3928388277184154
+        }
+      },
+      "classical": {
+        "geometric_difference": 9.434693103572398,
+        "sqrt_n": 24.49489742783178,
+        "quantum_kernel_accuracy": {
+          "mean": 70.0,
+          "std": 1.140175425099138
+        },
+        "classical_kernel_accuracy": {
+          "mean": 97.4,
+          "std": 0.8
+        }
+      }
+    },
+    "real_labels_same_600_pixels": {
+      "quantum_kernel_accuracy": {
+        "mean": 25.8,
+        "std": 2.0639767440550294
+      },
+      "classical_kernel_accuracy": {
+        "mean": 82.5,
+        "std": 3.1622776601683795
+      }
+    },
+    "note": "Kernels are normalized to trace N and regularized with ridge 0.01 before inversion."
+  },
+  "accuracy": {
+    "published": {
+      "SVM, 30% training": 94.34,
+      "2D-CNN, 10% training": 96.63,
+      "3D-CNN, 10% training": 96.34,
+      "SSRN, 10% training": 99.62,
+      "HybridSN, 10% training": 99.72
+    },
+    "published_source": "Roy et al. 2020, HybridSN, arXiv:1902.06701v3, Tables II and V",
+    "variants": {
+      "spectral": "Spectra",
+      "normalized": "Unit-norm spectra",
+      "spatial": "Spatial-spectral"
+    },
+    "models": {
+      "svm": "SVM (RBF), all features",
+      "tt": "Tensor-train MLP (rank 4)",
+      "rbf8": "SVM (RBF), 8 PCA features",
+      "product": "Quantum kernel, no entanglement",
+      "zz": "Quantum kernel, ZZ feature map"
+    },
+    "svm_30_percent_random": {
+      "mean": 95.07714915503306,
+      "std": 0.11689265914100844,
+      "published": 94.34
+    },
+    "overall_accuracy": {
+      "blocks": {
+        "spectral": {
+          "svm": {
+            "mean": 56.990022051920256,
+            "std": 1.036835522662639
+          },
+          "tt": {
+            "mean": 64.76168642606056,
+            "std": 0.7438750595371768
+          },
+          "rbf8": {
+            "mean": 68.41772013711493,
+            "std": 1.8541637290163024
+          },
+          "product": {
+            "mean": 68.5006877579092,
+            "std": 2.0200071948499536
+          },
+          "zz": {
+            "mean": 62.67985415165608,
+            "std": 2.0603801927859164
+          }
+        },
+        "normalized": {
+          "svm": {
+            "mean": 56.46492434662999,
+            "std": 1.3018703822277569
+          },
+          "tt": {
+            "mean": 57.79240627933888,
+            "std": 2.8254463585807095
+          },
+          "rbf8": {
+            "mean": 65.44180258072969,
+            "std": 3.460105835625317
+          },
+          "product": {
+            "mean": 64.06192004541386,
+            "std": 3.5029885446635167
+          },
+          "zz": {
+            "mean": 67.04111263946203,
+            "std": 0.19826529699782294
+          }
+        },
+        "spatial": {
+          "svm": {
+            "mean": 69.04652736839807,
+            "std": 8.45069103548506
+          },
+          "tt": {
+            "mean": 59.671186218641516,
+            "std": 3.452735799794655
+          },
+          "rbf8": {
+            "mean": 66.92648632125936,
+            "std": 9.248970127297383
+          },
+          "product": {
+            "mean": 60.21375079146744,
+            "std": 5.922562711985025
+          },
+          "zz": {
+            "mean": 58.25091155214951,
+            "std": 4.765162417701888
+          }
+        }
+      },
+      "random_10": {
+        "spectral": {
+          "svm": {
+            "mean": 94.17127717603054,
+            "std": 0.1038988025662988
+          },
+          "tt": {
+            "mean": 93.30242343956986,
+            "std": 0.13117223823995516
+          },
+          "rbf8": {
+            "mean": 87.26979921556403,
+            "std": 0.2623444764799032
+          },
+          "product": {
+            "mean": 82.14758824904543,
+            "std": 4.878048780487802
+          },
+          "zz": {
+            "mean": 83.17748512948388,
+            "std": 0.4584534663238031
+          }
+        },
+        "normalized": {
+          "svm": {
+            "mean": 91.2036676277306,
+            "std": 0.12857476817579538
+          },
+          "tt": {
+            "mean": 90.58936595755733,
+            "std": 0.1376659134003475
+          },
+          "rbf8": {
+            "mean": 85.68793994649212,
+            "std": 0.2181874853892296
+          },
+          "product": {
+            "mean": 85.40481570949895,
+            "std": 0.12987350320787527
+          },
+          "zz": {
+            "mean": 84.72817475778592,
+            "std": 0.12337982804748293
+          }
+        },
+        "spatial": {
+          "svm": {
+            "mean": 99.0519234265825,
+            "std": 0.007792410192472232
+          },
+          "tt": {
+            "mean": 98.01163666588742,
+            "std": 0.10000259747006623
+          },
+          "rbf8": {
+            "mean": 96.33107353437751,
+            "std": 0.9234006078079986
+          },
+          "product": {
+            "mean": 96.17132912543184,
+            "std": 1.0649627263045787
+          },
+          "zz": {
+            "mean": 97.32070962882153,
+            "std": 0.377931894334914
+          }
+        }
+      }
+    },
+    "classes": {
+      "blocks": 9,
+      "random_10": 9
+    }
+  },
+  "low_data": {
+    "papers": [
+      "Caro et al. 2022, Generalization in quantum machine learning from few training data"
+    ],
+    "pixels_per_class": [
+      5,
+      10,
+      20,
+      50,
+      100
+    ],
+    "held_out_accuracy": {
+      "SVM (RBF), all bands": [
+        56.1,
+        57.11,
+        57.07,
+        59.11,
+        56.99
+      ],
+      "Dense MLP, 64 hidden units": [
+        53.53,
+        57.13,
+        54.78,
+        63.91,
+        62.66
+      ],
+      "Tensor-train MLP, rank 1": [
+        59.56,
+        55.45,
+        58.8,
+        65.35,
+        64.53
+      ],
+      "Quantum kernel, no entanglement": [
+        53.29,
+        56.7,
+        55.98,
+        67.62,
+        68.5
+      ],
+      "Circuit classifier": [
+        42.17,
+        53.22,
+        55.33,
+        62.95,
+        null
+      ]
+    },
+    "generalization_gap": {
+      "SVM (RBF), all bands": [
+        30.76,
+        20.32,
+        13.07,
+        6.2,
+        5.01
+      ],
+      "Dense MLP, 64 hidden units": [
+        36.55,
+        19.64,
+        13.13,
+        7.84,
+        5.02
+      ],
+      "Tensor-train MLP, rank 1": [
+        27.15,
+        13.4,
+        10.44,
+        7.85,
+        5.71
+      ],
+      "Quantum kernel, no entanglement": [
+        33.75,
+        27.91,
+        17.57,
+        12.02,
+        9.55
+      ],
+      "Circuit classifier": [
+        46.04,
+        24.04,
+        12.1,
+        8.63,
+        null
+      ]
+    },
+    "held_out_accuracy_std": {
+      "SVM (RBF), all bands": [
+        10.02,
+        2.88,
+        6.89,
+        2.28,
+        1.04
+      ],
+      "Dense MLP, 64 hidden units": [
+        11.28,
+        2.85,
+        3.91,
+        0.5,
+        2.43
+      ],
+      "Tensor-train MLP, rank 1": [
+        8.52,
+        3.68,
+        2.65,
+        0.78,
+        1.5
+      ],
+      "Quantum kernel, no entanglement": [
+        6.68,
+        4.25,
+        5.41,
+        1.44,
+        2.02
+      ],
+      "Circuit classifier": [
+        12.95,
+        3.43,
+        5.0,
+        1.33,
+        null
+      ]
+    },
+    "generalization_gap_std": {
+      "SVM (RBF), all bands": [
+        8.4,
+        2.9,
+        2.02,
+        2.43,
+        0.3
+      ],
+      "Dense MLP, 64 hidden units": [
+        5.12,
+        3.04,
+        1.14,
+        1.28,
+        0.99
+      ],
+      "Tensor-train MLP, rank 1": [
+        7.96,
+        4.93,
+        0.98,
+        0.87,
+        0.89
+      ],
+      "Quantum kernel, no entanglement": [
+        7.34,
+        4.83,
+        1.83,
+        4.08,
+        3.24
+      ],
+      "Circuit classifier": [
+        8.55,
+        1.16,
+        1.02,
+        2.16,
+        null
+      ]
+    },
+    "parameters": {
+      "SVM (RBF), all bands": null,
+      "Dense MLP, 64 hidden units": 8841,
+      "Tensor-train MLP, rank 1": 713,
+      "Quantum kernel, no entanglement": null,
+      "Circuit classifier": 153
+    }
+  }
+}

@@ -1,0 +1,664 @@
+{
+  "protocol": {
+    "task": "Forest against the other nine EuroSAT classes",
+    "training": "500 forest and 500 other patches drawn from the EuroSAT training split, the same draw for every model; three draws",
+    "training_patches": 1000,
+    "eurosat_test": {
+      "patches": 5400,
+      "forest": 600
+    },
+    "berlin": "decision compared with ESA WorldCover 2021 on patches that are at least 90% or at most 10% tree cover",
+    "berlin_patches_compared": 613,
+    "berlin_patches_with_tree_cover": 415,
+    "fixed_in_advance": "200 rounds for trees and 30 for networks; decision stumps; gradient boosting at learning rate 0.1; 30 epochs per network learner",
+    "chosen_on_training_data": "learning rate of the network learners (0.03, 0.1, 0.3, 1.0), by three-fold cross-validation",
+    "simulation": "Exact state-vector simulation without noise or shot sampling; the QUBO is solved by simulated annealing."
+  },
+  "models": {
+    "adaboost_stump_all": {
+      "label": "AdaBoost, decision stumps, 512 backbone features",
+      "family": "classical",
+      "papers": [
+        "Freund & Schapire 1997, A decision-theoretic generalization of on-line learning and an application to boosting",
+        "Zhu et al. 2009, Multi-class AdaBoost"
+      ],
+      "note": "200 rounds of the standard algorithm.",
+      "details_per_draw": [
+        {
+          "rounds_requested": 200,
+          "rounds_used": 200,
+          "training_images": 1000
+        },
+        {
+          "rounds_requested": 200,
+          "rounds_used": 200,
+          "training_images": 1000
+        },
+        {
+          "rounds_requested": 200,
+          "rounds_used": 200,
+          "training_images": 1000
+        }
+      ],
+      "eurosat_accuracy": {
+        "mean": 97.61728395061728,
+        "std": 0.30025645696333647
+      },
+      "eurosat_balanced_accuracy": {
+        "mean": 97.78472222222221,
+        "std": 0.10146971664029446
+      },
+      "berlin_agreement": {
+        "mean": 68.56987493202828,
+        "std": 1.0683459871880663
+      },
+      "berlin_balanced_agreement": {
+        "mean": 76.5230619447487,
+        "std": 0.6430443401971021
+      }
+    },
+    "gradient_boosting_all": {
+      "label": "Gradient boosting, 512 backbone features",
+      "family": "classical",
+      "papers": [
+        "Friedman 2001, Greedy function approximation: A gradient boosting machine"
+      ],
+      "note": "200 rounds, learning rate 0.1, depth-3 trees, as in scikit-learn.",
+      "details_per_draw": [
+        {
+          "rounds_requested": 200,
+          "rounds_used": 200,
+          "training_images": 1000
+        },
+        {
+          "rounds_requested": 200,
+          "rounds_used": 200,
+          "training_images": 1000
+        },
+        {
+          "rounds_requested": 200,
+          "rounds_used": 200,
+          "training_images": 1000
+        }
+      ],
+      "eurosat_accuracy": {
+        "mean": 97.51234567901236,
+        "std": 0.3784106697282486
+      },
+      "eurosat_balanced_accuracy": {
+        "mean": 97.65277777777779,
+        "std": 0.20559543532065358
+      },
+      "berlin_agreement": {
+        "mean": 68.51549755301794,
+        "std": 1.2207691310844773
+      },
+      "berlin_balanced_agreement": {
+        "mean": 76.43888686057362,
+        "std": 0.7369172290287378
+      }
+    },
+    "adaboost_mlp_angles": {
+      "label": "AdaBoost, MLPs of equal parameter count, 8 PCA features",
+      "family": "classical",
+      "papers": [
+        "Freund & Schapire 1997, A decision-theoretic generalization of on-line learning and an application to boosting",
+        "Zhu et al. 2009, Multi-class AdaBoost"
+      ],
+      "note": "The same boosting with one-hidden-layer networks sized to the circuit's parameter count, their learning rate chosen the same way: a classical control for the circuits.",
+      "details_per_draw": [
+        {
+          "learning_rate": 0.1,
+          "validation_accuracy": {
+            "0.03": 96.4,
+            "0.1": 96.9,
+            "0.3": 65.92,
+            "1.0": 49.9
+          },
+          "rounds_requested": 30,
+          "rounds_used": 10,
+          "parameters_per_learner": 35,
+          "training_images": 1000
+        },
+        {
+          "learning_rate": 0.03,
+          "validation_accuracy": {
+            "0.03": 97.6,
+            "0.1": 97.6,
+            "0.3": 97.3,
+            "1.0": 64.91
+          },
+          "rounds_requested": 30,
+          "rounds_used": 6,
+          "parameters_per_learner": 35,
+          "training_images": 1000
+        },
+        {
+          "learning_rate": 0.1,
+          "validation_accuracy": {
+            "0.03": 96.1,
+            "0.1": 96.7,
+            "0.3": 95.6,
+            "1.0": 49.9
+          },
+          "rounds_requested": 30,
+          "rounds_used": 7,
+          "parameters_per_learner": 35,
+          "training_images": 1000
+        }
+      ],
+      "eurosat_accuracy": {
+        "mean": 96.6604938271605,
+        "std": 0.5344410079484799
+      },
+      "eurosat_balanced_accuracy": {
+        "mean": 96.93055555555554,
+        "std": 0.1902448268305854
+      },
+      "berlin_agreement": {
+        "mean": 60.9026644915715,
+        "std": 3.333470826317365
+      },
+      "berlin_balanced_agreement": {
+        "mean": 71.03646910875827,
+        "std": 2.409769793568589
+      }
+    },
+    "adaboost_mlp4_angles": {
+      "label": "AdaBoost, MLPs of equal read-out width, 8 PCA features",
+      "family": "classical",
+      "papers": [
+        "Freund & Schapire 1997, A decision-theoretic generalization of on-line learning and an application to boosting",
+        "Zhu et al. 2009, Multi-class AdaBoost"
+      ],
+      "note": "The same boosting with one-hidden-layer networks with four hidden units, as many as the circuit has read-out values, which gives them more parameters than the circuit, their learning rate chosen the same way: a classical control for the circuits.",
+      "details_per_draw": [
+        {
+          "learning_rate": 0.1,
+          "validation_accuracy": {
+            "0.03": 97.0,
+            "0.1": 97.1,
+            "0.3": 65.52,
+            "1.0": 49.9
+          },
+          "rounds_requested": 30,
+          "rounds_used": 9,
+          "parameters_per_learner": 46,
+          "training_images": 1000
+        },
+        {
+          "learning_rate": 0.1,
+          "validation_accuracy": {
+            "0.03": 97.4,
+            "0.1": 97.6,
+            "0.3": 96.9,
+            "1.0": 65.62
+          },
+          "rounds_requested": 30,
+          "rounds_used": 13,
+          "parameters_per_learner": 46,
+          "training_images": 1000
+        },
+        {
+          "learning_rate": 0.1,
+          "validation_accuracy": {
+            "0.03": 96.1,
+            "0.1": 96.6,
+            "0.3": 96.4,
+            "1.0": 65.27
+          },
+          "rounds_requested": 30,
+          "rounds_used": 6,
+          "parameters_per_learner": 46,
+          "training_images": 1000
+        }
+      ],
+      "eurosat_accuracy": {
+        "mean": 96.70987654320987,
+        "std": 0.15145486600475894
+      },
+      "eurosat_balanced_accuracy": {
+        "mean": 97.07986111111113,
+        "std": 0.10634300577162387
+      },
+      "berlin_agreement": {
+        "mean": 60.848287112561174,
+        "std": 2.7907835607082814
+      },
+      "berlin_balanced_agreement": {
+        "mean": 70.99630846618798,
+        "std": 2.0020633501839855
+      }
+    },
+    "adaboost_circuit_angles": {
+      "label": "AdaBoost, 4-qubit circuits, 8 PCA features",
+      "family": "gate",
+      "papers": [
+        "Freund & Schapire 1997, A decision-theoretic generalization of on-line learning and an application to boosting",
+        "Zhu et al. 2009, Multi-class AdaBoost",
+        "Schuld & Petruccione 2018, Quantum ensembles of quantum classifiers",
+        "Wang et al. 2024, Supervised learning guarantee for quantum AdaBoost"
+      ],
+      "note": "Each weak learner is a four-qubit, two-layer circuit trained for 30 epochs on the weighted training set; the ensemble votes with the AdaBoost weights. The learning rate is chosen by cross-validation on the training data.",
+      "details_per_draw": [
+        {
+          "learning_rate": 0.3,
+          "validation_accuracy": {
+            "0.03": 96.9,
+            "0.1": 96.9,
+            "0.3": 97.0,
+            "1.0": 94.5
+          },
+          "rounds_requested": 30,
+          "rounds_used": 30,
+          "parameters_per_learner": 34,
+          "training_images": 1000
+        },
+        {
+          "learning_rate": 0.1,
+          "validation_accuracy": {
+            "0.03": 96.9,
+            "0.1": 97.0,
+            "0.3": 96.7,
+            "1.0": 92.1
+          },
+          "rounds_requested": 30,
+          "rounds_used": 30,
+          "parameters_per_learner": 34,
+          "training_images": 1000
+        },
+        {
+          "learning_rate": 0.03,
+          "validation_accuracy": {
+            "0.03": 96.5,
+            "0.1": 96.1,
+            "0.3": 96.2,
+            "1.0": 94.4
+          },
+          "rounds_requested": 30,
+          "rounds_used": 22,
+          "parameters_per_learner": 34,
+          "training_images": 1000
+        }
+      ],
+      "eurosat_accuracy": {
+        "mean": 97.12345679012346,
+        "std": 0.2401861291153547
+      },
+      "eurosat_balanced_accuracy": {
+        "mean": 96.89930555555556,
+        "std": 0.17867611569817496
+      },
+      "berlin_agreement": {
+        "mean": 65.79662860250136,
+        "std": 1.2085976493144557
+      },
+      "berlin_balanced_agreement": {
+        "mean": 74.60691249847876,
+        "std": 0.892614890397302
+      }
+    },
+    "bagged_mlp_angles": {
+      "label": "Bagging, MLPs of equal parameter count, 8 PCA features",
+      "family": "classical",
+      "papers": [
+        "Freund & Schapire 1997, A decision-theoretic generalization of on-line learning and an application to boosting",
+        "Zhu et al. 2009, Multi-class AdaBoost"
+      ],
+      "note": "The same bagging with one-hidden-layer networks sized to the circuit's parameter count, their learning rate chosen the same way: a classical control for the circuits.",
+      "details_per_draw": [
+        {
+          "learning_rate": 0.3,
+          "validation_accuracy": {
+            "0.03": 96.6,
+            "0.1": 96.8,
+            "0.3": 97.0,
+            "1.0": 65.17
+          },
+          "rounds_requested": 30,
+          "rounds_used": 30,
+          "parameters_per_learner": 35,
+          "training_images": 1000
+        },
+        {
+          "learning_rate": 0.03,
+          "validation_accuracy": {
+            "0.03": 97.7,
+            "0.1": 97.6,
+            "0.3": 97.4,
+            "1.0": 81.13
+          },
+          "rounds_requested": 30,
+          "rounds_used": 30,
+          "parameters_per_learner": 35,
+          "training_images": 1000
+        },
+        {
+          "learning_rate": 0.1,
+          "validation_accuracy": {
+            "0.03": 96.2,
+            "0.1": 96.5,
+            "0.3": 96.1,
+            "1.0": 49.9
+          },
+          "rounds_requested": 30,
+          "rounds_used": 30,
+          "parameters_per_learner": 35,
+          "training_images": 1000
+        }
+      ],
+      "eurosat_accuracy": {
+        "mean": 96.5,
+        "std": 0.3542801198094225
+      },
+      "eurosat_balanced_accuracy": {
+        "mean": 96.9375,
+        "std": 0.11998022599424453
+      },
+      "berlin_agreement": {
+        "mean": 61.12017400761283,
+        "std": 3.609445736873541
+      },
+      "berlin_balanced_agreement": {
+        "mean": 71.1971116790394,
+        "std": 2.61495577497826
+      }
+    },
+    "bagged_mlp4_angles": {
+      "label": "Bagging, MLPs of equal read-out width, 8 PCA features",
+      "family": "classical",
+      "papers": [
+        "Freund & Schapire 1997, A decision-theoretic generalization of on-line learning and an application to boosting",
+        "Zhu et al. 2009, Multi-class AdaBoost"
+      ],
+      "note": "The same bagging with one-hidden-layer networks with four hidden units, as many as the circuit has read-out values, which gives them more parameters than the circuit, their learning rate chosen the same way: a classical control for the circuits.",
+      "details_per_draw": [
+        {
+          "learning_rate": 0.1,
+          "validation_accuracy": {
+            "0.03": 96.8,
+            "0.1": 96.8,
+            "0.3": 96.7,
+            "1.0": 65.17
+          },
+          "rounds_requested": 30,
+          "rounds_used": 30,
+          "parameters_per_learner": 46,
+          "training_images": 1000
+        },
+        {
+          "learning_rate": 0.03,
+          "validation_accuracy": {
+            "0.03": 97.7,
+            "0.1": 97.6,
+            "0.3": 97.3,
+            "1.0": 65.92
+          },
+          "rounds_requested": 30,
+          "rounds_used": 30,
+          "parameters_per_learner": 46,
+          "training_images": 1000
+        },
+        {
+          "learning_rate": 0.03,
+          "validation_accuracy": {
+            "0.03": 96.4,
+            "0.1": 96.3,
+            "0.3": 95.7,
+            "1.0": 78.83
+          },
+          "rounds_requested": 30,
+          "rounds_used": 30,
+          "parameters_per_learner": 46,
+          "training_images": 1000
+        }
+      ],
+      "eurosat_accuracy": {
+        "mean": 96.4567901234568,
+        "std": 0.3107336530531692
+      },
+      "eurosat_balanced_accuracy": {
+        "mean": 96.96180555555556,
+        "std": 0.07902643525515313
+      },
+      "berlin_agreement": {
+        "mean": 61.60957041870582,
+        "std": 3.4843978996412845
+      },
+      "berlin_balanced_agreement": {
+        "mean": 71.55855746217192,
+        "std": 2.5165291102047904
+      }
+    },
+    "bagged_circuit_angles": {
+      "label": "Bagging, 4-qubit circuits, 8 PCA features",
+      "family": "gate",
+      "papers": [
+        "Freund & Schapire 1997, A decision-theoretic generalization of on-line learning and an application to boosting",
+        "Zhu et al. 2009, Multi-class AdaBoost",
+        "Schuld & Petruccione 2018, Quantum ensembles of quantum classifiers",
+        "Wang et al. 2024, Supervised learning guarantee for quantum AdaBoost"
+      ],
+      "note": "The same circuits trained on bootstrap samples and given equal votes: what an ensemble gains without boosting.",
+      "details_per_draw": [
+        {
+          "learning_rate": 0.3,
+          "validation_accuracy": {
+            "0.03": 96.1,
+            "0.1": 97.1,
+            "0.3": 97.2,
+            "1.0": 96.2
+          },
+          "rounds_requested": 30,
+          "rounds_used": 30,
+          "parameters_per_learner": 34,
+          "training_images": 1000
+        },
+        {
+          "learning_rate": 0.1,
+          "validation_accuracy": {
+            "0.03": 96.4,
+            "0.1": 97.5,
+            "0.3": 97.4,
+            "1.0": 96.1
+          },
+          "rounds_requested": 30,
+          "rounds_used": 30,
+          "parameters_per_learner": 34,
+          "training_images": 1000
+        },
+        {
+          "learning_rate": 0.1,
+          "validation_accuracy": {
+            "0.03": 96.0,
+            "0.1": 96.7,
+            "0.3": 96.5,
+            "1.0": 94.5
+          },
+          "rounds_requested": 30,
+          "rounds_used": 30,
+          "parameters_per_learner": 34,
+          "training_images": 1000
+        }
+      ],
+      "eurosat_accuracy": {
+        "mean": 96.70987654320989,
+        "std": 0.35049554485378587
+      },
+      "eurosat_balanced_accuracy": {
+        "mean": 97.17708333333333,
+        "std": 0.09660019266141359
+      },
+      "berlin_agreement": {
+        "mean": 66.55791190864602,
+        "std": 1.3906157534034174
+      },
+      "berlin_balanced_agreement": {
+        "mean": 75.2131759360675,
+        "std": 1.0028293926920933
+      }
+    },
+    "qboost": {
+      "label": "QBoost: stumps chosen by a QUBO, 16 PCA features",
+      "family": "annealing",
+      "papers": [
+        "Neven et al. 2008, Training a binary classifier with the quantum adiabatic algorithm",
+        "Boyda et al. 2017, Deploying a quantum annealing processor to detect tree cover in aerial imagery of California"
+      ],
+      "note": "A QUBO picks a subset of 288 decision stumps on 16 principal components of the backbone features; solved by simulated annealing.",
+      "details_per_draw": [
+        {
+          "weak_classifiers_selected": 8,
+          "weak_classifiers_available": 288
+        },
+        {
+          "weak_classifiers_selected": 5,
+          "weak_classifiers_available": 288
+        },
+        {
+          "weak_classifiers_selected": 8,
+          "weak_classifiers_available": 288
+        }
+      ],
+      "eurosat_accuracy": {
+        "mean": 86.98765432098764,
+        "std": 0.6295085819250308
+      },
+      "eurosat_balanced_accuracy": {
+        "mean": 90.6875,
+        "std": 1.7854178821466138
+      },
+      "berlin_agreement": {
+        "mean": 63.67591082109842,
+        "std": 7.199203551249748
+      },
+      "berlin_balanced_agreement": {
+        "mean": 70.2237231755304,
+        "std": 4.909464690904161
+      }
+    },
+    "adaboost_tree_angles": {
+      "label": "AdaBoost, depth-3 trees, 8 PCA features",
+      "family": "classical",
+      "papers": [
+        "Freund & Schapire 1997, A decision-theoretic generalization of on-line learning and an application to boosting",
+        "Zhu et al. 2009, Multi-class AdaBoost"
+      ],
+      "note": "200 rounds of the standard algorithm.",
+      "details_per_draw": [
+        {
+          "rounds_requested": 200,
+          "rounds_used": 200,
+          "training_images": 1000
+        },
+        {
+          "rounds_requested": 200,
+          "rounds_used": 200,
+          "training_images": 1000
+        },
+        {
+          "rounds_requested": 200,
+          "rounds_used": 200,
+          "training_images": 1000
+        }
+      ],
+      "eurosat_accuracy": {
+        "mean": 96.95061728395062,
+        "std": 0.3258183511209081
+      },
+      "eurosat_balanced_accuracy": {
+        "mean": 97.38541666666667,
+        "std": 0.15751800308630393
+      },
+      "berlin_agreement": {
+        "mean": 67.48232735182164,
+        "std": 0.4677719014161295
+      },
+      "berlin_balanced_agreement": {
+        "mean": 75.80787797655267,
+        "std": 0.4533839570494151
+      }
+    },
+    "gradient_boosting_angles": {
+      "label": "Gradient boosting, 8 PCA features",
+      "family": "classical",
+      "papers": [
+        "Friedman 2001, Greedy function approximation: A gradient boosting machine"
+      ],
+      "note": "200 rounds, learning rate 0.1, depth-3 trees, as in scikit-learn.",
+      "details_per_draw": [
+        {
+          "rounds_requested": 200,
+          "rounds_used": 200,
+          "training_images": 1000
+        },
+        {
+          "rounds_requested": 200,
+          "rounds_used": 200,
+          "training_images": 1000
+        },
+        {
+          "rounds_requested": 200,
+          "rounds_used": 200,
+          "training_images": 1000
+        }
+      ],
+      "eurosat_accuracy": {
+        "mean": 96.81481481481482,
+        "std": 0.2034229265837534
+      },
+      "eurosat_balanced_accuracy": {
+        "mean": 97.35763888888887,
+        "std": 0.18028826369092732
+      },
+      "berlin_agreement": {
+        "mean": 67.26481783578032,
+        "std": 0.3076049075308534
+      },
+      "berlin_balanced_agreement": {
+        "mean": 75.64723540627155,
+        "std": 0.36782959367223117
+      }
+    },
+    "svm_reduced": {
+      "label": "SVM (RBF), 8 PCA features",
+      "family": "classical",
+      "papers": [],
+      "note": "Same eight inputs the circuits receive: the like-for-like classical reference.",
+      "details_per_draw": [
+        {
+          "C": 10,
+          "gamma": "scale",
+          "training_images": 1000
+        },
+        {
+          "C": 1,
+          "gamma": "1.0",
+          "training_images": 1000
+        },
+        {
+          "C": 1,
+          "gamma": "1.0",
+          "training_images": 1000
+        }
+      ],
+      "eurosat_accuracy": {
+        "mean": 97.20987654320987,
+        "std": 0.24952324606676285
+      },
+      "eurosat_balanced_accuracy": {
+        "mean": 97.38541666666667,
+        "std": 0.2620090205543554
+      },
+      "berlin_agreement": {
+        "mean": 68.24361065796627,
+        "std": 2.3274534593836553
+      },
+      "berlin_balanced_agreement": {
+        "mean": 76.45815585574621,
+        "std": 1.6594030239996445
+      }
+    }
+  },
+  "runtime_seconds": 18.0
+}

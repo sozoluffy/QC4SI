@@ -1,0 +1,606 @@
+{
+  "paper": "https://proceedings.mlr.press/v80/lipton18a.html",
+  "open_set_context": "https://proceedings.neurips.cc/paper_files/paper/2022/hash/8d5f526a31d3731a30eb58d5874cf5b1-Abstract.html",
+  "design": "Conservative label-shift correction for Pavia, with unknown-pixel sensitivity.\n\nInspired by black-box shift estimation (Lipton, Wang & Smola, ICML 2018,\nhttps://proceedings.mlr.press/v80/lipton18a.html). This implementation uses\ncross-fitted soft classifier outputs and constrained ridge-regularized mixture\nestimation; it is not a reproduction of BBSE or an open-set estimator. The\nconfidence gate is a heuristic motivated by open-set label shift (Garg et al.,\nNeurIPS 2022, https://proceedings.neurips.cc/paper_files/paper/2022/hash/8d5f526a31d3731a30eb58d5874cf5b1-Abstract.html).\n\nUses fixed choices from pavia_nested.py (feature, domain alignment and SVM),\nthen chooses mixture shrinkage, correction strength and confidence gate on the\nsame source-only validation folds. Every fold's target proportions use unlabeled\npixels selected by geometry, including background; never a ground-truth mask.\n",
+  "candidates": [
+    [
+      "none",
+      0.0,
+      0.0
+    ],
+    [
+      "all",
+      0.01,
+      0.5
+    ],
+    [
+      "all",
+      0.01,
+      1.0
+    ],
+    [
+      "all",
+      0.1,
+      0.5
+    ],
+    [
+      "all",
+      0.1,
+      1.0
+    ],
+    [
+      "all",
+      1.0,
+      0.5
+    ],
+    [
+      "all",
+      1.0,
+      1.0
+    ],
+    [
+      "confident",
+      0.01,
+      0.5
+    ],
+    [
+      "confident",
+      0.01,
+      1.0
+    ],
+    [
+      "confident",
+      0.1,
+      0.5
+    ],
+    [
+      "confident",
+      0.1,
+      1.0
+    ],
+    [
+      "confident",
+      1.0,
+      0.5
+    ],
+    [
+      "confident",
+      1.0,
+      1.0
+    ]
+  ],
+  "protocols": {
+    "blocks": {
+      "runs": [
+        {
+          "seed": 0,
+          "candidate": 0,
+          "parameters": [
+            "none",
+            0.0,
+            0.0
+          ],
+          "validation_accuracy": 73.55555555555556,
+          "diagnostics": {
+            "estimated_prior": [
+              0.1111111111111111,
+              0.1111111111111111,
+              0.1111111111111111,
+              0.1111111111111111,
+              0.1111111111111111,
+              0.1111111111111111,
+              0.1111111111111111,
+              0.1111111111111111,
+              0.1111111111111111
+            ],
+            "pool_fraction_used": 1.0,
+            "confusion_condition": 318.46777038442167,
+            "mixture_residual": 0.17577110745973956
+          },
+          "uncalibrated": {
+            "overall_accuracy": 73.20691687954411,
+            "average_accuracy": 84.35613219270688,
+            "kappa": 65.13030444107945,
+            "per_class_accuracy": [
+              88.81,
+              63.42,
+              87.61,
+              91.07,
+              100.0,
+              69.29,
+              98.15,
+              62.6,
+              98.26
+            ]
+          },
+          "calibrated": {
+            "overall_accuracy": 76.0430994956442,
+            "average_accuracy": 84.00320380707885,
+            "kappa": 68.01933556061192,
+            "per_class_accuracy": [
+              87.42,
+              71.34,
+              88.18,
+              89.73,
+              100.0,
+              60.63,
+              97.9,
+              62.56,
+              98.26
+            ]
+          },
+          "selected": {
+            "overall_accuracy": 76.0430994956442,
+            "average_accuracy": 84.00320380707885,
+            "kappa": 68.01933556061192,
+            "per_class_accuracy": [
+              87.42,
+              71.34,
+              88.18,
+              89.73,
+              100.0,
+              60.63,
+              97.9,
+              62.56,
+              98.26
+            ]
+          }
+        },
+        {
+          "seed": 1,
+          "candidate": 0,
+          "parameters": [
+            "none",
+            0.0,
+            0.0
+          ],
+          "validation_accuracy": 69.33333333333334,
+          "diagnostics": {
+            "estimated_prior": [
+              0.1111111111111111,
+              0.1111111111111111,
+              0.1111111111111111,
+              0.1111111111111111,
+              0.1111111111111111,
+              0.1111111111111111,
+              0.1111111111111111,
+              0.1111111111111111,
+              0.1111111111111111
+            ],
+            "pool_fraction_used": 1.0,
+            "confusion_condition": 122.80806069895668,
+            "mixture_residual": 0.21948524887611406
+          },
+          "uncalibrated": {
+            "overall_accuracy": 83.77873845549223,
+            "average_accuracy": 87.73859718286282,
+            "kappa": 78.26098824097878,
+            "per_class_accuracy": [
+              86.95,
+              79.96,
+              58.63,
+              94.15,
+              100.0,
+              94.1,
+              99.51,
+              76.54,
+              99.81
+            ]
+          },
+          "calibrated": {
+            "overall_accuracy": 83.52328551778345,
+            "average_accuracy": 87.51547951593923,
+            "kappa": 77.93011404217864,
+            "per_class_accuracy": [
+              88.15,
+              79.71,
+              60.53,
+              92.72,
+              100.0,
+              94.82,
+              99.51,
+              72.4,
+              99.81
+            ]
+          },
+          "selected": {
+            "overall_accuracy": 83.52328551778345,
+            "average_accuracy": 87.51547951593923,
+            "kappa": 77.93011404217864,
+            "per_class_accuracy": [
+              88.15,
+              79.71,
+              60.53,
+              92.72,
+              100.0,
+              94.82,
+              99.51,
+              72.4,
+              99.81
+            ]
+          }
+        },
+        {
+          "seed": 2,
+          "candidate": 6,
+          "parameters": [
+            "all",
+            1.0,
+            1.0
+          ],
+          "validation_accuracy": 74.22222222222221,
+          "diagnostics": {
+            "estimated_prior": [
+              0.1508453546305003,
+              0.11972324414719385,
+              0.06418127260446883,
+              0.15439665156657326,
+              0.08074260823097139,
+              0.12879124644240572,
+              0.11272096617002204,
+              0.10204674324529192,
+              0.08655191296257267
+            ],
+            "pool_fraction_used": 1.0,
+            "confusion_condition": 27.57686271915746,
+            "mixture_residual": 0.1947311417642831
+          },
+          "uncalibrated": {
+            "overall_accuracy": 84.03746643086396,
+            "average_accuracy": 87.24610930428042,
+            "kappa": 78.48733214502272,
+            "per_class_accuracy": [
+              90.88,
+              80.23,
+              54.81,
+              96.79,
+              100.0,
+              89.82,
+              99.26,
+              74.96,
+              98.46
+            ]
+          },
+          "calibrated": {
+            "overall_accuracy": 83.74926311652584,
+            "average_accuracy": 87.35935742299507,
+            "kappa": 78.1587768100306,
+            "per_class_accuracy": [
+              90.26,
+              79.57,
+              56.15,
+              96.88,
+              100.0,
+              90.95,
+              99.26,
+              74.72,
+              98.46
+            ]
+          },
+          "selected": {
+            "overall_accuracy": 83.44140957621012,
+            "average_accuracy": 86.9835843502853,
+            "kappa": 77.81980297323614,
+            "per_class_accuracy": [
+              93.21,
+              78.18,
+              50.14,
+              98.09,
+              100.0,
+              91.38,
+              99.01,
+              74.96,
+              97.88
+            ]
+          }
+        }
+      ],
+      "uncalibrated": {
+        "mean": 80.34104058863343,
+        "std": 5.045692939775652,
+        "values": [
+          73.20691687954411,
+          83.77873845549223,
+          84.03746643086396
+        ],
+        "average_accuracy_mean": 86.4469462266167
+      },
+      "calibrated": {
+        "mean": 81.10521604331782,
+        "std": 3.580645605237202,
+        "values": [
+          76.0430994956442,
+          83.52328551778345,
+          83.74926311652584
+        ],
+        "average_accuracy_mean": 86.29268024867105
+      },
+      "selected": {
+        "mean": 81.00259819654592,
+        "std": 3.5070544564383885,
+        "values": [
+          76.0430994956442,
+          83.52328551778345,
+          83.44140957621012
+        ],
+        "average_accuracy_mean": 86.1674225577678
+      },
+      "paired_delta": {
+        "mean": -0.10261784677190633,
+        "std": 0.14512355064635407,
+        "values": [
+          0.0,
+          0.0,
+          -0.307853540315719
+        ]
+      }
+    },
+    "random_10": {
+      "runs": [
+        {
+          "seed": 0,
+          "candidate": 11,
+          "parameters": [
+            "confident",
+            1.0,
+            0.5
+          ],
+          "validation_accuracy": 98.88268156424581,
+          "diagnostics": {
+            "estimated_prior": [
+              0.17266564275642762,
+              0.41164886315417426,
+              0.04269059352399253,
+              0.10099105972578945,
+              0.020886295009068436,
+              0.12927732907658052,
+              0.02045131662082467,
+              0.08643811675462085,
+              0.014950783378521718
+            ],
+            "pool_fraction_used": 0.38025,
+            "confusion_condition": 1.1018917980464837,
+            "mixture_residual": 0.04904788028929767
+          },
+          "uncalibrated": {
+            "overall_accuracy": 99.60518455024805,
+            "average_accuracy": 99.50298210881795,
+            "kappa": 99.47679566547674,
+            "per_class_accuracy": [
+              99.43,
+              99.89,
+              99.79,
+              98.59,
+              99.83,
+              99.91,
+              99.92,
+              98.64,
+              99.53
+            ]
+          },
+          "calibrated": {
+            "overall_accuracy": 99.59219719992727,
+            "average_accuracy": 99.4244374057026,
+            "kappa": 99.45955950540576,
+            "per_class_accuracy": [
+              99.38,
+              99.9,
+              99.74,
+              98.62,
+              99.67,
+              99.91,
+              99.83,
+              98.7,
+              99.06
+            ]
+          },
+          "selected": {
+            "overall_accuracy": 99.58700225979895,
+            "average_accuracy": 99.37699876658829,
+            "kappa": 99.45270070699851,
+            "per_class_accuracy": [
+              99.4,
+              99.89,
+              99.68,
+              98.8,
+              99.59,
+              99.93,
+              99.83,
+              98.67,
+              98.59
+            ]
+          }
+        },
+        {
+          "seed": 1,
+          "candidate": 5,
+          "parameters": [
+            "all",
+            1.0,
+            0.5
+          ],
+          "validation_accuracy": 98.54748603351955,
+          "diagnostics": {
+            "estimated_prior": [
+              0.17278380811080682,
+              0.3202087463255435,
+              0.052634799003467424,
+              0.12906804187792248,
+              0.02207082892454641,
+              0.14795104739489168,
+              0.032260862451756224,
+              0.08731309107292211,
+              0.03570877483814336
+            ],
+            "pool_fraction_used": 1.0,
+            "confusion_condition": 1.1041896844606054,
+            "mixture_residual": 0.13853745868460535
+          },
+          "uncalibrated": {
+            "overall_accuracy": 99.66232889165953,
+            "average_accuracy": 99.5047234373506,
+            "kappa": 99.5524933530974,
+            "per_class_accuracy": [
+              99.51,
+              99.99,
+              98.57,
+              99.46,
+              100.0,
+              99.87,
+              99.92,
+              98.58,
+              99.65
+            ]
+          },
+          "calibrated": {
+            "overall_accuracy": 99.64154913114626,
+            "average_accuracy": 99.46023244515385,
+            "kappa": 99.52491912130364,
+            "per_class_accuracy": [
+              99.43,
+              99.99,
+              98.36,
+              99.38,
+              100.0,
+              99.91,
+              99.75,
+              98.67,
+              99.65
+            ]
+          },
+          "selected": {
+            "overall_accuracy": 99.64154913114626,
+            "average_accuracy": 99.474130781968,
+            "kappa": 99.52499427861625,
+            "per_class_accuracy": [
+              99.41,
+              99.97,
+              98.41,
+              99.53,
+              100.0,
+              99.93,
+              99.75,
+              98.61,
+              99.65
+            ]
+          }
+        },
+        {
+          "seed": 2,
+          "candidate": 0,
+          "parameters": [
+            "none",
+            0.0,
+            0.0
+          ],
+          "validation_accuracy": 97.87709497206704,
+          "diagnostics": {
+            "estimated_prior": [
+              0.15501519756838905,
+              0.4360533083937339,
+              0.049099836333878884,
+              0.07154547580079496,
+              0.03133037175590367,
+              0.11760579845686228,
+              0.031096563011456628,
+              0.08604161795651158,
+              0.02221183072246902
+            ],
+            "pool_fraction_used": 1.0,
+            "confusion_condition": 1.1040943480590073,
+            "mixture_residual": 0.2608641700540254
+          },
+          "uncalibrated": {
+            "overall_accuracy": 99.58959972986311,
+            "average_accuracy": 99.46705484254817,
+            "kappa": 99.45609556416859,
+            "per_class_accuracy": [
+              99.38,
+              99.92,
+              99.63,
+              98.84,
+              100.0,
+              99.91,
+              99.83,
+              98.28,
+              99.41
+            ]
+          },
+          "calibrated": {
+            "overall_accuracy": 99.59739214005559,
+            "average_accuracy": 99.46530022550483,
+            "kappa": 99.46638744196717,
+            "per_class_accuracy": [
+              99.4,
+              99.93,
+              99.63,
+              98.77,
+              100.0,
+              99.93,
+              99.83,
+              98.28,
+              99.41
+            ]
+          },
+          "selected": {
+            "overall_accuracy": 99.59739214005559,
+            "average_accuracy": 99.46530022550483,
+            "kappa": 99.46638744196717,
+            "per_class_accuracy": [
+              99.4,
+              99.93,
+              99.63,
+              98.77,
+              100.0,
+              99.93,
+              99.83,
+              98.28,
+              99.41
+            ]
+          }
+        }
+      ],
+      "uncalibrated": {
+        "mean": 99.61903772392355,
+        "std": 0.03126569536051953,
+        "values": [
+          99.60518455024805,
+          99.66232889165953,
+          99.58959972986311
+        ],
+        "average_accuracy_mean": 99.4915867962389
+      },
+      "calibrated": {
+        "mean": 99.61037949037637,
+        "std": 0.022142067503994108,
+        "values": [
+          99.59219719992727,
+          99.64154913114626,
+          99.59739214005559
+        ],
+        "average_accuracy_mean": 99.44999002545376
+      },
+      "selected": {
+        "mean": 99.60864784366693,
+        "std": 0.023648233778796286,
+        "values": [
+          99.58700225979895,
+          99.64154913114626,
+          99.59739214005559
+        ],
+        "average_accuracy_mean": 99.43880992468705
+      },
+      "paired_delta": {
+        "mean": -0.0017316467094398529,
+        "std": 0.002448918261728582,
+        "values": [
+          -0.005194940128319558,
+          0.0,
+          0.0
+        ]
+      }
+    }
+  },
+  "limitations": "Same previously examined Pavia scene and split; not independent confirmation. Morphological PCA is refitted on each outer validation fold but the source-only cross-fitting subfolds reuse the PCA fit. SVC probability calibration uses its internal random folds, not spatial folds, so calibration is not fully nested or spatially grouped. Some grouped folds lack a class and cannot predict it. The base classifier configuration and correction strength are selected on the same folds, so validation is optimistic. Soft BBSE assumes known classes and invariant class conditionals; target pools include unlabeled unknown/background pixels. The confidence gate is heuristic and not an open-set estimator. CORAL uses unlabeled domain statistics. For random protocol windows overlap. Subsample at most 8000 unlabeled target pixels to estimate priors.",
+  "seconds": 37.90052676200867
+}

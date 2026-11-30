@@ -1,0 +1,233 @@
+{
+  "feature_sets": {
+    "spectra": "Spectra",
+    "context": "+ context, 5 and 9 px",
+    "multiscale": "+ mean and std,\n5 to 27 px",
+    "morphology": "+ morphological\nprofiles"
+  },
+  "models": {
+    "svm": "SVM (RBF), all features",
+    "tt": "Tensor-train MLP (rank 4), all features",
+    "rbf_pca": "SVM (RBF), 8 inputs by PCA",
+    "zz_pca": "Quantum kernel (ZZ), 8 inputs by PCA",
+    "rbf_lda": "SVM (RBF), 8 inputs by discriminant analysis",
+    "zz_lda": "Quantum kernel (ZZ), 8 inputs by discriminant analysis",
+    "zz_aligned": "Quantum kernel (ZZ), alignment-trained scales"
+  },
+  "published": {
+    "SVM, 30% training": 85.3,
+    "2D-CNN, 10% training": 80.27,
+    "3D-CNN, 10% training": 82.62,
+    "SSRN, 10% training": 98.45,
+    "HybridSN, 10% training": 98.39
+  },
+  "published_source": "Roy et al. 2020, HybridSN, arXiv:1902.06701v3, Tables II and V",
+  "classes": {
+    "blocks": 9,
+    "random_10": 16
+  },
+  "ladder": {
+    "blocks": {
+      "spectra/svm": {
+        "mean": 64.23204087766757,
+        "std": 0.5462791614228462
+      },
+      "spectra/tt": {
+        "mean": 62.326420198376915,
+        "std": 0.16396972283722108
+      },
+      "spectra/rbf_pca": {
+        "mean": 54.649834685903215,
+        "std": 0.5627024670315132
+      },
+      "spectra/zz_pca": {
+        "mean": 49.0892696122633,
+        "std": 1.8235724768276922
+      },
+      "spectra/rbf_lda": {
+        "mean": 60.492936579501055,
+        "std": 0.5015846118425764
+      },
+      "spectra/zz_lda": {
+        "mean": 59.68740607153592,
+        "std": 1.787748705755009
+      },
+      "spectra/zz_aligned": {
+        "mean": 62.44664863240157,
+        "std": 1.103910481207479
+      },
+      "context/svm": {
+        "mean": 63.799218515178836,
+        "std": 1.561975129251539
+      },
+      "context/tt": {
+        "mean": 58.27472197174632,
+        "std": 0.8441286214645183
+      },
+      "multiscale/svm": {
+        "mean": 55.996393146979266,
+        "std": 2.447660173631469
+      },
+      "multiscale/tt": {
+        "mean": 53.64592726179742,
+        "std": 2.1032589196686997
+      },
+      "morphology/svm": {
+        "mean": 56.645626690712355,
+        "std": 2.425770668907771
+      },
+      "morphology/tt": {
+        "mean": 54.998497144574685,
+        "std": 1.0627812746911731
+      },
+      "morphology/rbf_pca": {
+        "mean": 50.65223925458371,
+        "std": 0.3553355384702541
+      },
+      "morphology/zz_pca": {
+        "mean": 49.28764652840397,
+        "std": 2.79063378229335
+      },
+      "morphology/rbf_lda": {
+        "mean": 50.83859332732192,
+        "std": 1.0737079040112565
+      },
+      "morphology/zz_lda": {
+        "mean": 36.296964232040885,
+        "std": 1.6725801906078626
+      },
+      "morphology/zz_aligned": {
+        "mean": 47.17162608957019,
+        "std": 0.6216519276607136
+      }
+    },
+    "random_10": {
+      "spectra/svm": {
+        "mean": 80.33951621650938,
+        "std": 0.5803232454713054
+      },
+      "spectra/tt": {
+        "mean": 77.958563835557,
+        "std": 0.48812235600389897
+      },
+      "spectra/rbf_pca": {
+        "mean": 70.58791625989804,
+        "std": 0.5803232454713054
+      },
+      "spectra/zz_pca": {
+        "mean": 65.75550493545938,
+        "std": 0.7809957696062426
+      },
+      "spectra/rbf_lda": {
+        "mean": 78.54431066276169,
+        "std": 0.010847163466749521
+      },
+      "spectra/zz_lda": {
+        "mean": 77.958563835557,
+        "std": 0.33626206746936305
+      },
+      "spectra/zz_aligned": {
+        "mean": 78.376179629027,
+        "std": 0.7104892070723494
+      },
+      "context/svm": {
+        "mean": 92.95476732834364,
+        "std": 0.10304805293415598
+      },
+      "context/tt": {
+        "mean": 87.66135155656795,
+        "std": 0.49354593773728794
+      },
+      "multiscale/svm": {
+        "mean": 98.85562425425752,
+        "std": 0.16813103373467442
+      },
+      "multiscale/tt": {
+        "mean": 95.92689011823408,
+        "std": 0.0705065625338932
+      },
+      "morphology/svm": {
+        "mean": 98.79596485519036,
+        "std": 0.5098166829374122
+      },
+      "morphology/tt": {
+        "mean": 97.29905629677839,
+        "std": 0.010847163466756626
+      },
+      "morphology/rbf_pca": {
+        "mean": 93.708645189283,
+        "std": 0.4447337021368867
+      },
+      "morphology/zz_pca": {
+        "mean": 97.14177242651047,
+        "std": 0.4826987742705313
+      },
+      "morphology/rbf_lda": {
+        "mean": 95.46046208916368,
+        "std": 0.016270745200131387
+      },
+      "morphology/zz_lda": {
+        "mean": 95.42792059876342,
+        "std": 0.10304805293415598
+      },
+      "morphology/zz_aligned": {
+        "mean": 94.69031348302418,
+        "std": 0.17897819720143104
+      }
+    }
+  },
+  "levers": {
+    "blocks": {
+      "smoothing/svm": {
+        "mean": 56.96423204087767,
+        "std": 2.039511581797869
+      },
+      "smoothing/rbf_lda": {
+        "mean": 51.74030658250677,
+        "std": 0.3185486335916262
+      },
+      "smoothing/zz_lda": {
+        "mean": 35.12473700030057,
+        "std": 0.7702599559268525
+      },
+      "coral/svm": {
+        "mean": 55.65374211000901,
+        "std": 2.463113563441348
+      },
+      "coral+smoothing/svm": {
+        "mean": 57.1926660655245,
+        "std": 2.19940824865377
+      },
+      "coral/rbf_lda": {
+        "mean": 55.689810640216415,
+        "std": 0.780698316390021
+      },
+      "coral+smoothing/rbf_lda": {
+        "mean": 57.366997294860234,
+        "std": 1.1790971152337106
+      },
+      "coral/zz_lda": {
+        "mean": 40.70333633904418,
+        "std": 1.5714320860011084
+      },
+      "coral+smoothing/zz_lda": {
+        "mean": 39.26059513074842,
+        "std": 1.581061049183314
+      }
+    },
+    "random_10": {
+      "smoothing/svm": {
+        "mean": 95.52554506996421,
+        "std": 0.45015728387026854
+      },
+      "smoothing/rbf_lda": {
+        "mean": 91.85920381820154,
+        "std": 0.2549083414687061
+      },
+      "smoothing/zz_lda": {
+        "mean": 87.65592797483458,
+        "std": 0.11931879813428736
+      }
+    }
+  }
+}

@@ -1,0 +1,170 @@
+{
+  "method": "PCA-guided bilateral voting of hard SVM predictions",
+  "paper": "https://vision.soe.ucsc.edu/node/77",
+  "protocol": "Pavia University held-out blocks; 100 pixels per class, 3 training draws; SVM spectrum/3x3 and C/gamma selected on spatial grouped training folds, followed by voting configuration on same folds; selection saved before outer scoring.",
+  "limitations": "A preliminary seed-0 outer score was observed before the radius and SVM grids were widened based on training-fold boundary selections; this expanded analysis is exploratory. Pavia is a different scene from Indian Pines but has been extensively studied in this repository. The block partition was chosen using all label counts. Same folds used twice make validation scores optimistic. Target pixels, including background, supply predictions and unlabeled guidance; voting never crosses blocks. Pavia is independent of Indian Pines but no new acquisition or separate random-pixel protocol was evaluated. Results are paired against their own SVM, not the best domain-adapted Pavia pipeline. One draw selected C at the expanded upper bound; radii 42 and 70 were tested only at the training-selected range scale 0.5.",
+  "classes": [
+    "Asphalt",
+    "Meadows",
+    "Gravel",
+    "Trees",
+    "Metal sheets",
+    "Bare soil",
+    "Bitumen",
+    "Bricks",
+    "Shadows"
+  ],
+  "runs": [
+    {
+      "seed": 0,
+      "selected_feature": "mean3",
+      "svm": {
+        "svc__C": 10000,
+        "svc__gamma": 0.001
+      },
+      "filter": [
+        42,
+        0.5
+      ],
+      "baseline": {
+        "overall_accuracy": 63.58813126350953,
+        "average_accuracy": 84.61743007417908,
+        "kappa": 56.214893082664915,
+        "per_class_accuracy": [
+          89.24,
+          37.85,
+          83.79,
+          92.15,
+          100.0,
+          95.91,
+          90.14,
+          72.48,
+          100.0
+        ]
+      },
+      "selected": {
+        "overall_accuracy": 66.85661885111679,
+        "average_accuracy": 84.7156869751835,
+        "kappa": 59.246322572550866,
+        "per_class_accuracy": [
+          82.75,
+          44.92,
+          94.66,
+          74.34,
+          98.32,
+          100.0,
+          83.72,
+          94.35,
+          89.38
+        ]
+      }
+    },
+    {
+      "seed": 1,
+      "selected_feature": "spectra",
+      "svm": {
+        "svc__C": 10000,
+        "svc__gamma": "scale"
+      },
+      "filter": [
+        28,
+        0.5
+      ],
+      "baseline": {
+        "overall_accuracy": 56.540250212877446,
+        "average_accuracy": 80.27412278699772,
+        "kappa": 48.89875436931971,
+        "per_class_accuracy": [
+          75.42,
+          29.56,
+          87.04,
+          95.1,
+          98.92,
+          90.22,
+          77.07,
+          69.15,
+          100.0
+        ]
+      },
+      "selected": {
+        "overall_accuracy": 57.52603654942032,
+        "average_accuracy": 83.86669053036606,
+        "kappa": 50.27690020310689,
+        "per_class_accuracy": [
+          77.09,
+          27.63,
+          98.95,
+          89.12,
+          99.4,
+          98.12,
+          89.03,
+          78.17,
+          97.3
+        ]
+      }
+    },
+    {
+      "seed": 2,
+      "selected_feature": "mean3",
+      "svm": {
+        "svc__C": 100000,
+        "svc__gamma": 0.001
+      },
+      "filter": [
+        42,
+        0.5
+      ],
+      "baseline": {
+        "overall_accuracy": 69.95480448025152,
+        "average_accuracy": 86.08794308943406,
+        "kappa": 62.52861691985194,
+        "per_class_accuracy": [
+          85.22,
+          52.07,
+          83.89,
+          94.19,
+          99.64,
+          87.32,
+          94.2,
+          78.25,
+          100.0
+        ]
+      },
+      "selected": {
+        "overall_accuracy": 70.04323049715072,
+        "average_accuracy": 86.71746542635833,
+        "kappa": 62.67844349911951,
+        "per_class_accuracy": [
+          78.8,
+          50.71,
+          94.95,
+          83.96,
+          98.44,
+          100.0,
+          85.57,
+          95.37,
+          92.66
+        ]
+      }
+    }
+  ],
+  "summary": {
+    "overall_accuracy": {
+      "baseline_mean": 63.361061985546165,
+      "baseline_std": 5.478822068707053,
+      "selected_mean": 64.80862863256262,
+      "selected_std": 5.311354757042992,
+      "paired_delta_mean": 1.4475666470164417,
+      "paired_delta_std": 1.3386880865806312
+    },
+    "average_accuracy": {
+      "baseline_mean": 83.65983198353696,
+      "baseline_std": 2.468180464047194,
+      "selected_mean": 85.0999476439693,
+      "selected_std": 1.1951210742254579,
+      "paired_delta_mean": 1.4401156604323404,
+      "paired_delta_std": 1.5373891760280702
+    }
+  },
+  "seconds": 181.0802731513977
+}

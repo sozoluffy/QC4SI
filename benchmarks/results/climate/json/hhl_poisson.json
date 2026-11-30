@@ -1,0 +1,113 @@
+{
+  "paper": [
+    "Harrow, Hassidim, Lloyd (2009). Quantum algorithm for linear systems of equations. Phys. Rev. Lett. 103, 150502.",
+    "Aaronson (2015). Read the fine print. Nature Physics 11, 291-293."
+  ],
+  "what_is_simulated": "The full HHL circuit (clock register with quantum phase estimation, eigenvalue-controlled ancilla rotation, uncomputation, post-selection) is simulated as an exact state vector for a finite-difference 1D Poisson problem with 8 and 16 unknowns; exp(iAt) is built from a classical eigendecomposition and |b> is written into the register directly, both of which are simulation shortcuts, and there is no noise or sampling. Caveats (Aaronson 2015): the output is a quantum state proportional to the solution, not a readable vector; the right-hand side must be loaded as a quantum state; and the cost grows with the condition number, which for this problem grows as the square of the number of grid points, so nothing here indicates a speed-up.",
+  "metrics": {
+    "self_checks": {
+      "qft_max_abs_error_vs_dft": 3.4805314752485305e-15,
+      "infidelity_on_grid_eigenvalues": 0.0
+    },
+    "phase_fraction": 0.75,
+    "n8": {
+      "unknowns": 8,
+      "system_qubits": 3,
+      "condition_number": 32.16343747752634,
+      "clock_qubits": [
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12
+      ],
+      "infidelity_sine_clock": [
+        0.4819426734045482,
+        0.4981661085112292,
+        0.18174818548945182,
+        0.06961168883135738,
+        0.011123212794632353,
+        0.0017300873663648186,
+        0.00026509807988195355,
+        4.458323517597673e-05,
+        7.722500003470856e-06,
+        2.062090329713051e-06
+      ],
+      "infidelity_uniform_clock": [
+        0.5365777676838785,
+        0.5186992230686871,
+        0.0815981124139622,
+        0.10240100756009207,
+        0.01181511167885807,
+        0.0016256854595806391,
+        0.002768611600006743,
+        0.0023077615053732625,
+        0.0017514963212148515,
+        0.0014732349932744526
+      ],
+      "clock_qubits_for_infidelity_below_1e-2": 8,
+      "clock_qubits_for_infidelity_below_1e-3": 9,
+      "success_probability_at_max_clock": 0.032811804743755564,
+      "success_probability_ideal": 0.03291332200385522,
+      "clock_return_probability_at_max_clock": 0.9999956905593309,
+      "solution_norm_relative_error_from_success_probability": 0.0015433820467446032,
+      "max_imaginary_part_of_aligned_amplitudes": 9.806447978780189e-17,
+      "total_qubits_at_max_clock": 16
+    },
+    "n16": {
+      "unknowns": 16,
+      "system_qubits": 4,
+      "condition_number": 116.46119157748905,
+      "clock_qubits": [
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12
+      ],
+      "infidelity_sine_clock": [
+        0.5130016305296123,
+        0.47410483902431677,
+        0.49828293697518,
+        0.4861177867824833,
+        0.11518138595375926,
+        0.07887709831474365,
+        0.0039821914420896665,
+        0.0007537905747514451,
+        0.00019374294522700453,
+        3.352276325774284e-05
+      ],
+      "infidelity_uniform_clock": [
+        0.7497327771275482,
+        0.575054732820018,
+        0.5523448125726393,
+        0.46958296021084966,
+        0.0816004990086523,
+        0.11265889921106964,
+        0.02283859876336125,
+        0.018526441868651156,
+        0.004022188784657654,
+        0.003815814062908429
+      ],
+      "clock_qubits_for_infidelity_below_1e-2": 9,
+      "clock_qubits_for_infidelity_below_1e-3": 10,
+      "success_probability_at_max_clock": 0.031937798204885494,
+      "success_probability_ideal": 0.032294534459661524,
+      "clock_return_probability_at_max_clock": 0.999916748923573,
+      "solution_norm_relative_error_from_success_probability": 0.005538505150720693,
+      "max_imaginary_part_of_aligned_amplitudes": 6.834113348252608e-16,
+      "total_qubits_at_max_clock": 17
+    }
+  },
+  "runtime_seconds": 1.53
+}

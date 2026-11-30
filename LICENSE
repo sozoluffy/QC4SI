@@ -1,0 +1,39 @@
+QC4SI: Quantum Computing for Earth Observation and Climate Modeling
+Copyright (c) 2026 Soronzonbold Otgonbaatar
+
+Except where ATTRIBUTION.md says otherwise, everything in this repository, i.e.,
+the code, the reading list, the documents, the figures, and the result files,
+is licensed under the
+
+    Creative Commons Attribution-NonCommercial 4.0 International License
+    (CC BY-NC 4.0)
+
+    Summary:          https://creativecommons.org/licenses/by-nc/4.0/
+    Full legal text:  https://creativecommons.org/licenses/by-nc/4.0/legalcode
+    SPDX identifier:  CC-BY-NC-4.0
+
+In short, and without replacing the legal text:
+
+  - You may use, run, copy, change, and share this material for non-commercial
+    purposes, e.g., private study, research, and teaching.
+  - You must give appropriate credit, link to the licence, and say whether you
+    changed anything.
+  - You may not use this material for commercial purposes. The licence defines
+    "NonCommercial" as "not primarily intended for or directed towards
+    commercial advantage or monetary compensation".
+
+A commercial use needs a separate permission of the copyright holder. To ask
+for one, open an issue in the repository:
+https://github.com/sozoluffy/QC4SI
+
+Suggested credit: "QC4SI: Quantum Computing for Earth Observation and Climate
+Modeling, Soronzonbold Otgonbaatar, CC BY-NC 4.0", with a link to the
+repository. To cite the work in a publication, see CITATION.cff.
+
+The material is offered as it is, without warranties of any kind, and without
+liability for its use, as Section 5 of the licence states.
+
+What this licence does not cover: the data of other sources. Two result files
+derived from OpenStreetMap are under the Open Database License, and figures
+that show satellite imagery or map data carry the credits of their sources.
+ATTRIBUTION.md lists them.

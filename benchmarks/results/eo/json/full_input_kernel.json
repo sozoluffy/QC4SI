@@ -1,0 +1,215 @@
+{
+  "design": "512-input product-state kernel on frozen ResNet18, approximated by Nystrom.\n\nThe kernel itself is exact and classically tractable; the 640-landmark Nystrom\nfeature representation is approximate. Compare RBF with exactly the same\ninputs, landmarks, ridge readout, and validation budget. Three landmark draws,\nsame original EuroSAT train/test split; Berlin never tunes any parameter.\n",
+  "dimensions": 512,
+  "landmarks": 640,
+  "training_pixels": 21600,
+  "test_pixels": 5400,
+  "classes": [
+    "AnnualCrop",
+    "Forest",
+    "HerbaceousVegetation",
+    "Highway",
+    "Industrial",
+    "Pasture",
+    "PermanentCrop",
+    "Residential",
+    "River",
+    "SeaLake"
+  ],
+  "protocol": "Original split seed 0; internal 20% training validation seed 901; landmark seeds 0,1,2. Refit scaling and landmarks on full training set after validation.",
+  "limitations": "Product-state kernel evaluated analytically; Nystrom approximation; no hardware, entanglement or quantum advantage. Original EuroSAT small kernels used fewer labeled training examples, so gains cannot be attributed to feature count alone. Berlin agreement is against coarse 2021 WorldCover, not contemporary ground truth; small minority-group sample counts. One EuroSAT split, three landmark draws.",
+  "reference_counts": {
+    "Tree cover": 415,
+    "Grass and shrub": 16,
+    "Cropland": 18,
+    "Built-up": 36,
+    "Water": 33
+  },
+  "models": {
+    "logistic": {
+      "runs": [
+        {
+          "seed": 0,
+          "parameters": {},
+          "eurosat_accuracy": 93.7962962962963,
+          "berlin_balanced_agreement": 67.06526104417671,
+          "berlin_agreement": 65.83011583011583,
+          "berlin_per_group": [
+            62.409638554216876,
+            6.25,
+            66.66666666666666,
+            100.0,
+            100.0
+          ]
+        }
+      ],
+      "eurosat_accuracy": {
+        "mean": 93.7962962962963,
+        "std": 0.0,
+        "values": [
+          93.7962962962963
+        ]
+      },
+      "berlin_balanced_agreement": {
+        "mean": 67.06526104417671,
+        "std": 0.0,
+        "values": [
+          67.06526104417671
+        ]
+      }
+    },
+    "product": {
+      "runs": [
+        {
+          "seed": 0,
+          "parameters": {
+            "validation_accuracy": 94.14351851851852,
+            "multiplier": 0.2,
+            "alpha": 1e-06
+          },
+          "eurosat_accuracy": 94.44444444444444,
+          "berlin_balanced_agreement": 70.42135207496653,
+          "berlin_agreement": 68.53281853281852,
+          "berlin_per_group": [
+            65.3012048192771,
+            31.25,
+            55.55555555555556,
+            100.0,
+            100.0
+          ]
+        },
+        {
+          "seed": 1,
+          "parameters": {
+            "validation_accuracy": 94.32870370370371,
+            "multiplier": 0.2,
+            "alpha": 1e-06
+          },
+          "eurosat_accuracy": 94.4074074074074,
+          "berlin_balanced_agreement": 69.94511378848729,
+          "berlin_agreement": 67.18146718146718,
+          "berlin_per_group": [
+            63.614457831325296,
+            25.0,
+            61.111111111111114,
+            100.0,
+            100.0
+          ]
+        },
+        {
+          "seed": 2,
+          "parameters": {
+            "validation_accuracy": 94.32870370370371,
+            "multiplier": 0.2,
+            "alpha": 1e-06
+          },
+          "eurosat_accuracy": 94.53703703703704,
+          "berlin_balanced_agreement": 70.03580990629183,
+          "berlin_agreement": 66.98841698841699,
+          "berlin_per_group": [
+            63.373493975903614,
+            31.25,
+            55.55555555555556,
+            100.0,
+            100.0
+          ]
+        }
+      ],
+      "eurosat_accuracy": {
+        "mean": 94.46296296296298,
+        "std": 0.054517042384741345,
+        "values": [
+          94.44444444444444,
+          94.4074074074074,
+          94.53703703703704
+        ]
+      },
+      "berlin_balanced_agreement": {
+        "mean": 70.13409192324855,
+        "std": 0.2064707283853776,
+        "values": [
+          70.42135207496653,
+          69.94511378848729,
+          70.03580990629183
+        ]
+      }
+    },
+    "rbf": {
+      "runs": [
+        {
+          "seed": 0,
+          "parameters": {
+            "validation_accuracy": 94.12037037037037,
+            "multiplier": 0.2,
+            "alpha": 1e-06
+          },
+          "eurosat_accuracy": 94.44444444444444,
+          "berlin_balanced_agreement": 70.42135207496653,
+          "berlin_agreement": 68.53281853281852,
+          "berlin_per_group": [
+            65.3012048192771,
+            31.25,
+            55.55555555555556,
+            100.0,
+            100.0
+          ]
+        },
+        {
+          "seed": 1,
+          "parameters": {
+            "validation_accuracy": 94.32870370370371,
+            "multiplier": 0.2,
+            "alpha": 1e-06
+          },
+          "eurosat_accuracy": 94.4074074074074,
+          "berlin_balanced_agreement": 69.94511378848729,
+          "berlin_agreement": 67.18146718146718,
+          "berlin_per_group": [
+            63.614457831325296,
+            25.0,
+            61.111111111111114,
+            100.0,
+            100.0
+          ]
+        },
+        {
+          "seed": 2,
+          "parameters": {
+            "validation_accuracy": 94.32870370370371,
+            "multiplier": 0.2,
+            "alpha": 1e-06
+          },
+          "eurosat_accuracy": 94.51851851851852,
+          "berlin_balanced_agreement": 70.03580990629183,
+          "berlin_agreement": 66.98841698841699,
+          "berlin_per_group": [
+            63.373493975903614,
+            31.25,
+            55.55555555555556,
+            100.0,
+            100.0
+          ]
+        }
+      ],
+      "eurosat_accuracy": {
+        "mean": 94.4567901234568,
+        "std": 0.04619330107128454,
+        "values": [
+          94.44444444444444,
+          94.4074074074074,
+          94.51851851851852
+        ]
+      },
+      "berlin_balanced_agreement": {
+        "mean": 70.13409192324855,
+        "std": 0.2064707283853776,
+        "values": [
+          70.42135207496653,
+          69.94511378848729,
+          70.03580990629183
+        ]
+      }
+    }
+  },
+  "seconds": 97.79939198493958
+}

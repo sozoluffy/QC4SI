@@ -92,10 +92,13 @@ class PlainTextTests(unittest.TestCase):
 
     def test_the_citation_is_built_from_title_authors_and_year(self):
         text, bibtex = S.citation("Benchmarking Models: a Study", ["Ada Lovelace", "Alan M. Turing"], 2026)
-        self.assertEqual(text, f"Ada Lovelace, Alan M. Turing (2026). Benchmarking Models: a Study. Preprint. {A.REPOSITORY}")
+        self.assertEqual(text, f"Ada Lovelace, Alan M. Turing (2026). Benchmarking Models: a Study. arXiv:{S.ARXIV}. https://arxiv.org/abs/{S.ARXIV}")
         self.assertEqual(bibtex.splitlines()[0], "@misc{lovelace2026benchmarking,")
-        self.assertIn("  author = {Lovelace, Ada and Turing, Alan M.},", bibtex)
-        self.assertIn("  title  = {Benchmarking Models: a Study},", bibtex)
+        self.assertIn("  author        = {Lovelace, Ada and Turing, Alan M.},", bibtex)
+        self.assertIn("  title         = {Benchmarking Models: a Study},", bibtex)
+        self.assertIn(f"  eprint        = {{{S.ARXIV}}},", bibtex)
+        self.assertIn("  archivePrefix = {arXiv},", bibtex)
+        self.assertIn(f"  url           = {{https://arxiv.org/abs/{S.ARXIV}}}", bibtex)
         self.assertTrue(bibtex.endswith("}"))
 
 

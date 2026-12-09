@@ -720,15 +720,18 @@ metadata by the command above.
 
 ### How to cite this repository
 
-Cite the paper when you use a result, a figure, or the code of this repository:
+Cite the paper, [arXiv:2612.11867](https://arxiv.org/abs/2612.11867), when you
+use a result, a figure, or the code of this repository:
 
 ```bibtex
 @misc{otgonbaatar2026benchmarking,
-  author = {Otgonbaatar, Soronzonbold},
-  title  = {Benchmarking Quantum Models for Climate Modeling and Earth Observation: Capacity, Generalization, and Potential Quantum Advantage},
-  year   = {2026},
-  note   = {Preprint},
-  url    = {https://github.com/sozoluffy/QC4SI}
+  author        = {Otgonbaatar, Soronzonbold},
+  title         = {Benchmarking Quantum Models for Climate Modeling and Earth Observation: Capacity, Generalization, and Potential Quantum Advantage},
+  year          = {2026},
+  eprint        = {2612.11867},
+  archivePrefix = {arXiv},
+  primaryClass  = {quant-ph},
+  url           = {https://arxiv.org/abs/2612.11867}
 }
 ```
 

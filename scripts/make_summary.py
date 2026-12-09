@@ -32,6 +32,10 @@ import make_arxiv as A  # noqa: E402
 import make_latex as L  # noqa: E402
 
 RAW = "https://raw.githubusercontent.com/sozoluffy/QC4SI/main/"
+# The paper on arXiv: its number, its primary class, and its address. The citation is built from these.
+ARXIV = "2612.11867"
+ARXIV_CLASS = "quant-ph"
+ARXIV_URL = f"https://arxiv.org/abs/{ARXIV}"
 SIMULATED = ("Every gate-based circuit is simulated exactly on a conventional computer, without noise and, unless stated, without "
              "sampling of measurement outcomes. Every annealing formulation is solved by classical simulated annealing. The results "
              "concern the formulations of the models and not quantum hardware, and none of them shows a quantum advantage.")
@@ -70,12 +74,13 @@ def cut(text, start, end, what):
 
 
 def citation(title, authors, year):
-    """How to cite the paper: one line of plain text, and a BibTeX entry. ``authors`` are names as "Given Family"."""
+    """How to cite the paper on arXiv: one line of plain text, and a BibTeX entry. ``authors`` are names as "Given Family"."""
     split = [name.rsplit(" ", 1) for name in authors]
     key = split[0][1].lower() + str(year) + re.sub(r"[^a-z]", "", title.split()[0].lower())
-    text = f"{', '.join(authors)} ({year}). {title}. Preprint. {A.REPOSITORY}"
-    bibtex = "\n".join([f"@misc{{{key},", "  author = {" + " and ".join(f"{family}, {given}" for given, family in split) + "},",
-                        f"  title  = {{{title}}},", f"  year   = {{{year}}},", "  note   = {Preprint},", f"  url    = {{{A.REPOSITORY}}}", "}"])
+    text = f"{', '.join(authors)} ({year}). {title}. arXiv:{ARXIV}. {ARXIV_URL}"
+    bibtex = "\n".join([f"@misc{{{key},", "  author        = {" + " and ".join(f"{family}, {given}" for given, family in split) + "},",
+                        f"  title         = {{{title}}},", f"  year          = {{{year}}},", f"  eprint        = {{{ARXIV}}},",
+                        "  archivePrefix = {arXiv},", f"  primaryClass  = {{{ARXIV_CLASS}}},", f"  url           = {{{ARXIV_URL}}}", "}"])
     return text, bibtex
 
 
@@ -86,6 +91,8 @@ def same_everywhere(title, authors, bibtex):
         raise SystemExit("README.md does not hold the BibTeX entry of the paper as it is now; put this in its section on citing:\n" + bibtex)
     if title not in cff or any(name.rsplit(" ", 1)[1] not in cff for name in authors):
         raise SystemExit("CITATION.cff does not have the title or an author of the paper as they are now")
+    if f"arXiv:{ARXIV}" not in cff or ARXIV_URL not in cff:
+        raise SystemExit(f"CITATION.cff does not give the paper as arXiv:{ARXIV} with its address {ARXIV_URL}")
 
 
 def paper_parts():
@@ -142,7 +149,7 @@ def main():
     summary = {
         "about": "Machine-readable summary of the QC4SI benchmark, written by scripts/make_summary.py from the paper and the result files. Do not edit by hand.",
         "repository": A.REPOSITORY,
-        "paper": {"title": title, "authors": authors, "year": year, "file": "report/QC4SI_paper.pdf"},
+        "paper": {"title": title, "authors": authors, "year": year, "arxiv": ARXIV, "url": ARXIV_URL, "file": "report/QC4SI_paper.pdf"},
         "how_to_cite": {"text": cite, "bibtex": bibtex},
         "what_is_simulated": SIMULATED,
         "main_conclusion": conclusion,

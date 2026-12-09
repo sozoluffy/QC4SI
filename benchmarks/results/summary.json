@@ -7,11 +7,13 @@
    "Soronzonbold Otgonbaatar"
   ],
   "year": 2026,
+  "arxiv": "2612.11867",
+  "url": "https://arxiv.org/abs/2612.11867",
   "file": "report/QC4SI_paper.pdf"
  },
  "how_to_cite": {
-  "text": "Soronzonbold Otgonbaatar (2026). Benchmarking Quantum Models for Climate Modeling and Earth Observation: Capacity, Generalization, and Potential Quantum Advantage. Preprint. https://github.com/sozoluffy/QC4SI",
-  "bibtex": "@misc{otgonbaatar2026benchmarking,\n  author = {Otgonbaatar, Soronzonbold},\n  title  = {Benchmarking Quantum Models for Climate Modeling and Earth Observation: Capacity, Generalization, and Potential Quantum Advantage},\n  year   = {2026},\n  note   = {Preprint},\n  url    = {https://github.com/sozoluffy/QC4SI}\n}"
+  "text": "Soronzonbold Otgonbaatar (2026). Benchmarking Quantum Models for Climate Modeling and Earth Observation: Capacity, Generalization, and Potential Quantum Advantage. arXiv:2612.11867. https://arxiv.org/abs/2612.11867",
+  "bibtex": "@misc{otgonbaatar2026benchmarking,\n  author        = {Otgonbaatar, Soronzonbold},\n  title         = {Benchmarking Quantum Models for Climate Modeling and Earth Observation: Capacity, Generalization, and Potential Quantum Advantage},\n  year          = {2026},\n  eprint        = {2612.11867},\n  archivePrefix = {arXiv},\n  primaryClass  = {quant-ph},\n  url           = {https://arxiv.org/abs/2612.11867}\n}"
  },
  "what_is_simulated": "Every gate-based circuit is simulated exactly on a conventional computer, without noise and, unless stated, without sampling of measurement outcomes. Every annealing formulation is solved by classical simulated annealing. The results concern the formulations of the models and not quantum hardware, and none of them shows a quantum advantage.",
  "main_conclusion": "The quantum methods work well on these Earth observation tasks and as a component of a small climate model. The best quantum models are as accurate as the classical model on the same inputs, and in some comparisons a quantum or quantum-inspired model is more accurate than its classical counterpart.",

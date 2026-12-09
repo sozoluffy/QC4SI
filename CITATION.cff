@@ -23,12 +23,17 @@ keywords:
   - benchmark
   - generalization
 preferred-citation:
-  type: unpublished
+  type: generic
   title: "Benchmarking Quantum Models for Climate Modeling and Earth Observation: Capacity, Generalization, and Potential Quantum Advantage"
   authors:
     - family-names: Otgonbaatar
       given-names: Soronzonbold
   year: 2026
   month: 11
-  notes: "Preprint. The PDF is report/QC4SI_paper.pdf of this repository."
-  url: "https://github.com/sozoluffy/QC4SI"
+  doi: "10.48550/arXiv.2612.11867"
+  identifiers:
+    - type: other
+      value: "arXiv:2612.11867"
+      description: "The paper on arXiv (quant-ph)"
+  notes: "arXiv:2612.11867. A copy of the PDF is report/QC4SI_paper.pdf of this repository."
+  url: "https://arxiv.org/abs/2612.11867"

@@ -755,16 +755,21 @@ under "Cite this repository".
 The repository is laid out so that a language model can find a fact without
 reading everything.
 
-- [`llms.txt`](llms.txt): one page with what the repository is, the findings
-  of the benchmark, the research questions with their answers, and links to
-  every file below as plain text.
-- [`benchmarks/results/summary.json`](benchmarks/results/summary.json): the
-  same findings as data, with every comparison of a quantum, annealing, or
+- [`llms.txt`](llms.txt), at
+  `https://raw.githubusercontent.com/sozoluffy/QC4SI/main/llms.txt`: one page
+  with what the repository is, the findings of the benchmark, the research
+  questions with their answers, and links to every file below as plain text.
+- [`benchmarks/results/summary.json`](benchmarks/results/summary.json), at
+  `https://raw.githubusercontent.com/sozoluffy/QC4SI/main/benchmarks/results/summary.json`:
+  the same findings as data, with every comparison of a quantum, annealing, or
   tensor-network model with its classical counterpart.
-- [`benchmarks/RESULTS.md`](benchmarks/RESULTS.md): every result with its
-  tables; the source of truth for a number.
-- [`AGENTS.md`](AGENTS.md): the short guide for an agent that works in the
-  repository, with the map, the commands, and the rules.
+- [`benchmarks/RESULTS.md`](benchmarks/RESULTS.md), at
+  `https://raw.githubusercontent.com/sozoluffy/QC4SI/main/benchmarks/RESULTS.md`:
+  every result with its tables; the source of truth for a number.
+- [`AGENTS.md`](AGENTS.md), at
+  `https://raw.githubusercontent.com/sozoluffy/QC4SI/main/AGENTS.md`: the short
+  guide for an agent that works in the repository, with the map, the commands,
+  and the rules.
 
 All of these are generated from the result files or cut from the paper, so
 they agree with each other. No result here shows a quantum advantage, and a

@@ -1,0 +1,1484 @@
+{
+  "scene": "Pavia University",
+  "protocol": {
+    "training_pixels_per_class": 100,
+    "training_draws": 3,
+    "held_out_pixels": 30534,
+    "classes": [
+      "Asphalt",
+      "Meadows",
+      "Gravel",
+      "Trees",
+      "Metal sheets",
+      "Bare soil",
+      "Bitumen",
+      "Bricks",
+      "Shadows"
+    ],
+    "fixed_in_advance": "200 rounds for trees and 30 for networks; depth-1 and depth-3 trees; gradient boosting at learning rate 0.1; 30 epochs per network learner",
+    "chosen_on_training_data": "learning rate of the network learners (0.03, 0.1, 0.3, 1.0), by three-fold cross-validation grouped by block",
+    "simulation": "Exact state-vector simulation without noise or shot sampling.",
+    "not_implemented": "The quantum boosting algorithm of Arunachalam & Maity (2020) speeds up the search for each weak learner on a fault-tolerant computer; it returns the classifier AdaBoost returns, so it has no accuracy of its own to report."
+  },
+  "methods": {
+    "adaboost_stump_all": {
+      "label": "AdaBoost, decision stumps, all bands",
+      "family": "classical",
+      "papers": [
+        "Freund & Schapire 1997, A decision-theoretic generalization of on-line learning and an application to boosting",
+        "Zhu et al. 2009, Multi-class AdaBoost"
+      ],
+      "note": "200 rounds of the standard algorithm.",
+      "weak_learner": "stump",
+      "inputs": "all",
+      "held_out": {
+        "overall_accuracy": {
+          "mean": 44.250125543110414,
+          "std": 4.042182278952253
+        },
+        "average_accuracy": {
+          "mean": 50.565532410840255,
+          "std": 4.608589192188034
+        },
+        "kappa": {
+          "mean": 32.5983688597485,
+          "std": 4.653750365500124
+        },
+        "per_class_accuracy": [
+          63.66,
+          35.45,
+          22.53,
+          43.82,
+          90.03,
+          54.89,
+          0.7,
+          46.78,
+          97.23
+        ]
+      },
+      "in_region": {
+        "overall_accuracy": {
+          "mean": 62.231822723799446,
+          "std": 3.3422045982656554
+        },
+        "average_accuracy": {
+          "mean": 63.30348257178442,
+          "std": 5.113977616944569
+        },
+        "kappa": {
+          "mean": 54.16374074660802,
+          "std": 3.9331385570640776
+        },
+        "per_class_accuracy": [
+          78.82,
+          58.24,
+          77.72,
+          50.53,
+          94.19,
+          55.1,
+          1.03,
+          54.9,
+          99.19
+        ]
+      },
+      "rounds": [
+        1,
+        2,
+        5,
+        10,
+        20,
+        50,
+        100,
+        200
+      ],
+      "held_out_by_round": {
+        "mean": [
+          17.652453003209537,
+          51.5130674002751,
+          11.803235737210978,
+          19.829261369839088,
+          41.37245911661317,
+          34.70339075566036,
+          36.31361760660248,
+          44.250125543110414
+        ],
+        "std": [
+          0.44232007672380075,
+          0.45852866534007014,
+          3.0393208256171103,
+          3.3138810595629073,
+          14.299002549344669,
+          8.92091016541804,
+          3.1306208189108773,
+          4.042182278952251
+        ]
+      },
+      "seconds_per_run": 1.7958062489827473,
+      "details_per_draw": [
+        {
+          "rounds_requested": 200,
+          "rounds_used": 200
+        },
+        {
+          "rounds_requested": 200,
+          "rounds_used": 200
+        },
+        {
+          "rounds_requested": 200,
+          "rounds_used": 200
+        }
+      ]
+    },
+    "adaboost_tree_all": {
+      "label": "AdaBoost, depth-3 trees, all bands",
+      "family": "classical",
+      "papers": [
+        "Freund & Schapire 1997, A decision-theoretic generalization of on-line learning and an application to boosting",
+        "Zhu et al. 2009, Multi-class AdaBoost"
+      ],
+      "note": "200 rounds of the standard algorithm.",
+      "weak_learner": "tree",
+      "inputs": "all",
+      "held_out": {
+        "overall_accuracy": {
+          "mean": 57.56206196371258,
+          "std": 4.207644706924546
+        },
+        "average_accuracy": {
+          "mean": 70.30283438714677,
+          "std": 0.6194911618735366
+        },
+        "kappa": {
+          "mean": 48.133225129104225,
+          "std": 3.737810221780542
+        },
+        "per_class_accuracy": [
+          78.34,
+          41.05,
+          40.26,
+          91.98,
+          97.56,
+          63.14,
+          53.64,
+          67.21,
+          99.55
+        ]
+      },
+      "in_region": {
+        "overall_accuracy": {
+          "mean": 80.4884500088168,
+          "std": 1.2321650641983313
+        },
+        "average_accuracy": {
+          "mean": 84.74932424074159,
+          "std": 0.3739316841275157
+        },
+        "kappa": {
+          "mean": 76.3351799440285,
+          "std": 1.389346973728336
+        },
+        "per_class_accuracy": [
+          83.12,
+          80.42,
+          74.39,
+          94.11,
+          98.71,
+          72.63,
+          85.28,
+          74.69,
+          99.39
+        ]
+      },
+      "rounds": [
+        1,
+        2,
+        5,
+        10,
+        20,
+        50,
+        100,
+        200
+      ],
+      "held_out_by_round": {
+        "mean": [
+          26.07366651383158,
+          66.5716905744416,
+          42.29274469989738,
+          62.95714067378441,
+          51.05347044824348,
+          57.20180782078993,
+          57.26403353638566,
+          57.56206196371258
+        ],
+        "std": [
+          0.6590144755491112,
+          1.0390733348815981,
+          2.3648951996878416,
+          5.958201371921996,
+          3.016161321426977,
+          2.1786722925068265,
+          4.599221884784853,
+          4.207644706924546
+        ]
+      },
+      "seconds_per_run": 4.033254146575928,
+      "details_per_draw": [
+        {
+          "rounds_requested": 200,
+          "rounds_used": 200
+        },
+        {
+          "rounds_requested": 200,
+          "rounds_used": 200
+        },
+        {
+          "rounds_requested": 200,
+          "rounds_used": 200
+        }
+      ]
+    },
+    "gradient_boosting_all": {
+      "label": "Gradient boosting, all bands",
+      "family": "classical",
+      "papers": [
+        "Friedman 2001, Greedy function approximation: A gradient boosting machine"
+      ],
+      "note": "200 rounds, learning rate 0.1, depth-3 trees, as in scikit-learn.",
+      "weak_learner": "regression trees",
+      "inputs": "all",
+      "held_out": {
+        "overall_accuracy": {
+          "mean": 57.53913670007205,
+          "std": 4.6185161252643265
+        },
+        "average_accuracy": {
+          "mean": 74.57509180398057,
+          "std": 1.9142006079241138
+        },
+        "kappa": {
+          "mean": 48.91081479623967,
+          "std": 4.397772285633887
+        },
+        "per_class_accuracy": [
+          74.63,
+          37.66,
+          54.15,
+          94.21,
+          97.8,
+          74.43,
+          69.71,
+          68.66,
+          99.94
+        ]
+      },
+      "in_region": {
+        "overall_accuracy": {
+          "mean": 87.30088755657438,
+          "std": 0.6768985905182759
+        },
+        "average_accuracy": {
+          "mean": 89.39465465315651,
+          "std": 0.8157276249868961
+        },
+        "kappa": {
+          "mean": 84.58989526153766,
+          "std": 0.8028869269511988
+        },
+        "per_class_accuracy": [
+          84.49,
+          90.08,
+          80.32,
+          96.4,
+          98.95,
+          84.32,
+          88.78,
+          81.22,
+          100.0
+        ]
+      },
+      "rounds": [
+        1,
+        2,
+        5,
+        10,
+        20,
+        50,
+        100,
+        200
+      ],
+      "held_out_by_round": {
+        "mean": [
+          50.86133490535141,
+          49.47490229470972,
+          50.66264928713347,
+          53.65057531494946,
+          55.6221479880352,
+          57.00093884413004,
+          57.29241719613109,
+          57.53913670007205
+        ],
+        "std": [
+          1.8093152980808964,
+          1.038451502769704,
+          1.5964150474563106,
+          2.068913870277996,
+          2.3987146346209967,
+          3.626088742159615,
+          4.652959422292179,
+          4.6185161252643265
+        ]
+      },
+      "seconds_per_run": 25.91214934984843,
+      "details_per_draw": [
+        {
+          "rounds_requested": 200,
+          "rounds_used": 200
+        },
+        {
+          "rounds_requested": 200,
+          "rounds_used": 200
+        },
+        {
+          "rounds_requested": 200,
+          "rounds_used": 200
+        }
+      ]
+    },
+    "hist_gradient_boosting_all": {
+      "label": "Histogram gradient boosting, all bands",
+      "family": "classical",
+      "papers": [
+        "Friedman 2001, Greedy function approximation: A gradient boosting machine"
+      ],
+      "note": "200 rounds, learning rate 0.1, histogram-binned trees with up to 31 leaves (the LightGBM design), as in scikit-learn.",
+      "weak_learner": "regression trees",
+      "inputs": "all",
+      "held_out": {
+        "overall_accuracy": {
+          "mean": 56.33610619855461,
+          "std": 3.377771591247386
+        },
+        "average_accuracy": {
+          "mean": 74.22965458150803,
+          "std": 1.6374230951883175
+        },
+        "kappa": {
+          "mean": 47.74243928148121,
+          "std": 3.1861857607892152
+        },
+        "per_class_accuracy": [
+          72.41,
+          35.06,
+          60.79,
+          95.17,
+          97.19,
+          76.47,
+          65.72,
+          70.53,
+          94.72
+        ]
+      },
+      "in_region": {
+        "overall_accuracy": {
+          "mean": 88.24428378298948,
+          "std": 0.7018935423192673
+        },
+        "average_accuracy": {
+          "mean": 90.1889182941183,
+          "std": 0.7612023140845141
+        },
+        "kappa": {
+          "mean": 85.74286336281182,
+          "std": 0.8428578955317165
+        },
+        "per_class_accuracy": [
+          83.86,
+          90.19,
+          83.37,
+          96.65,
+          98.55,
+          86.78,
+          91.17,
+          84.08,
+          97.06
+        ]
+      },
+      "rounds": [
+        1,
+        2,
+        5,
+        10,
+        20,
+        50,
+        100,
+        200
+      ],
+      "held_out_by_round": {
+        "mean": [
+          49.351542542739246,
+          50.16921027925155,
+          51.44865832623742,
+          53.43878954607978,
+          54.787013383987244,
+          55.62651470491911,
+          56.24658850243444,
+          56.336106198554624
+        ],
+        "std": [
+          2.3042971981241336,
+          2.8342284337444092,
+          3.8877859152025978,
+          3.848252406486561,
+          3.324894339520381,
+          3.1873503792825426,
+          3.4760585250606684,
+          3.3777715912473827
+        ]
+      },
+      "seconds_per_run": 9.116718212763468,
+      "details_per_draw": [
+        {
+          "rounds_requested": 200,
+          "rounds_used": 200
+        },
+        {
+          "rounds_requested": 200,
+          "rounds_used": 200
+        },
+        {
+          "rounds_requested": 200,
+          "rounds_used": 200
+        }
+      ]
+    },
+    "adaboost_tree_angles": {
+      "label": "AdaBoost, depth-3 trees, 8 PCA features",
+      "family": "classical",
+      "papers": [
+        "Freund & Schapire 1997, A decision-theoretic generalization of on-line learning and an application to boosting",
+        "Zhu et al. 2009, Multi-class AdaBoost"
+      ],
+      "note": "200 rounds of the standard algorithm.",
+      "weak_learner": "tree",
+      "inputs": "angles",
+      "held_out": {
+        "overall_accuracy": {
+          "mean": 64.26388070129474,
+          "std": 1.828619722267417
+        },
+        "average_accuracy": {
+          "mean": 70.27542136053329,
+          "std": 0.7132436991275393
+        },
+        "kappa": {
+          "mean": 54.40130257727142,
+          "std": 1.9958507682807058
+        },
+        "per_class_accuracy": [
+          76.81,
+          56.45,
+          30.35,
+          93.38,
+          97.32,
+          62.86,
+          54.71,
+          61.83,
+          98.78
+        ]
+      },
+      "in_region": {
+        "overall_accuracy": {
+          "mean": 78.69276435666843,
+          "std": 1.1877128279134188
+        },
+        "average_accuracy": {
+          "mean": 82.97004494349466,
+          "std": 0.043636866551497074
+        },
+        "kappa": {
+          "mean": 74.17951043081395,
+          "std": 1.3407693767012776
+        },
+        "per_class_accuracy": [
+          80.28,
+          78.06,
+          68.98,
+          96.65,
+          98.79,
+          73.96,
+          79.39,
+          71.12,
+          99.49
+        ]
+      },
+      "rounds": [
+        1,
+        2,
+        5,
+        10,
+        20,
+        50,
+        100,
+        200
+      ],
+      "held_out_by_round": {
+        "mean": [
+          39.882316979978604,
+          54.0992554747713,
+          57.59481234034192,
+          52.1254994432436,
+          61.88620335800528,
+          60.45828693696644,
+          61.95825418658981,
+          64.26388070129472
+        ],
+        "std": [
+          17.27645131576149,
+          15.137837771069266,
+          7.117236819605364,
+          2.0685399908093993,
+          6.965171971638362,
+          1.171085368621412,
+          2.4393532497509103,
+          1.8286197222674183
+        ]
+      },
+      "seconds_per_run": 0.7526359558105469,
+      "details_per_draw": [
+        {
+          "rounds_requested": 200,
+          "rounds_used": 200
+        },
+        {
+          "rounds_requested": 200,
+          "rounds_used": 200
+        },
+        {
+          "rounds_requested": 200,
+          "rounds_used": 200
+        }
+      ]
+    },
+    "gradient_boosting_angles": {
+      "label": "Gradient boosting, 8 PCA features",
+      "family": "classical",
+      "papers": [
+        "Friedman 2001, Greedy function approximation: A gradient boosting machine"
+      ],
+      "note": "200 rounds, learning rate 0.1, depth-3 trees, as in scikit-learn.",
+      "weak_learner": "regression trees",
+      "inputs": "angles",
+      "held_out": {
+        "overall_accuracy": {
+          "mean": 65.4450776183926,
+          "std": 2.9414615441331398
+        },
+        "average_accuracy": {
+          "mean": 74.26750426730133,
+          "std": 0.7853333182497343
+        },
+        "kappa": {
+          "mean": 56.40571469553392,
+          "std": 2.8713797254648665
+        },
+        "per_class_accuracy": [
+          74.88,
+          55.09,
+          36.86,
+          95.62,
+          96.32,
+          74.12,
+          71.06,
+          66.0,
+          98.45
+        ]
+      },
+      "in_region": {
+        "overall_accuracy": {
+          "mean": 82.0695938400047,
+          "std": 0.8895590154537211
+        },
+        "average_accuracy": {
+          "mean": 85.46595062662868,
+          "std": 0.760734842439546
+        },
+        "kappa": {
+          "mean": 78.27520458254618,
+          "std": 1.0640215467399359
+        },
+        "per_class_accuracy": [
+          77.76,
+          84.29,
+          72.81,
+          97.21,
+          99.03,
+          78.72,
+          84.81,
+          75.58,
+          98.99
+        ]
+      },
+      "rounds": [
+        1,
+        2,
+        5,
+        10,
+        20,
+        50,
+        100,
+        200
+      ],
+      "held_out_by_round": {
+        "mean": [
+          63.89598480382525,
+          62.7278880373791,
+          61.23774590074453,
+          63.59686469727735,
+          65.28460077290889,
+          65.53459531451279,
+          65.67869697168184,
+          65.4450776183926
+        ],
+        "std": [
+          1.5056722231250201,
+          1.8476192695288438,
+          2.362010403722529,
+          1.2295148392871567,
+          1.8312410504937788,
+          3.0189077766519072,
+          2.7456854448592867,
+          2.9414615441331398
+        ]
+      },
+      "seconds_per_run": 3.3493100802103677,
+      "details_per_draw": [
+        {
+          "rounds_requested": 200,
+          "rounds_used": 200
+        },
+        {
+          "rounds_requested": 200,
+          "rounds_used": 200
+        },
+        {
+          "rounds_requested": 200,
+          "rounds_used": 200
+        }
+      ]
+    },
+    "adaboost_mlp_angles": {
+      "label": "AdaBoost, MLPs of equal parameter count, 8 PCA features",
+      "family": "classical",
+      "papers": [
+        "Freund & Schapire 1997, A decision-theoretic generalization of on-line learning and an application to boosting",
+        "Zhu et al. 2009, Multi-class AdaBoost"
+      ],
+      "note": "The same boosting with one-hidden-layer networks sized to the circuit's parameter count, their learning rate chosen the same way: a classical control for the circuits.",
+      "weak_learner": "mlp",
+      "inputs": "angles",
+      "held_out": {
+        "overall_accuracy": {
+          "mean": 55.45402938800462,
+          "std": 2.616646924484205
+        },
+        "average_accuracy": {
+          "mean": 62.166639625437334,
+          "std": 1.7362300217093196
+        },
+        "kappa": {
+          "mean": 44.02999943250261,
+          "std": 2.5810932083462452
+        },
+        "per_class_accuracy": [
+          49.66,
+          52.22,
+          31.68,
+          89.35,
+          96.03,
+          51.58,
+          42.66,
+          51.21,
+          95.11
+        ]
+      },
+      "in_region": {
+        "overall_accuracy": {
+          "mean": 65.64391935578675,
+          "std": 2.804443695224504
+        },
+        "average_accuracy": {
+          "mean": 71.20413827594943,
+          "std": 2.513989477915792
+        },
+        "kappa": {
+          "mean": 58.80109932995459,
+          "std": 3.258351123655089
+        },
+        "per_class_accuracy": [
+          50.52,
+          67.68,
+          58.46,
+          93.36,
+          96.93,
+          65.39,
+          52.98,
+          58.76,
+          96.76
+        ]
+      },
+      "rounds": [
+        1,
+        2,
+        3,
+        5,
+        7,
+        10,
+        15,
+        20,
+        30
+      ],
+      "held_out_by_round": {
+        "mean": [
+          55.663631798432355,
+          55.663631798432355,
+          54.345974978712256,
+          54.70077072553001,
+          55.815375210148254,
+          53.802318726665355,
+          56.51514159079496,
+          53.730267898080825,
+          55.454029388004635
+        ],
+        "std": [
+          4.9883438359979335,
+          4.9883438359979335,
+          4.531554791949894,
+          5.578645957268031,
+          6.490775616989113,
+          9.416981129987729,
+          3.847279858434335,
+          3.2144034462492495,
+          2.616646924484207
+        ]
+      },
+      "seconds_per_run": 12.14024798075358,
+      "details_per_draw": [
+        {
+          "learning_rate": 0.1,
+          "validation_accuracy": {
+            "0.03": 47.04,
+            "0.1": 47.49,
+            "0.3": 41.93,
+            "1.0": 21.54
+          },
+          "rounds_requested": 30,
+          "rounds_used": 30,
+          "parameters_per_learner": 63
+        },
+        {
+          "learning_rate": 0.1,
+          "validation_accuracy": {
+            "0.03": 31.68,
+            "0.1": 36.01,
+            "0.3": 33.14,
+            "1.0": 6.43
+          },
+          "rounds_requested": 30,
+          "rounds_used": 30,
+          "parameters_per_learner": 63
+        },
+        {
+          "learning_rate": 0.3,
+          "validation_accuracy": {
+            "0.03": 39.26,
+            "0.1": 40.59,
+            "0.3": 45.05,
+            "1.0": 13.13
+          },
+          "rounds_requested": 30,
+          "rounds_used": 30,
+          "parameters_per_learner": 63
+        }
+      ]
+    },
+    "adaboost_mlp4_angles": {
+      "label": "AdaBoost, MLPs of equal read-out width, 8 PCA features",
+      "family": "classical",
+      "papers": [
+        "Freund & Schapire 1997, A decision-theoretic generalization of on-line learning and an application to boosting",
+        "Zhu et al. 2009, Multi-class AdaBoost"
+      ],
+      "note": "The same boosting with one-hidden-layer networks with four hidden units, as many as the circuit has read-out values, which gives them more parameters than the circuit, their learning rate chosen the same way: a classical control for the circuits.",
+      "weak_learner": "mlp4",
+      "inputs": "angles",
+      "held_out": {
+        "overall_accuracy": {
+          "mean": 51.746686753564326,
+          "std": 6.888005735832426
+        },
+        "average_accuracy": {
+          "mean": 58.57705630851623,
+          "std": 1.956719857551849
+        },
+        "kappa": {
+          "mean": 40.00354985023289,
+          "std": 6.122035124530271
+        },
+        "per_class_accuracy": [
+          38.7,
+          49.28,
+          38.55,
+          87.08,
+          94.47,
+          51.59,
+          42.7,
+          47.54,
+          77.28
+        ]
+      },
+      "in_region": {
+        "overall_accuracy": {
+          "mean": 65.43231646388057,
+          "std": 5.607810874821435
+        },
+        "average_accuracy": {
+          "mean": 69.65601865795556,
+          "std": 1.461698730917618
+        },
+        "kappa": {
+          "mean": 58.55733225296975,
+          "std": 6.246195573920968
+        },
+        "per_class_accuracy": [
+          46.05,
+          68.56,
+          69.61,
+          90.51,
+          96.77,
+          68.45,
+          50.6,
+          52.26,
+          84.1
+        ]
+      },
+      "rounds": [
+        1,
+        2,
+        3,
+        5,
+        7,
+        10,
+        15,
+        20,
+        30
+      ],
+      "held_out_by_round": {
+        "mean": [
+          45.524115193991385,
+          45.524115193991385,
+          64.3293814545534,
+          50.968319469007234,
+          53.83506910329469,
+          54.9605903801227,
+          54.87434772166546,
+          49.681229667474504,
+          51.746686753564326
+        ],
+        "std": [
+          18.65420386612461,
+          18.65420386612461,
+          1.8349767114061146,
+          9.007612422799268,
+          10.87019125046196,
+          5.591447758672383,
+          4.967854914114138,
+          3.2610609090681346,
+          6.888005735832426
+        ]
+      },
+      "seconds_per_run": 11.6158926486969,
+      "details_per_draw": [
+        {
+          "learning_rate": 0.3,
+          "validation_accuracy": {
+            "0.03": 46.8,
+            "0.1": 52.46,
+            "0.3": 54.22,
+            "1.0": 15.39
+          },
+          "rounds_requested": 30,
+          "rounds_used": 30,
+          "parameters_per_learner": 81
+        },
+        {
+          "learning_rate": 0.1,
+          "validation_accuracy": {
+            "0.03": 29.56,
+            "0.1": 33.13,
+            "0.3": 31.01,
+            "1.0": 17.24
+          },
+          "rounds_requested": 30,
+          "rounds_used": 30,
+          "parameters_per_learner": 81
+        },
+        {
+          "learning_rate": 0.1,
+          "validation_accuracy": {
+            "0.03": 38.93,
+            "0.1": 43.71,
+            "0.3": 40.82,
+            "1.0": 16.86
+          },
+          "rounds_requested": 30,
+          "rounds_used": 30,
+          "parameters_per_learner": 81
+        }
+      ]
+    },
+    "adaboost_circuit_angles": {
+      "label": "AdaBoost, 4-qubit circuits, 8 PCA features",
+      "family": "gate",
+      "papers": [
+        "Freund & Schapire 1997, A decision-theoretic generalization of on-line learning and an application to boosting",
+        "Zhu et al. 2009, Multi-class AdaBoost",
+        "Schuld & Petruccione 2018, Quantum ensembles of quantum classifiers",
+        "Wang et al. 2024, Supervised learning guarantee for quantum AdaBoost"
+      ],
+      "note": "Each weak learner is a four-qubit, two-layer circuit trained for 30 epochs on the weighted training set; the ensemble votes with the AdaBoost weights. The learning rate is chosen by cross-validation on the training data.",
+      "weak_learner": "circuit",
+      "inputs": "angles",
+      "held_out": {
+        "overall_accuracy": {
+          "mean": 59.59913539005698,
+          "std": 2.449834710443837
+        },
+        "average_accuracy": {
+          "mean": 65.35746171457164,
+          "std": 3.924493782066652
+        },
+        "kappa": {
+          "mean": 48.4103490500195,
+          "std": 3.7039889082523
+        },
+        "per_class_accuracy": [
+          57.79,
+          55.67,
+          27.45,
+          89.35,
+          94.87,
+          53.77,
+          46.57,
+          63.58,
+          99.16
+        ]
+      },
+      "in_region": {
+        "overall_accuracy": {
+          "mean": 68.97666490330924,
+          "std": 3.433089316116466
+        },
+        "average_accuracy": {
+          "mean": 74.30876436219074,
+          "std": 3.407121054427916
+        },
+        "kappa": {
+          "mean": 62.6172204136898,
+          "std": 4.098015938147341
+        },
+        "per_class_accuracy": [
+          56.24,
+          72.15,
+          54.03,
+          91.98,
+          96.69,
+          65.71,
+          64.52,
+          68.36,
+          99.09
+        ]
+      },
+      "rounds": [
+        1,
+        2,
+        3,
+        5,
+        7,
+        10,
+        15,
+        20,
+        30
+      ],
+      "held_out_by_round": {
+        "mean": [
+          47.10159166830419,
+          47.10159166830419,
+          43.13442937927119,
+          50.659374249470524,
+          55.37433680487325,
+          56.70618545446606,
+          58.92556931071374,
+          58.559856771686206,
+          59.59913539005698
+        ],
+        "std": [
+          7.898175962248368,
+          7.898175962248368,
+          3.5414070563290974,
+          1.4067709008201317,
+          3.186801814694548,
+          2.4206248222056597,
+          3.582781767554473,
+          1.803705168228902,
+          2.449834710443837
+        ]
+      },
+      "seconds_per_run": 247.1491731007894,
+      "details_per_draw": [
+        {
+          "learning_rate": 0.3,
+          "validation_accuracy": {
+            "0.03": 44.81,
+            "0.1": 46.93,
+            "0.3": 51.13,
+            "1.0": 31.16
+          },
+          "rounds_requested": 30,
+          "rounds_used": 30,
+          "parameters_per_learner": 69
+        },
+        {
+          "learning_rate": 0.03,
+          "validation_accuracy": {
+            "0.03": 38.12,
+            "0.1": 36.45,
+            "0.3": 35.22,
+            "1.0": 26.21
+          },
+          "rounds_requested": 30,
+          "rounds_used": 30,
+          "parameters_per_learner": 69
+        },
+        {
+          "learning_rate": 0.3,
+          "validation_accuracy": {
+            "0.03": 41.26,
+            "0.1": 43.59,
+            "0.3": 45.04,
+            "1.0": 24.56
+          },
+          "rounds_requested": 30,
+          "rounds_used": 30,
+          "parameters_per_learner": 69
+        }
+      ]
+    },
+    "bagged_mlp_angles": {
+      "label": "Bagging, MLPs of equal parameter count, 8 PCA features",
+      "family": "classical",
+      "papers": [
+        "Freund & Schapire 1997, A decision-theoretic generalization of on-line learning and an application to boosting",
+        "Zhu et al. 2009, Multi-class AdaBoost"
+      ],
+      "note": "The same bagging with one-hidden-layer networks sized to the circuit's parameter count, their learning rate chosen the same way: a classical control for the circuits.",
+      "weak_learner": "mlp",
+      "inputs": "angles",
+      "held_out": {
+        "overall_accuracy": {
+          "mean": 65.72891421584681,
+          "std": 2.2284143930917404
+        },
+        "average_accuracy": {
+          "mean": 68.4487136228466,
+          "std": 1.4388983556133477
+        },
+        "kappa": {
+          "mean": 54.43789889272076,
+          "std": 2.430980804136951
+        },
+        "per_class_accuracy": [
+          55.24,
+          70.55,
+          26.44,
+          97.78,
+          99.44,
+          26.78,
+          74.97,
+          64.85,
+          100.0
+        ]
+      },
+      "in_region": {
+        "overall_accuracy": {
+          "mean": 71.79803679539175,
+          "std": 1.417234355392276
+        },
+        "average_accuracy": {
+          "mean": 79.12100254578496,
+          "std": 0.8762529720383182
+        },
+        "kappa": {
+          "mean": 66.0062661225545,
+          "std": 1.664013653994131
+        },
+        "per_class_accuracy": [
+          64.46,
+          73.17,
+          60.84,
+          99.24,
+          99.28,
+          59.9,
+          81.23,
+          73.98,
+          100.0
+        ]
+      },
+      "rounds": [
+        1,
+        2,
+        3,
+        5,
+        7,
+        10,
+        15,
+        20,
+        30
+      ],
+      "held_out_by_round": {
+        "mean": [
+          60.92552564354491,
+          66.19833628086722,
+          56.81426169734285,
+          60.57072989672715,
+          61.16460339293902,
+          62.43968472304098,
+          64.78679504814305,
+          65.50839501320932,
+          65.72891421584681
+        ],
+        "std": [
+          3.968519596301993,
+          4.091821099068674,
+          10.527655759156662,
+          6.123744984565418,
+          5.8858364825205935,
+          4.732671046807552,
+          3.178130027296718,
+          3.2930416391672344,
+          2.2284143930917404
+        ]
+      },
+      "seconds_per_run": 11.897404750188192,
+      "details_per_draw": [
+        {
+          "learning_rate": 0.1,
+          "validation_accuracy": {
+            "0.03": 32.31,
+            "0.1": 39.3,
+            "0.3": 27.12,
+            "1.0": 0.11
+          },
+          "rounds_requested": 30,
+          "rounds_used": 30,
+          "parameters_per_learner": 63
+        },
+        {
+          "learning_rate": 0.1,
+          "validation_accuracy": {
+            "0.03": 22.77,
+            "0.1": 26.11,
+            "0.3": 12.91,
+            "1.0": 0.0
+          },
+          "rounds_requested": 30,
+          "rounds_used": 30,
+          "parameters_per_learner": 63
+        },
+        {
+          "learning_rate": 0.1,
+          "validation_accuracy": {
+            "0.03": 34.59,
+            "0.1": 37.26,
+            "0.3": 23.8,
+            "1.0": 0.0
+          },
+          "rounds_requested": 30,
+          "rounds_used": 30,
+          "parameters_per_learner": 63
+        }
+      ]
+    },
+    "bagged_mlp4_angles": {
+      "label": "Bagging, MLPs of equal read-out width, 8 PCA features",
+      "family": "classical",
+      "papers": [
+        "Freund & Schapire 1997, A decision-theoretic generalization of on-line learning and an application to boosting",
+        "Zhu et al. 2009, Multi-class AdaBoost"
+      ],
+      "note": "The same bagging with one-hidden-layer networks with four hidden units, as many as the circuit has read-out values, which gives them more parameters than the circuit, their learning rate chosen the same way: a classical control for the circuits.",
+      "weak_learner": "mlp4",
+      "inputs": "angles",
+      "held_out": {
+        "overall_accuracy": {
+          "mean": 64.94399685596385,
+          "std": 2.664811563235358
+        },
+        "average_accuracy": {
+          "mean": 69.22494787462573,
+          "std": 1.0733143547995971
+        },
+        "kappa": {
+          "mean": 54.07120859799311,
+          "std": 2.5122273638591457
+        },
+        "per_class_accuracy": [
+          57.01,
+          66.16,
+          26.75,
+          97.37,
+          99.4,
+          38.91,
+          70.61,
+          66.82,
+          100.0
+        ]
+      },
+      "in_region": {
+        "overall_accuracy": {
+          "mean": 75.41291953212249,
+          "std": 0.25979201940409513
+        },
+        "average_accuracy": {
+          "mean": 80.06760593538624,
+          "std": 0.3603865456905186
+        },
+        "kappa": {
+          "mean": 70.27247334826876,
+          "std": 0.28846808293218335
+        },
+        "per_class_accuracy": [
+          61.11,
+          83.43,
+          62.03,
+          99.29,
+          99.44,
+          66.33,
+          75.9,
+          73.09,
+          100.0
+        ]
+      },
+      "rounds": [
+        1,
+        2,
+        3,
+        5,
+        7,
+        10,
+        15,
+        20,
+        30
+      ],
+      "held_out_by_round": {
+        "mean": [
+          60.19519224471082,
+          66.62845789393246,
+          64.85011244295977,
+          63.452763040108294,
+          63.7562498635401,
+          64.42872426366237,
+          65.48765310801075,
+          65.19508307678872,
+          64.94399685596385
+        ],
+        "std": [
+          4.297883555535687,
+          4.085275148625653,
+          1.979102727571892,
+          2.1883858409617267,
+          3.8498215931499615,
+          3.7431262414568174,
+          2.61657268435346,
+          2.611509820906638,
+          2.664811563235358
+        ]
+      },
+      "seconds_per_run": 12.026548465092977,
+      "details_per_draw": [
+        {
+          "learning_rate": 0.1,
+          "validation_accuracy": {
+            "0.03": 36.42,
+            "0.1": 44.28,
+            "0.3": 35.41,
+            "1.0": 0.22
+          },
+          "rounds_requested": 30,
+          "rounds_used": 30,
+          "parameters_per_learner": 81
+        },
+        {
+          "learning_rate": 0.1,
+          "validation_accuracy": {
+            "0.03": 23.99,
+            "0.1": 31.77,
+            "0.3": 21.88,
+            "1.0": 0.0
+          },
+          "rounds_requested": 30,
+          "rounds_used": 30,
+          "parameters_per_learner": 81
+        },
+        {
+          "learning_rate": 0.1,
+          "validation_accuracy": {
+            "0.03": 35.37,
+            "0.1": 37.59,
+            "0.3": 29.12,
+            "1.0": 0.0
+          },
+          "rounds_requested": 30,
+          "rounds_used": 30,
+          "parameters_per_learner": 81
+        }
+      ]
+    },
+    "bagged_circuit_angles": {
+      "label": "Bagging, 4-qubit circuits, 8 PCA features",
+      "family": "gate",
+      "papers": [
+        "Freund & Schapire 1997, A decision-theoretic generalization of on-line learning and an application to boosting",
+        "Zhu et al. 2009, Multi-class AdaBoost",
+        "Schuld & Petruccione 2018, Quantum ensembles of quantum classifiers",
+        "Wang et al. 2024, Supervised learning guarantee for quantum AdaBoost"
+      ],
+      "note": "The same circuits trained on bootstrap samples and given equal votes: what an ensemble gains without boosting.",
+      "weak_learner": "circuit",
+      "inputs": "angles",
+      "held_out": {
+        "overall_accuracy": {
+          "mean": 65.95161677692627,
+          "std": 2.2987814700880955
+        },
+        "average_accuracy": {
+          "mean": 70.27182251817256,
+          "std": 0.5071471836399092
+        },
+        "kappa": {
+          "mean": 55.09408250618814,
+          "std": 2.3276529668625923
+        },
+        "per_class_accuracy": [
+          65.23,
+          66.58,
+          20.94,
+          98.14,
+          99.36,
+          31.49,
+          84.18,
+          66.73,
+          99.81
+        ]
+      },
+      "in_region": {
+        "overall_accuracy": {
+          "mean": 72.36231117380827,
+          "std": 1.4048388295321133
+        },
+        "average_accuracy": {
+          "mean": 80.47697886730673,
+          "std": 0.773343398483472
+        },
+        "kappa": {
+          "mean": 66.71964035475199,
+          "std": 1.639867905669992
+        },
+        "per_class_accuracy": [
+          64.13,
+          70.78,
+          67.54,
+          98.63,
+          99.35,
+          64.14,
+          88.39,
+          71.33,
+          100.0
+        ]
+      },
+      "rounds": [
+        1,
+        2,
+        3,
+        5,
+        7,
+        10,
+        15,
+        20,
+        30
+      ],
+      "held_out_by_round": {
+        "mean": [
+          61.0870941682496,
+          65.07063164559726,
+          63.34687015567346,
+          67.44394227200279,
+          66.47125608611167,
+          66.14921071592323,
+          65.69179712233357,
+          65.99965066264929,
+          65.95161677692627
+        ],
+        "std": [
+          2.6308024183092154,
+          4.231014327581068,
+          3.7659689589277248,
+          3.62015611158809,
+          4.0988561420289935,
+          3.389388149510768,
+          2.6039087393593756,
+          2.3856940364490025,
+          2.2987814700880955
+        ]
+      },
+      "seconds_per_run": 239.35692954063416,
+      "details_per_draw": [
+        {
+          "learning_rate": 0.3,
+          "validation_accuracy": {
+            "0.03": 25.22,
+            "0.1": 36.09,
+            "0.3": 44.61,
+            "1.0": 19.0
+          },
+          "rounds_requested": 30,
+          "rounds_used": 30,
+          "parameters_per_learner": 69
+        },
+        {
+          "learning_rate": 0.3,
+          "validation_accuracy": {
+            "0.03": 19.87,
+            "0.1": 28.67,
+            "0.3": 31.45,
+            "1.0": 17.87
+          },
+          "rounds_requested": 30,
+          "rounds_used": 30,
+          "parameters_per_learner": 69
+        },
+        {
+          "learning_rate": 0.3,
+          "validation_accuracy": {
+            "0.03": 25.11,
+            "0.1": 32.9,
+            "0.3": 40.7,
+            "1.0": 17.1
+          },
+          "rounds_requested": 30,
+          "rounds_used": 30,
+          "parameters_per_learner": 69
+        }
+      ]
+    }
+  }
+}

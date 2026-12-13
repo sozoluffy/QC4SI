@@ -1,0 +1,1009 @@
+{
+  "scene": "Indian Pines",
+  "protocol": {
+    "training_pixels_per_class": 100,
+    "training_draws": 3,
+    "training_blocks": [
+      2,
+      3,
+      7,
+      12,
+      18,
+      20,
+      25,
+      26,
+      29,
+      37,
+      40,
+      41,
+      42,
+      45,
+      51,
+      52,
+      56,
+      57,
+      62,
+      63,
+      67,
+      72,
+      74,
+      82,
+      85,
+      87,
+      88,
+      93,
+      94,
+      96
+    ],
+    "block_grid": "see common.SCENES",
+    "held_out_pixels": 5545,
+    "classes": [
+      "Corn-notill",
+      "Corn-mintill",
+      "Corn",
+      "Grass-pasture",
+      "Grass-trees",
+      "Soybean-notill",
+      "Soybean-mintill",
+      "Soybean-clean",
+      "Woods"
+    ],
+    "classes_dropped": [
+      "Alfalfa",
+      "Grass-mowed",
+      "Hay-windrowed",
+      "Oats",
+      "Wheat",
+      "Buildings-grass",
+      "Stone-steel"
+    ],
+    "simulation": "Exact state-vector simulation without noise or shot sampling; QUBOs solved by simulated annealing."
+  },
+  "methods": {
+    "svm_all_bands": {
+      "label": "SVM (RBF), all bands",
+      "short": "SVM, all bands",
+      "family": "classical",
+      "papers": [],
+      "note": "The standard strong baseline for pixel-wise hyperspectral classification.",
+      "held_out": {
+        "overall_accuracy": {
+          "mean": 64.23204087766757,
+          "std": 0.5462791614228462
+        },
+        "average_accuracy": {
+          "mean": 65.3554066850566,
+          "std": 0.4704573797554841
+        },
+        "kappa": {
+          "mean": 58.07186198604185,
+          "std": 0.5582958134119296
+        },
+        "per_class_accuracy": [
+          66.75,
+          48.34,
+          62.07,
+          79.69,
+          92.04,
+          72.04,
+          48.93,
+          21.2,
+          97.15
+        ]
+      },
+      "in_region": {
+        "overall_accuracy": {
+          "mean": 84.720041862899,
+          "std": 1.2601043352432229
+        },
+        "average_accuracy": {
+          "mean": 90.46654911453065,
+          "std": 0.20572300422376957
+        },
+        "kappa": {
+          "mean": 80.86132535708843,
+          "std": 1.4588083710879167
+        },
+        "per_class_accuracy": [
+          88.39,
+          82.41,
+          93.65,
+          99.47,
+          98.92,
+          88.23,
+          72.86,
+          93.2,
+          97.06
+        ]
+      },
+      "seconds_per_run": 1.8905812899271648,
+      "details": {
+        "C": 100,
+        "gamma": "0.001"
+      }
+    },
+    "tt_mlp_rank4": {
+      "label": "Tensor-train MLP (rank 4), all bands",
+      "short": "Tensor-train MLP",
+      "family": "inspired",
+      "papers": [
+        "Novikov et al. 2015, Tensorizing neural networks",
+        "Otgonbaatar & Kranzlm\u00fcller 2023, Quantum-inspired tensor network for Earth science"
+      ],
+      "note": "A 64-unit hidden layer whose weight matrix is stored as a three-core tensor train.",
+      "held_out": {
+        "overall_accuracy": {
+          "mean": 62.326420198376915,
+          "std": 0.16396972283722108
+        },
+        "average_accuracy": {
+          "mean": 64.40867657686067,
+          "std": 1.0483317083903734
+        },
+        "kappa": {
+          "mean": 55.95276614838125,
+          "std": 0.21016194170301378
+        },
+        "per_class_accuracy": [
+          61.46,
+          43.06,
+          77.3,
+          68.44,
+          89.79,
+          69.69,
+          50.53,
+          21.28,
+          98.14
+        ]
+      },
+      "in_region": {
+        "overall_accuracy": {
+          "mean": 78.75457875457874,
+          "std": 0.964714760051632
+        },
+        "average_accuracy": {
+          "mean": 86.233921136128,
+          "std": 0.8250881124637024
+        },
+        "kappa": {
+          "mean": 73.73913995330035,
+          "std": 1.1105105342956187
+        },
+        "per_class_accuracy": [
+          79.46,
+          74.37,
+          95.24,
+          95.24,
+          96.59,
+          82.71,
+          63.64,
+          93.2,
+          95.65
+        ]
+      },
+      "seconds_per_run": 0.7110570271809896,
+      "details": {
+        "parameters": 1353,
+        "first_layer_parameters": 768
+      }
+    },
+    "qubo_band_selection": {
+      "label": "QUBO band selection (12 bands) + SVM",
+      "short": "QUBO band selection",
+      "family": "annealing",
+      "papers": [
+        "Otgonbaatar & Datcu 2021, A quantum annealer for subset feature selection and the classification of hyperspectral images"
+      ],
+      "note": "Twelve bands chosen by a mutual-information QUBO (one variable per band), then a classical RBF SVM on those bands.",
+      "held_out": {
+        "overall_accuracy": {
+          "mean": 59.885782987676585,
+          "std": 1.5847138360988255
+        },
+        "average_accuracy": {
+          "mean": 62.56079881796731,
+          "std": 1.0158555799675906
+        },
+        "kappa": {
+          "mean": 53.15732564295748,
+          "std": 1.7218759699006325
+        },
+        "per_class_accuracy": [
+          62.58,
+          44.07,
+          68.97,
+          74.27,
+          83.86,
+          74.28,
+          40.51,
+          20.26,
+          94.26
+        ]
+      },
+      "in_region": {
+        "overall_accuracy": {
+          "mean": 77.74725274725274,
+          "std": 2.5497118569573067
+        },
+        "average_accuracy": {
+          "mean": 85.44773789018365,
+          "std": 2.393201748160666
+        },
+        "kappa": {
+          "mean": 72.66400326384152,
+          "std": 2.985533536409493
+        },
+        "per_class_accuracy": [
+          81.25,
+          75.21,
+          88.89,
+          98.41,
+          95.7,
+          83.02,
+          62.07,
+          90.94,
+          93.54
+        ]
+      },
+      "seconds_per_run": 1.30533234278361,
+      "details": {
+        "selected_bands": [
+          0,
+          13,
+          22,
+          53,
+          106,
+          116,
+          136,
+          138,
+          150,
+          166,
+          193,
+          196
+        ],
+        "qubo_variables": 200
+      }
+    },
+    "quantum_kernel_product": {
+      "label": "Quantum kernel SVM, no entanglement",
+      "short": "Quantum kernel,\nno entanglement",
+      "family": "gate",
+      "papers": [
+        "Havl\u00ed\u010dek et al. 2019, Supervised learning with quantum-enhanced feature spaces",
+        "Delilbasic et al. 2021, Quantum support vector machine algorithms for remote sensing data classification",
+        "Miroszewski et al. 2023, Detecting clouds in multispectral satellite images using quantum-kernel SVMs"
+      ],
+      "note": "The same map with the two-qubit term removed, so every state is a product state.",
+      "held_out": {
+        "overall_accuracy": {
+          "mean": 54.800120228434025,
+          "std": 1.351273466135461
+        },
+        "average_accuracy": {
+          "mean": 57.09591494047035,
+          "std": 1.2563930235342837
+        },
+        "kappa": {
+          "mean": 47.44735212686283,
+          "std": 1.5384209236335478
+        },
+        "per_class_accuracy": [
+          51.12,
+          43.44,
+          49.42,
+          65.63,
+          87.61,
+          68.48,
+          35.39,
+          17.95,
+          94.82
+        ]
+      },
+      "in_region": {
+        "overall_accuracy": {
+          "mean": 72.9199372056515,
+          "std": 0.993382810390874
+        },
+        "average_accuracy": {
+          "mean": 80.05276235374144,
+          "std": 0.933543584997348
+        },
+        "kappa": {
+          "mean": 66.97206264658634,
+          "std": 1.0158176136042059
+        },
+        "per_class_accuracy": [
+          77.68,
+          63.65,
+          80.95,
+          93.12,
+          93.55,
+          76.46,
+          56.53,
+          85.76,
+          92.77
+        ]
+      },
+      "seconds_per_run": 1.2178447246551514,
+      "details": {
+        "feature_scale": 0.1,
+        "C": 1000,
+        "cv_accuracy": 70.11,
+        "kernel_off_diagonal_mean": 0.9072813608428778,
+        "kernel_off_diagonal_std": 0.04596042031596829
+      }
+    },
+    "svm_reduced": {
+      "label": "SVM (RBF), 8 PCA features",
+      "short": "SVM, 8 features",
+      "family": "classical",
+      "papers": [],
+      "note": "Same eight inputs the circuits receive: the like-for-like classical reference.",
+      "held_out": {
+        "overall_accuracy": {
+          "mean": 54.649834685903215,
+          "std": 0.5627024670315132
+        },
+        "average_accuracy": {
+          "mean": 57.0766310592653,
+          "std": 0.9795688941846458
+        },
+        "kappa": {
+          "mean": 47.30756960188679,
+          "std": 0.7613727244008616
+        },
+        "per_class_accuracy": [
+          47.42,
+          42.69,
+          47.99,
+          67.18,
+          90.09,
+          67.63,
+          37.69,
+          18.38,
+          94.62
+        ]
+      },
+      "in_region": {
+        "overall_accuracy": {
+          "mean": 74.13657770800627,
+          "std": 1.1338539340670024
+        },
+        "average_accuracy": {
+          "mean": 80.49395634478948,
+          "std": 0.5763653008721332
+        },
+        "kappa": {
+          "mean": 68.3271908587847,
+          "std": 1.2059068513627351
+        },
+        "per_class_accuracy": [
+          76.19,
+          64.66,
+          79.37,
+          93.65,
+          95.88,
+          77.81,
+          58.75,
+          85.44,
+          92.71
+        ]
+      },
+      "seconds_per_run": 0.8030556042989095,
+      "details": {
+        "C": 10,
+        "gamma": "scale"
+      }
+    },
+    "mps_classifier": {
+      "label": "Matrix product state, all bands",
+      "short": "Matrix product state",
+      "family": "inspired",
+      "papers": [
+        "Stoudenmire & Schwab 2016, Supervised learning with tensor networks",
+        "Otgonbaatar & Kranzlm\u00fcller 2023, Quantum-inspired tensor network for Earth science"
+      ],
+      "note": "One site per spectral band, bond dimension 8, no dimensionality reduction.",
+      "held_out": {
+        "overall_accuracy": {
+          "mean": 51.07303877366997,
+          "std": 2.023109120221466
+        },
+        "average_accuracy": {
+          "mean": 55.40366210251788,
+          "std": 1.9562092603655514
+        },
+        "kappa": {
+          "mean": 43.52519876420511,
+          "std": 2.0461711479819393
+        },
+        "per_class_accuracy": [
+          38.7,
+          40.62,
+          64.37,
+          70.52,
+          84.99,
+          51.81,
+          38.41,
+          12.99,
+          96.22
+        ]
+      },
+      "in_region": {
+        "overall_accuracy": {
+          "mean": 73.7571951857666,
+          "std": 2.396356744329084
+        },
+        "average_accuracy": {
+          "mean": 80.76610321100056,
+          "std": 1.288462503746527
+        },
+        "kappa": {
+          "mean": 67.90516167923938,
+          "std": 2.7524464241047064
+        },
+        "per_class_accuracy": [
+          68.75,
+          70.02,
+          85.71,
+          98.41,
+          94.09,
+          72.71,
+          57.74,
+          83.82,
+          95.65
+        ]
+      },
+      "seconds_per_run": 69.59764345486958,
+      "details": {
+        "parameters": 26192,
+        "sites": 200,
+        "bond_dimension": 8
+      }
+    },
+    "quantum_kernel_zz": {
+      "label": "Quantum kernel SVM, ZZ feature map",
+      "short": "Quantum kernel, ZZ",
+      "family": "gate",
+      "papers": [
+        "Havl\u00ed\u010dek et al. 2019, Supervised learning with quantum-enhanced feature spaces",
+        "Delilbasic et al. 2021, Quantum support vector machine algorithms for remote sensing data classification",
+        "Miroszewski et al. 2023, Detecting clouds in multispectral satellite images using quantum-kernel SVMs"
+      ],
+      "note": "Eight qubits, two repetitions. Feature scale and C chosen by cross-validation on the training pixels.",
+      "held_out": {
+        "overall_accuracy": {
+          "mean": 49.0892696122633,
+          "std": 1.8235724768276922
+        },
+        "average_accuracy": {
+          "mean": 51.929603160554315,
+          "std": 1.461581457561346
+        },
+        "kappa": {
+          "mean": 41.149271522164526,
+          "std": 1.9304619267277723
+        },
+        "per_class_accuracy": [
+          38.08,
+          34.84,
+          48.28,
+          59.79,
+          88.21,
+          58.63,
+          35.08,
+          11.28,
+          93.17
+        ]
+      },
+      "in_region": {
+        "overall_accuracy": {
+          "mean": 67.41234955520669,
+          "std": 1.0260947959773699
+        },
+        "average_accuracy": {
+          "mean": 74.34403432125418,
+          "std": 0.9628351744296983
+        },
+        "kappa": {
+          "mean": 60.52511866678486,
+          "std": 1.0642055750321395
+        },
+        "per_class_accuracy": [
+          63.1,
+          58.63,
+          77.78,
+          92.59,
+          91.94,
+          69.9,
+          50.02,
+          74.43,
+          90.72
+        ]
+      },
+      "seconds_per_run": 1.3778884410858154,
+      "details": {
+        "feature_scale": 0.1,
+        "C": 1,
+        "cv_accuracy": 63.11,
+        "kernel_off_diagonal_mean": 0.06028043269137994,
+        "kernel_off_diagonal_std": 0.08210633025893273
+      }
+    },
+    "quantum_extreme_learning": {
+      "label": "Quantum extreme learning",
+      "short": "Quantum extreme\nlearning",
+      "family": "gate",
+      "papers": [
+        "Fujii & Nakajima 2017, Harnessing disordered-ensemble quantum dynamics for machine learning",
+        "Dao et al. 2026, Breaking concentration barriers for quantum extreme learning on digital quantum processors"
+      ],
+      "note": "A fixed random eight-qubit circuit with the data encoded twice; only a linear read-out of 52 Pauli expectation values is trained.",
+      "held_out": {
+        "overall_accuracy": {
+          "mean": 48.93898406973249,
+          "std": 1.0487131480719676
+        },
+        "average_accuracy": {
+          "mean": 51.99244892028174,
+          "std": 0.6195774104232848
+        },
+        "kappa": {
+          "mean": 41.04159510138641,
+          "std": 1.149119591190218
+        },
+        "per_class_accuracy": [
+          37.34,
+          31.26,
+          47.7,
+          58.75,
+          88.59,
+          57.67,
+          35.26,
+          18.97,
+          92.39
+        ]
+      },
+      "in_region": {
+        "overall_accuracy": {
+          "mean": 66.3657770800628,
+          "std": 1.5629754907174152
+        },
+        "average_accuracy": {
+          "mean": 73.43362437158099,
+          "std": 0.7126570387099878
+        },
+        "kappa": {
+          "mean": 59.484339379563686,
+          "std": 1.7342138308600714
+        },
+        "per_class_accuracy": [
+          63.1,
+          57.29,
+          73.02,
+          91.01,
+          91.4,
+          72.6,
+          49.04,
+          77.02,
+          86.44
+        ]
+      },
+      "seconds_per_run": 4.868246396382649,
+      "details": {
+        "readout_features": 52
+      },
+      "classical_control_held_out": {
+        "overall_accuracy": {
+          "mean": 52.14307183648933,
+          "std": 1.0530459814453828
+        },
+        "average_accuracy": {
+          "mean": 55.553271571060044,
+          "std": 1.0690261377902315
+        },
+        "kappa": {
+          "mean": 44.657066721623,
+          "std": 1.108015717941154
+        },
+        "per_class_accuracy": [
+          43.01,
+          38.16,
+          50.58,
+          64.9,
+          90.62,
+          64.61,
+          34.31,
+          19.49,
+          94.3
+        ]
+      }
+    },
+    "mlp_reduced": {
+      "label": "MLP, 8 PCA features, equal parameters",
+      "short": "MLP, 8 features",
+      "family": "classical",
+      "papers": [],
+      "note": "A one-hidden-layer network sized to the circuit classifier's parameter count.",
+      "held_out": {
+        "overall_accuracy": {
+          "mean": 47.76675683799218,
+          "std": 0.8127210928250355
+        },
+        "average_accuracy": {
+          "mean": 49.48692561714292,
+          "std": 1.39487027814633
+        },
+        "kappa": {
+          "mean": 39.504097579347274,
+          "std": 0.9239531357633587
+        },
+        "per_class_accuracy": [
+          46.3,
+          30.89,
+          45.98,
+          54.27,
+          82.88,
+          52.53,
+          31.36,
+          12.82,
+          88.35
+        ]
+      },
+      "in_region": {
+        "overall_accuracy": {
+          "mean": 64.41653584510728,
+          "std": 1.7239680781886833
+        },
+        "average_accuracy": {
+          "mean": 72.37599622407826,
+          "std": 1.258101770983117
+        },
+        "kappa": {
+          "mean": 57.43731227614219,
+          "std": 2.017140684428942
+        },
+        "per_class_accuracy": [
+          66.07,
+          61.64,
+          74.6,
+          84.66,
+          87.63,
+          62.71,
+          46.79,
+          80.91,
+          86.37
+        ]
+      },
+      "seconds_per_run": 0.46477826436360675,
+      "details": {
+        "parameters": 153,
+        "hidden_units": 8
+      }
+    },
+    "circuit_classifier": {
+      "label": "Circuit classifier (QNN)",
+      "short": "Circuit classifier",
+      "family": "gate",
+      "papers": [
+        "Gawron & Lewi\u0144ski 2020, Multi-spectral image classification with quantum neural network",
+        "P\u00e9rez-Salinas et al. 2020, Data re-uploading for a universal quantum classifier"
+      ],
+      "note": "Eight qubits, three layers of angle encoding with a trainable input scale, trainable rotations, and a CNOT ring; <Z> on each qubit feeds a linear read-out.",
+      "held_out": {
+        "overall_accuracy": {
+          "mean": 47.05740907724677,
+          "std": 1.9361631212517207
+        },
+        "average_accuracy": {
+          "mean": 50.57608466795316,
+          "std": 0.6560635552149803
+        },
+        "kappa": {
+          "mean": 38.862157607546614,
+          "std": 1.858517335547087
+        },
+        "per_class_accuracy": [
+          36.24,
+          26.62,
+          52.59,
+          59.06,
+          86.56,
+          50.24,
+          34.58,
+          19.23,
+          90.06
+        ]
+      },
+      "in_region": {
+        "overall_accuracy": {
+          "mean": 63.369963369963365,
+          "std": 0.8836025531537558
+        },
+        "average_accuracy": {
+          "mean": 71.52887950231685,
+          "std": 1.5507088535925453
+        },
+        "kappa": {
+          "mean": 56.20204155646385,
+          "std": 1.2210627510502199
+        },
+        "per_class_accuracy": [
+          61.91,
+          53.27,
+          73.01,
+          88.89,
+          91.94,
+          62.4,
+          45.65,
+          80.91,
+          85.8
+        ]
+      },
+      "seconds_per_run": 80.44586730003357,
+      "details": {
+        "parameters": 153,
+        "qubits": 8,
+        "layers": 3
+      }
+    },
+    "qubo_svm_ensemble": {
+      "label": "QUBO SVM ensemble",
+      "short": "QUBO SVM ensemble",
+      "family": "annealing",
+      "papers": [
+        "Willsch et al. 2020, Support vector machines on the D-Wave quantum annealer",
+        "Cavallaro et al. 2020, Approaching remote sensing image classification with ensembles of SVMs on the D-Wave quantum annealer"
+      ],
+      "note": "One-vs-rest; each class uses 10 SVMs trained on balanced 40-pixel subsets (80-variable QUBOs), whose decision values are averaged.",
+      "held_out": {
+        "overall_accuracy": {
+          "mean": 46.005410279531105,
+          "std": 1.7902130905288913
+        },
+        "average_accuracy": {
+          "mean": 46.291798883987305,
+          "std": 1.3724154504813852
+        },
+        "kappa": {
+          "mean": 36.84262933788201,
+          "std": 2.1101062836182876
+        },
+        "per_class_accuracy": [
+          44.05,
+          16.01,
+          46.55,
+          41.77,
+          83.78,
+          44.87,
+          38.71,
+          16.67,
+          84.21
+        ]
+      },
+      "in_region": {
+        "overall_accuracy": {
+          "mean": 64.76975405546834,
+          "std": 1.001789100945927
+        },
+        "average_accuracy": {
+          "mean": 67.83578670931239,
+          "std": 1.641133973464161
+        },
+        "kappa": {
+          "mean": 57.42045778294452,
+          "std": 1.3733235020429042
+        },
+        "per_class_accuracy": [
+          61.61,
+          52.6,
+          49.21,
+          77.78,
+          84.94,
+          61.15,
+          51.87,
+          86.09,
+          85.28
+        ]
+      },
+      "seconds_per_run": 13.869861125946045,
+      "details": {
+        "qubo_variables": 80,
+        "machines": 90,
+        "gamma": 0.004999999888241291
+      },
+      "classical_control_held_out": {
+        "overall_accuracy": {
+          "mean": 46.66065524496543,
+          "std": 1.5141863200877914
+        },
+        "average_accuracy": {
+          "mean": 46.82032592712818,
+          "std": 0.970360597558225
+        },
+        "kappa": {
+          "mean": 37.57333995210944,
+          "std": 1.7404717704094732
+        },
+        "per_class_accuracy": [
+          44.33,
+          14.94,
+          47.99,
+          43.23,
+          84.01,
+          45.77,
+          41.24,
+          17.01,
+          82.87
+        ]
+      }
+    },
+    "qboost": {
+      "label": "QBoost on selected bands",
+      "short": "QBoost",
+      "family": "annealing",
+      "papers": [
+        "Neven et al. 2008, Training a binary classifier with the quantum adiabatic algorithm",
+        "Boyda et al. 2017, Deploying a quantum annealing processor to detect tree cover in aerial imagery of California",
+        "Otgonbaatar & Datcu 2021, A quantum annealer for subset feature selection and the classification of hyperspectral images"
+      ],
+      "note": "One-vs-rest. For each class a QUBO picks a subset of 216 decision stumps on the 12 QUBO-selected bands; classes are compared by mean vote, standardized on the training pixels. Control: one-vs-rest AdaBoost with as many stumps.",
+      "held_out": {
+        "overall_accuracy": {
+          "mean": 43.793207093477605,
+          "std": 2.514485074325395
+        },
+        "average_accuracy": {
+          "mean": 41.623513615908415,
+          "std": 1.088710103632747
+        },
+        "kappa": {
+          "mean": 33.710345390587214,
+          "std": 3.088251532378015
+        },
+        "per_class_accuracy": [
+          29.63,
+          28.25,
+          21.55,
+          25.0,
+          92.79,
+          19.69,
+          47.8,
+          20.51,
+          89.39
+        ]
+      },
+      "in_region": {
+        "overall_accuracy": {
+          "mean": 55.978545264259544,
+          "std": 1.6728798914856917
+        },
+        "average_accuracy": {
+          "mean": 51.880359857222665,
+          "std": 1.1155232269166047
+        },
+        "kappa": {
+          "mean": 46.575379268791096,
+          "std": 2.0884476983315516
+        },
+        "per_class_accuracy": [
+          55.36,
+          28.47,
+          6.35,
+          52.38,
+          97.31,
+          20.42,
+          52.92,
+          75.41,
+          78.31
+        ]
+      },
+      "seconds_per_run": 5.197834491729736,
+      "details": {
+        "weak_classifiers": 216,
+        "selected_per_class": [
+          31,
+          27,
+          18,
+          44,
+          33,
+          32,
+          40,
+          6,
+          40
+        ],
+        "qubo_variables": 216
+      },
+      "classical_control_held_out": {
+        "overall_accuracy": {
+          "mean": 44.0156296964232,
+          "std": 1.0161614497316485
+        },
+        "average_accuracy": {
+          "mean": 46.45923884349785,
+          "std": 0.9809635426405513
+        },
+        "kappa": {
+          "mean": 34.938514637357116,
+          "std": 1.3276366816446847
+        },
+        "per_class_accuracy": [
+          34.54,
+          28.37,
+          42.82,
+          53.96,
+          75.97,
+          40.76,
+          31.61,
+          17.6,
+          92.49
+        ]
+      }
+    },
+    "coreset_qubo_svm": {
+      "label": "Coreset + weighted QUBO SVM",
+      "short": "Coreset QUBO SVM",
+      "family": "annealing",
+      "papers": [
+        "Otgonbaatar & Datcu 2021, Assembly of a coreset of Earth observation images on a small quantum computer",
+        "Otgonbaatar, Datcu & Demir 2022, Coreset of hyperspectral images on a small quantum computer"
+      ],
+      "note": "The training set is reduced to a weighted coreset; one-vs-rest SVMs are trained on it as QUBOs with weighted box constraints.",
+      "held_out": {
+        "overall_accuracy": {
+          "mean": 40.03005710850616,
+          "std": 3.227153790200021
+        },
+        "average_accuracy": {
+          "mean": 46.4076848283994,
+          "std": 3.8545472003368393
+        },
+        "kappa": {
+          "mean": 31.53201874461227,
+          "std": 3.695643078455004
+        },
+        "per_class_accuracy": [
+          30.05,
+          38.1,
+          52.3,
+          60.83,
+          86.94,
+          45.77,
+          17.42,
+          11.62,
+          74.64
+        ]
+      },
+      "in_region": {
+        "overall_accuracy": {
+          "mean": 52.32862375719518,
+          "std": 1.2883100998545471
+        },
+        "average_accuracy": {
+          "mean": 58.37878065561918,
+          "std": 0.6924120978331366
+        },
+        "kappa": {
+          "mean": 44.90254105661095,
+          "std": 1.130209640656783
+        },
+        "per_class_accuracy": [
+          53.27,
+          54.77,
+          38.09,
+          83.6,
+          87.63,
+          64.37,
+          31.54,
+          41.1,
+          71.02
+        ]
+      },
+      "seconds_per_run": 3.2332162857055664,
+      "details": {
+        "coreset_size": 90,
+        "qubo_variables": 180
+      }
+    }
+  }
+}

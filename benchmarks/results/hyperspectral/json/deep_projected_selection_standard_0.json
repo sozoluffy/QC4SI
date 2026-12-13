@@ -1,0 +1,182 @@
+{
+  "raw_rbf": {
+    "encoding_scale": 0.0,
+    "width_multiplier": 0.5,
+    "C": 10.0,
+    "validation_accuracy": 97.12230215827337,
+    "by_scale": {
+      "0.0": {
+        "width_multiplier": 0.5,
+        "C": 10.0,
+        "validation_accuracy": 97.12230215827337
+      }
+    },
+    "on_the_earlier_grid": {
+      "encoding_scale": 0.0,
+      "width_multiplier": 0.5,
+      "C": 10.0
+    }
+  },
+  "polynomial_rbf": {
+    "encoding_scale": 0.0,
+    "width_multiplier": 0.5,
+    "C": 10.0,
+    "validation_accuracy": 97.2661870503597,
+    "by_scale": {
+      "0.0": {
+        "width_multiplier": 0.5,
+        "C": 10.0,
+        "validation_accuracy": 97.2661870503597
+      }
+    },
+    "on_the_earlier_grid": {
+      "encoding_scale": 0.0,
+      "width_multiplier": 0.5,
+      "C": 10.0
+    }
+  },
+  "depth_1": {
+    "encoding_scale": 0.2,
+    "width_multiplier": 5.0,
+    "C": 10.0,
+    "validation_accuracy": 97.84172661870504,
+    "by_scale": {
+      "0.0125": {
+        "width_multiplier": 500.0,
+        "C": 10.0,
+        "validation_accuracy": 97.2661870503597
+      },
+      "0.05": {
+        "width_multiplier": 50.0,
+        "C": 10.0,
+        "validation_accuracy": 97.2661870503597
+      },
+      "0.1": {
+        "width_multiplier": 5.0,
+        "C": 10.0,
+        "validation_accuracy": 97.41007194244604
+      },
+      "0.2": {
+        "width_multiplier": 5.0,
+        "C": 10.0,
+        "validation_accuracy": 97.84172661870504
+      },
+      "0.4": {
+        "width_multiplier": 5.0,
+        "C": 10.0,
+        "validation_accuracy": 96.97841726618705
+      },
+      "0.8": {
+        "width_multiplier": 0.5,
+        "C": 10.0,
+        "validation_accuracy": 96.83453237410072
+      },
+      "3.2": {
+        "width_multiplier": 0.5,
+        "C": 10.0,
+        "validation_accuracy": 83.45323741007195
+      }
+    },
+    "on_the_earlier_grid": {
+      "encoding_scale": 0.2,
+      "width_multiplier": 5.0,
+      "C": 10.0
+    }
+  },
+  "depth_2": {
+    "encoding_scale": 0.2,
+    "width_multiplier": 0.005,
+    "C": 10000.0,
+    "validation_accuracy": 97.84172661870504,
+    "by_scale": {
+      "0.0125": {
+        "width_multiplier": 500.0,
+        "C": 10.0,
+        "validation_accuracy": 97.12230215827337
+      },
+      "0.05": {
+        "width_multiplier": 50.0,
+        "C": 10.0,
+        "validation_accuracy": 97.41007194244604
+      },
+      "0.1": {
+        "width_multiplier": 0.05,
+        "C": 10000.0,
+        "validation_accuracy": 97.55395683453237
+      },
+      "0.2": {
+        "width_multiplier": 0.005,
+        "C": 10000.0,
+        "validation_accuracy": 97.84172661870504
+      },
+      "0.4": {
+        "width_multiplier": 0.005,
+        "C": 1000.0,
+        "validation_accuracy": 96.97841726618705
+      },
+      "0.8": {
+        "width_multiplier": 0.5,
+        "C": 10.0,
+        "validation_accuracy": 96.40287769784172
+      },
+      "3.2": {
+        "width_multiplier": 0.5,
+        "C": 10.0,
+        "validation_accuracy": 78.56115107913668
+      }
+    },
+    "on_the_earlier_grid": {
+      "encoding_scale": 0.2,
+      "width_multiplier": 0.005,
+      "C": 10000.0
+    }
+  },
+  "depth_3": {
+    "encoding_scale": 0.2,
+    "width_multiplier": 0.5,
+    "C": 10.0,
+    "validation_accuracy": 97.84172661870504,
+    "by_scale": {
+      "0.0125": {
+        "width_multiplier": 500.0,
+        "C": 10.0,
+        "validation_accuracy": 96.97841726618705
+      },
+      "0.05": {
+        "width_multiplier": 5.0,
+        "C": 10.0,
+        "validation_accuracy": 97.55395683453237
+      },
+      "0.1": {
+        "width_multiplier": 0.005,
+        "C": 10000.0,
+        "validation_accuracy": 97.55395683453237
+      },
+      "0.2": {
+        "width_multiplier": 0.5,
+        "C": 10.0,
+        "validation_accuracy": 97.84172661870504
+      },
+      "0.4": {
+        "width_multiplier": 0.005,
+        "C": 1000.0,
+        "validation_accuracy": 97.41007194244604
+      },
+      "0.8": {
+        "width_multiplier": 0.5,
+        "C": 10.0,
+        "validation_accuracy": 95.8273381294964
+      },
+      "3.2": {
+        "width_multiplier": 0.5,
+        "C": 10.0,
+        "validation_accuracy": 67.62589928057554
+      }
+    },
+    "on_the_earlier_grid": {
+      "encoding_scale": 0.2,
+      "width_multiplier": 0.5,
+      "C": 10.0
+    }
+  }
+}

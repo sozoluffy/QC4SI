@@ -1,0 +1,904 @@
+{
+  "protocol": {
+    "eurosat": "27,000 patches, 80% for training and 20% for testing, stratified at random on the ten classes (one split)",
+    "scene": "Sentinel-2 L2A true colour, western Berlin, 26 June 2026, 2048 x 2048 pixels of 10 m, cut into 3,969 patches of 64 pixels with stride 32",
+    "scene_adjustment": "each colour channel shifted and scaled to the mean and standard deviation of the EuroSAT training images",
+    "simulation": "Exact state-vector simulation without noise or shot sampling; the QUBO is solved by simulated annealing.",
+    "task": "Industrial, Residential, or Rest (the other eight EuroSAT classes merged)",
+    "training": "class-balanced: every industrial and residential patch of the training split, and as many Rest patches, taken evenly from its eight classes. On the unbalanced split the CNNs trained from scratch predicted Rest for nearly every patch.",
+    "training_images": {
+      "Industrial": 2000,
+      "Residential": 2400,
+      "Rest": 2400
+    },
+    "test_images": {
+      "Industrial": 500,
+      "Residential": 600,
+      "Rest": 4300
+    },
+    "balanced_accuracy": "mean of the three class recalls; overall accuracy is dominated by Rest, which is 80% of the patches",
+    "reference": "ESA WorldCover 2021 built-up class: a patch is built-up at 60% cover or more, other land cover at 10% or less; these thresholds were fixed before any model was scored. WorldCover does not separate industrial from residential.",
+    "reference_patches": {
+      "Built-up": 939,
+      "Other land cover": 953,
+      "Not scored": 2077
+    }
+  },
+  "classes": [
+    "Industrial",
+    "Residential",
+    "Rest"
+  ],
+  "methods": {
+    "logistic": {
+      "label": "Logistic regression on backbone features",
+      "family": "classical",
+      "papers": [],
+      "note": "Frozen ImageNet ResNet18, 512 features, linear classifier: the transfer-learning baseline.",
+      "eurosat_test_accuracy": 97.57407407407406,
+      "eurosat_test_accuracy_std": 0.0,
+      "eurosat_balanced_accuracy": 98.09405684754522,
+      "eurosat_balanced_accuracy_std": 0.0,
+      "eurosat_recall": [
+        98.6,
+        98.33333333333333,
+        97.34883720930233
+      ],
+      "berlin": {
+        "agreement": 91.8076109936575,
+        "balanced_agreement": 91.83258517746214,
+        "built_up_found": 95.2076677316294,
+        "other_cover_kept": 88.45750262329486,
+        "industrial_share_of_built_up": 25.878594249201274,
+        "industrial_share_of_scene": 11.766187956664147,
+        "residential_share_of_scene": 50.69286974048879
+      },
+      "berlin_balanced_agreement_std": 0.0,
+      "training_runs": 1,
+      "seconds": 0.3,
+      "details": {}
+    },
+    "quantum_transfer": {
+      "label": "Quantum transfer learning (8 qubits)",
+      "family": "gate",
+      "papers": [
+        "Mari et al. 2020, Transfer learning in hybrid classical-quantum neural networks",
+        "Otgonbaatar et al. 2023, Quantum transfer learning for real-world, small, and high-dimensional remotely sensed datasets"
+      ],
+      "note": "Frozen backbone, a linear layer to eight qubits, six layers of CNOT ring and trainable rotations, linear read-out.",
+      "eurosat_test_accuracy": 95.92592592592592,
+      "eurosat_test_accuracy_std": 0.0,
+      "eurosat_balanced_accuracy": 97.31188630490955,
+      "eurosat_balanced_accuracy_std": 0.0,
+      "eurosat_recall": [
+        97.8,
+        98.83333333333333,
+        95.30232558139535
+      ],
+      "berlin": {
+        "agreement": 87.63213530655392,
+        "balanced_agreement": 87.6533607787526,
+        "built_up_found": 90.52183173588925,
+        "other_cover_kept": 84.78488982161595,
+        "industrial_share_of_built_up": 31.735889243876464,
+        "industrial_share_of_scene": 15.82262534643487,
+        "residential_share_of_scene": 43.41143864953389
+      },
+      "berlin_balanced_agreement_std": 0.0,
+      "training_runs": 1,
+      "seconds": 129.1,
+      "details": {
+        "parameters": 4179
+      }
+    },
+    "transfer_control": {
+      "label": "Transfer learning, classical bottleneck of 8",
+      "family": "classical",
+      "papers": [],
+      "note": "The same network with the circuit replaced by two eight-unit tanh layers.",
+      "eurosat_test_accuracy": 97.70370370370371,
+      "eurosat_test_accuracy_std": 0.0,
+      "eurosat_balanced_accuracy": 97.62583979328166,
+      "eurosat_balanced_accuracy_std": 0.0,
+      "eurosat_recall": [
+        97.8,
+        97.33333333333334,
+        97.74418604651163
+      ],
+      "berlin": {
+        "agreement": 92.17758985200845,
+        "balanced_agreement": 92.20375765337195,
+        "built_up_found": 95.74014909478169,
+        "other_cover_kept": 88.66736621196223,
+        "industrial_share_of_built_up": 29.179978700745473,
+        "industrial_share_of_scene": 13.85739480977576,
+        "residential_share_of_scene": 50.743260267069786
+      },
+      "berlin_balanced_agreement_std": 0.0,
+      "training_runs": 1,
+      "seconds": 0.4,
+      "details": {
+        "parameters": 4275
+      }
+    },
+    "readout_circuit": {
+      "label": "Readout-qubit circuit on 16 bits (17 qubits)",
+      "family": "gate",
+      "papers": [
+        "Farhi & Neven 2018, Classification with quantum neural networks on near term processors",
+        "Otgonbaatar & Datcu 2022, Classification of remote sensing images with parameterized quantum gates"
+      ],
+      "note": "Each image is reduced to 16 bits (sign of 16 principal components of the backbone features). One 17-qubit circuit per class with an XX and a ZZ layer; evaluated in closed form, which equals full simulation.",
+      "eurosat_test_accuracy": 71.22222222222221,
+      "eurosat_test_accuracy_std": 0.0,
+      "eurosat_balanced_accuracy": 68.62299741602067,
+      "eurosat_balanced_accuracy_std": 0.0,
+      "eurosat_recall": [
+        64.4,
+        69.16666666666667,
+        72.30232558139534
+      ],
+      "berlin": {
+        "agreement": 70.77167019027483,
+        "balanced_agreement": 70.77202534007847,
+        "built_up_found": 70.82002129925452,
+        "other_cover_kept": 70.72402938090241,
+        "industrial_share_of_built_up": 45.68690095846645,
+        "industrial_share_of_scene": 30.410682791635175,
+        "residential_share_of_scene": 26.00151171579743
+      },
+      "berlin_balanced_agreement_std": 0.0,
+      "training_runs": 1,
+      "seconds": 0.8,
+      "details": {
+        "parameters": 102,
+        "qubits": 17
+      },
+      "classical_control": {
+        "eurosat_test_accuracy": 89.25925925925927,
+        "eurosat_balanced_accuracy": 86.81188630490955,
+        "berlin": {
+          "agreement": 91.06765327695561,
+          "balanced_agreement": 91.07459544267472,
+          "built_up_found": 92.01277955271566,
+          "other_cover_kept": 90.1364113326338,
+          "industrial_share_of_built_up": 41.10756123535676,
+          "industrial_share_of_scene": 19.954648526077097,
+          "residential_share_of_scene": 36.029226505416986
+        }
+      }
+    },
+    "quanvolution": {
+      "label": "Quanvolution: random 4-qubit filters + CNN",
+      "family": "gate",
+      "papers": [
+        "Henderson et al. 2020, Quanvolutional neural networks: Powering image recognition with quantum circuits",
+        "Henderson et al. 2021, Methods for accelerating geospatial data processing using quantum computers"
+      ],
+      "note": "A fixed random four-qubit circuit acts on every 2 x 2 window of the grey image; a small CNN is trained on its four output channels.",
+      "eurosat_test_accuracy": 92.85185185185185,
+      "eurosat_test_accuracy_std": 0.0,
+      "eurosat_balanced_accuracy": 92.86795865633076,
+      "eurosat_balanced_accuracy_std": 0.0,
+      "eurosat_recall": [
+        92.60000000000001,
+        93.16666666666666,
+        92.83720930232559
+      ],
+      "berlin": {
+        "agreement": 94.76744186046511,
+        "balanced_agreement": 94.80587618048268,
+        "built_up_found": 100.0,
+        "other_cover_kept": 89.61175236096537,
+        "industrial_share_of_built_up": 51.33120340788072,
+        "industrial_share_of_scene": 32.19954648526077,
+        "residential_share_of_scene": 39.65734441924918
+      },
+      "berlin_balanced_agreement_std": 0.0,
+      "training_runs": 1,
+      "seconds": 23.5,
+      "details": {
+        "parameters": 85475
+      }
+    },
+    "random_filter_control": {
+      "label": "Random classical filters + CNN",
+      "family": "classical",
+      "papers": [],
+      "note": "The same pipeline with the circuit replaced by four fixed random 2 x 2 filters and a tanh.",
+      "eurosat_test_accuracy": 88.51851851851852,
+      "eurosat_test_accuracy_std": 0.0,
+      "eurosat_balanced_accuracy": 88.16925064599484,
+      "eurosat_balanced_accuracy_std": 0.0,
+      "eurosat_recall": [
+        88.0,
+        87.83333333333333,
+        88.67441860465117
+      ],
+      "berlin": {
+        "agreement": 92.44186046511628,
+        "balanced_agreement": 92.49581222684489,
+        "built_up_found": 99.78700745473908,
+        "other_cover_kept": 85.20461699895068,
+        "industrial_share_of_built_up": 60.17039403620873,
+        "industrial_share_of_scene": 31.620055429579242,
+        "residential_share_of_scene": 42.00050390526581
+      },
+      "berlin_balanced_agreement_std": 0.0,
+      "training_runs": 1,
+      "seconds": 20.5,
+      "details": {
+        "parameters": 85475
+      }
+    },
+    "quantum_kernel_product": {
+      "label": "Quantum kernel SVM, no entanglement",
+      "family": "gate",
+      "papers": [
+        "Havl\u00ed\u010dek et al. 2019, Supervised learning with quantum-enhanced feature spaces",
+        "Delilbasic et al. 2021, Quantum support vector machine algorithms for remote sensing data classification"
+      ],
+      "note": "Fidelity kernel on eight principal components of the backbone features; 200 training images per class.",
+      "eurosat_test_accuracy": 94.75925925925925,
+      "eurosat_test_accuracy_std": 0.0,
+      "eurosat_balanced_accuracy": 94.49121447028422,
+      "eurosat_balanced_accuracy_std": 0.0,
+      "eurosat_recall": [
+        95.39999999999999,
+        93.16666666666666,
+        94.90697674418604
+      ],
+      "berlin": {
+        "agreement": 89.11205073995771,
+        "balanced_agreement": 89.14196187813384,
+        "built_up_found": 93.1842385516507,
+        "other_cover_kept": 85.099685204617,
+        "industrial_share_of_built_up": 49.201277955271564,
+        "industrial_share_of_scene": 25.396825396825395,
+        "residential_share_of_scene": 37.99445704207609
+      },
+      "berlin_balanced_agreement_std": 0.0,
+      "training_runs": 1,
+      "seconds": 1.0,
+      "details": {
+        "feature_scale": 0.1,
+        "C": 1000,
+        "cv_accuracy": 95.0,
+        "kernel_off_diagonal_mean": 0.9276447375545783,
+        "kernel_off_diagonal_std": 0.03565625889091056,
+        "training_images": 600
+      }
+    },
+    "quantum_kernel_zz": {
+      "label": "Quantum kernel SVM, ZZ feature map",
+      "family": "gate",
+      "papers": [
+        "Havl\u00ed\u010dek et al. 2019, Supervised learning with quantum-enhanced feature spaces",
+        "Delilbasic et al. 2021, Quantum support vector machine algorithms for remote sensing data classification"
+      ],
+      "note": "The entangling feature map of Havl\u00ed\u010dek et al. on the same inputs.",
+      "eurosat_test_accuracy": 92.2037037037037,
+      "eurosat_test_accuracy_std": 0.0,
+      "eurosat_balanced_accuracy": 91.20697674418606,
+      "eurosat_balanced_accuracy_std": 0.0,
+      "eurosat_recall": [
+        93.4,
+        87.5,
+        92.72093023255815
+      ],
+      "berlin": {
+        "agreement": 89.11205073995771,
+        "balanced_agreement": 89.12318813857254,
+        "built_up_found": 90.6283280085197,
+        "other_cover_kept": 87.61804826862539,
+        "industrial_share_of_built_up": 53.03514376996805,
+        "industrial_share_of_scene": 26.832955404383974,
+        "residential_share_of_scene": 35.147392290249435
+      },
+      "berlin_balanced_agreement_std": 0.0,
+      "training_runs": 1,
+      "seconds": 1.1,
+      "details": {
+        "feature_scale": 0.1,
+        "C": 10,
+        "cv_accuracy": 87.5,
+        "kernel_off_diagonal_mean": 0.07086992163036114,
+        "kernel_off_diagonal_std": 0.07818751840998354,
+        "training_images": 600
+      }
+    },
+    "svm_reduced": {
+      "label": "SVM (RBF), 8 PCA features",
+      "family": "classical",
+      "papers": [],
+      "note": "Classical kernel on the same eight inputs and the same 200 images per class.",
+      "eurosat_test_accuracy": 95.46296296296296,
+      "eurosat_test_accuracy_std": 0.0,
+      "eurosat_balanced_accuracy": 95.41498708010336,
+      "eurosat_balanced_accuracy_std": 0.0,
+      "eurosat_recall": [
+        96.39999999999999,
+        94.33333333333334,
+        95.51162790697674
+      ],
+      "berlin": {
+        "agreement": 91.33192389006342,
+        "balanced_agreement": 91.35022299403151,
+        "built_up_found": 93.82321618743345,
+        "other_cover_kept": 88.87722980062959,
+        "industrial_share_of_built_up": 50.905218317358894,
+        "industrial_share_of_scene": 25.144872763920382,
+        "residential_share_of_scene": 37.69211388259007
+      },
+      "berlin_balanced_agreement_std": 0.0,
+      "training_runs": 1,
+      "seconds": 0.3,
+      "details": {
+        "C": 1,
+        "gamma": "scale",
+        "training_images": 600
+      }
+    },
+    "quantum_extreme_learning": {
+      "label": "Quantum extreme learning",
+      "family": "gate",
+      "papers": [
+        "Dao et al. 2026, Breaking concentration barriers for quantum extreme learning on digital quantum processors"
+      ],
+      "note": "Fixed random eight-qubit circuit, linear read-out of 52 expectation values; 500 training images per class.",
+      "eurosat_test_accuracy": 93.7037037037037,
+      "eurosat_test_accuracy_std": 0.0,
+      "eurosat_balanced_accuracy": 93.16227390180877,
+      "eurosat_balanced_accuracy_std": 0.0,
+      "eurosat_recall": [
+        93.2,
+        92.33333333333333,
+        93.95348837209302
+      ],
+      "berlin": {
+        "agreement": 92.81183932346723,
+        "balanced_agreement": 92.82317931044501,
+        "built_up_found": 94.35569755058573,
+        "other_cover_kept": 91.2906610703043,
+        "industrial_share_of_built_up": 38.871139510117146,
+        "industrial_share_of_scene": 20.282186948853614,
+        "residential_share_of_scene": 41.16906021667926
+      },
+      "berlin_balanced_agreement_std": 0.0,
+      "training_runs": 1,
+      "seconds": 5.3,
+      "details": {
+        "readout_features": 52,
+        "training_images": 1500
+      },
+      "classical_control": {
+        "eurosat_test_accuracy": 95.2037037037037,
+        "eurosat_balanced_accuracy": 95.05968992248062,
+        "berlin": {
+          "agreement": 94.45031712473573,
+          "balanced_agreement": 94.46761362303002,
+          "built_up_found": 96.80511182108627,
+          "other_cover_kept": 92.13011542497377,
+          "industrial_share_of_built_up": 45.473908413205535,
+          "industrial_share_of_scene": 22.600151171579743,
+          "residential_share_of_scene": 41.017888636936256
+        }
+      }
+    },
+    "tt_mlp": {
+      "label": "Tensor-train MLP on backbone features",
+      "family": "inspired",
+      "papers": [
+        "Novikov et al. 2015, Tensorizing neural networks",
+        "Otgonbaatar & Kranzlm\u00fcller 2023, Quantum-inspired tensor network for Earth science"
+      ],
+      "note": "A 64-unit hidden layer on the 512 backbone features, stored as a rank-4 tensor train.",
+      "eurosat_test_accuracy": 97.24074074074073,
+      "eurosat_test_accuracy_std": 0.0,
+      "eurosat_balanced_accuracy": 97.9656330749354,
+      "eurosat_balanced_accuracy_std": 0.0,
+      "eurosat_recall": [
+        98.8,
+        98.16666666666667,
+        96.93023255813954
+      ],
+      "berlin": {
+        "agreement": 89.95771670190274,
+        "balanced_agreement": 89.97985175450654,
+        "built_up_found": 92.97124600638978,
+        "other_cover_kept": 86.98845750262329,
+        "industrial_share_of_built_up": 21.405750798722046,
+        "industrial_share_of_scene": 8.415217939027462,
+        "residential_share_of_scene": 54.421768707483
+      },
+      "berlin_balanced_agreement_std": 0.0,
+      "training_runs": 1,
+      "seconds": 9.2,
+      "details": {
+        "parameters": 1027,
+        "first_layer_parameters": 832,
+        "training_images": 6800
+      }
+    },
+    "adaboost_tree_all": {
+      "label": "AdaBoost, depth-3 trees, 512 backbone features",
+      "family": "classical",
+      "papers": [
+        "Freund & Schapire 1997, A decision-theoretic generalization of on-line learning and an application to boosting",
+        "Zhu et al. 2009, Multi-class AdaBoost"
+      ],
+      "note": "200 rounds of the standard algorithm. 500 training images per class.",
+      "eurosat_test_accuracy": 96.07407407407408,
+      "eurosat_test_accuracy_std": 0.0,
+      "eurosat_balanced_accuracy": 97.02816537467702,
+      "eurosat_balanced_accuracy_std": 0.0,
+      "eurosat_recall": [
+        97.6,
+        97.83333333333334,
+        95.65116279069767
+      ],
+      "berlin": {
+        "agreement": 94.02748414376322,
+        "balanced_agreement": 94.04710420654689,
+        "built_up_found": 96.6986155484558,
+        "other_cover_kept": 91.39559286463799,
+        "industrial_share_of_built_up": 38.019169329073485,
+        "industrial_share_of_scene": 16.855631141345427,
+        "residential_share_of_scene": 47.341899722852105
+      },
+      "berlin_balanced_agreement_std": 0.0,
+      "training_runs": 1,
+      "seconds": 28.7,
+      "details": {
+        "rounds_requested": 200,
+        "rounds_used": 200,
+        "training_images": 1500
+      }
+    },
+    "gradient_boosting_all": {
+      "label": "Gradient boosting, 512 backbone features",
+      "family": "classical",
+      "papers": [
+        "Friedman 2001, Greedy function approximation: A gradient boosting machine"
+      ],
+      "note": "200 rounds, learning rate 0.1, depth-3 trees, as in scikit-learn. 500 training images per class.",
+      "eurosat_test_accuracy": 96.16666666666667,
+      "eurosat_test_accuracy_std": 0.0,
+      "eurosat_balanced_accuracy": 96.93798449612403,
+      "eurosat_balanced_accuracy_std": 0.0,
+      "eurosat_recall": [
+        97.0,
+        98.0,
+        95.81395348837209
+      ],
+      "berlin": {
+        "agreement": 92.81183932346723,
+        "balanced_agreement": 92.81692139725793,
+        "built_up_found": 93.50372736954206,
+        "other_cover_kept": 92.13011542497377,
+        "industrial_share_of_built_up": 41.959531416400424,
+        "industrial_share_of_scene": 19.324766943814563,
+        "residential_share_of_scene": 39.85890652557319
+      },
+      "berlin_balanced_agreement_std": 0.0,
+      "training_runs": 1,
+      "seconds": 76.5,
+      "details": {
+        "rounds_requested": 200,
+        "rounds_used": 200,
+        "training_images": 1500
+      }
+    },
+    "adaboost_circuit_angles": {
+      "label": "AdaBoost, 4-qubit circuits, 8 PCA features",
+      "family": "gate",
+      "papers": [
+        "Freund & Schapire 1997, A decision-theoretic generalization of on-line learning and an application to boosting",
+        "Zhu et al. 2009, Multi-class AdaBoost",
+        "Schuld & Petruccione 2018, Quantum ensembles of quantum classifiers",
+        "Wang et al. 2024, Supervised learning guarantee for quantum AdaBoost"
+      ],
+      "note": "Each weak learner is a four-qubit, two-layer circuit trained for 30 epochs on the weighted training set; the ensemble votes with the AdaBoost weights. The learning rate is chosen by cross-validation on the training data. 500 training images per class.",
+      "eurosat_test_accuracy": 93.94444444444444,
+      "eurosat_test_accuracy_std": 0.0,
+      "eurosat_balanced_accuracy": 93.80775193798449,
+      "eurosat_balanced_accuracy_std": 0.0,
+      "eurosat_recall": [
+        94.39999999999999,
+        93.0,
+        94.02325581395348
+      ],
+      "berlin": {
+        "agreement": 91.91331923890064,
+        "balanced_agreement": 91.95707295050549,
+        "built_up_found": 97.87007454739084,
+        "other_cover_kept": 86.04407135362014,
+        "industrial_share_of_built_up": 43.98296059637913,
+        "industrial_share_of_scene": 22.02066011589821,
+        "residential_share_of_scene": 46.18291761148904
+      },
+      "berlin_balanced_agreement_std": 0.0,
+      "training_runs": 1,
+      "seconds": 372.6,
+      "details": {
+        "learning_rate": 0.1,
+        "validation_accuracy": {
+          "0.03": 89.4,
+          "0.1": 90.73,
+          "0.3": 90.33,
+          "1.0": 72.93
+        },
+        "rounds_requested": 30,
+        "rounds_used": 30,
+        "parameters_per_learner": 39,
+        "training_images": 1500
+      }
+    },
+    "bagged_circuit_angles": {
+      "label": "Bagging, 4-qubit circuits, 8 PCA features",
+      "family": "gate",
+      "papers": [
+        "Freund & Schapire 1997, A decision-theoretic generalization of on-line learning and an application to boosting",
+        "Zhu et al. 2009, Multi-class AdaBoost",
+        "Schuld & Petruccione 2018, Quantum ensembles of quantum classifiers",
+        "Wang et al. 2024, Supervised learning guarantee for quantum AdaBoost"
+      ],
+      "note": "The same circuits trained on bootstrap samples and given equal votes: what an ensemble gains without boosting. 500 training images per class.",
+      "eurosat_test_accuracy": 93.77777777777779,
+      "eurosat_test_accuracy_std": 0.0,
+      "eurosat_balanced_accuracy": 94.03255813953488,
+      "eurosat_balanced_accuracy_std": 0.0,
+      "eurosat_recall": [
+        95.39999999999999,
+        93.0,
+        93.69767441860465
+      ],
+      "berlin": {
+        "agreement": 94.66173361522199,
+        "balanced_agreement": 94.67591273340061,
+        "built_up_found": 96.59211927582535,
+        "other_cover_kept": 92.75970619097586,
+        "industrial_share_of_built_up": 41.746538871139514,
+        "industrial_share_of_scene": 19.576719576719576,
+        "residential_share_of_scene": 43.6885865457294
+      },
+      "berlin_balanced_agreement_std": 0.0,
+      "training_runs": 1,
+      "seconds": 351.4,
+      "details": {
+        "learning_rate": 0.3,
+        "validation_accuracy": {
+          "0.03": 87.73,
+          "0.1": 90.0,
+          "0.3": 91.67,
+          "1.0": 73.4
+        },
+        "rounds_requested": 30,
+        "rounds_used": 30,
+        "parameters_per_learner": 39,
+        "training_images": 1500
+      }
+    },
+    "qboost": {
+      "label": "QBoost (QUBO) on 12 selected backbone features",
+      "family": "annealing",
+      "papers": [
+        "Neven et al. 2008, Training a binary classifier with the quantum adiabatic algorithm",
+        "Boyda et al. 2017, Deploying a quantum annealing processor to detect tree cover in aerial imagery of California",
+        "Otgonbaatar & Datcu 2021, A quantum annealer for subset feature selection and the classification of hyperspectral images"
+      ],
+      "note": "One-vs-rest; for each class a QUBO picks a subset of 216 decision stumps on 12 backbone features chosen by a mutual-information QUBO. Control: one-vs-rest AdaBoost with as many stumps. 500 training images per class.",
+      "eurosat_test_accuracy": 80.85185185185185,
+      "eurosat_test_accuracy_std": 0.0,
+      "eurosat_balanced_accuracy": 87.83901808785531,
+      "eurosat_balanced_accuracy_std": 0.0,
+      "eurosat_recall": [
+        96.8,
+        88.83333333333333,
+        77.88372093023256
+      ],
+      "berlin": {
+        "agreement": 85.94080338266384,
+        "balanced_agreement": 85.97914550430399,
+        "built_up_found": 91.16080937167199,
+        "other_cover_kept": 80.79748163693598,
+        "industrial_share_of_built_up": 65.0692225772098,
+        "industrial_share_of_scene": 30.839002267573694,
+        "residential_share_of_scene": 29.65482489292013
+      },
+      "berlin_balanced_agreement_std": 0.0,
+      "training_runs": 1,
+      "seconds": 5.6,
+      "details": {
+        "weak_classifiers": 216,
+        "selected_per_class": [
+          27,
+          13,
+          23
+        ],
+        "qubo_variables": 216,
+        "training_images": 1500
+      },
+      "classical_control": {
+        "eurosat_test_accuracy": 85.96296296296296,
+        "eurosat_balanced_accuracy": 87.44186046511628,
+        "berlin": {
+          "agreement": 84.14376321353065,
+          "balanced_agreement": 84.08970271559907,
+          "built_up_found": 76.78381256656017,
+          "other_cover_kept": 91.39559286463799,
+          "industrial_share_of_built_up": 54.632587859424916,
+          "industrial_share_of_scene": 23.381204333585288,
+          "residential_share_of_scene": 21.7939027462837
+        }
+      }
+    },
+    "adaboost_mlp_angles": {
+      "label": "AdaBoost, MLPs of equal parameter count, 8 PCA features",
+      "family": "classical",
+      "papers": [
+        "Freund & Schapire 1997, A decision-theoretic generalization of on-line learning and an application to boosting",
+        "Zhu et al. 2009, Multi-class AdaBoost"
+      ],
+      "note": "The same boosting with one-hidden-layer networks sized to the circuit's parameter count, their learning rate chosen the same way: a classical control for the circuits. 500 training images per class.",
+      "eurosat_test_accuracy": 94.03703703703704,
+      "eurosat_test_accuracy_std": 0.0,
+      "eurosat_balanced_accuracy": 93.71421188630491,
+      "eurosat_balanced_accuracy_std": 0.0,
+      "eurosat_recall": [
+        94.6,
+        92.33333333333333,
+        94.20930232558139
+      ],
+      "berlin": {
+        "agreement": 93.92177589852008,
+        "balanced_agreement": 93.93669673817449,
+        "built_up_found": 95.95314164004259,
+        "other_cover_kept": 91.9202518363064,
+        "industrial_share_of_built_up": 44.94142705005325,
+        "industrial_share_of_scene": 21.239606953892668,
+        "residential_share_of_scene": 39.25422020660116
+      },
+      "berlin_balanced_agreement_std": 0.0,
+      "training_runs": 1,
+      "seconds": 9.5,
+      "details": {
+        "learning_rate": 0.03,
+        "validation_accuracy": {
+          "0.03": 91.6,
+          "0.1": 91.4,
+          "0.3": 87.2,
+          "1.0": 33.33
+        },
+        "rounds_requested": 30,
+        "rounds_used": 30,
+        "parameters_per_learner": 39,
+        "training_images": 1500
+      }
+    },
+    "adaboost_mlp4_angles": {
+      "label": "AdaBoost, MLPs of equal read-out width, 8 PCA features",
+      "family": "classical",
+      "papers": [
+        "Freund & Schapire 1997, A decision-theoretic generalization of on-line learning and an application to boosting",
+        "Zhu et al. 2009, Multi-class AdaBoost"
+      ],
+      "note": "The same boosting with one-hidden-layer networks with four hidden units, as many as the circuit has read-out values, which gives them more parameters than the circuit, their learning rate chosen the same way: a classical control for the circuits. 500 training images per class.",
+      "eurosat_test_accuracy": 94.7962962962963,
+      "eurosat_test_accuracy_std": 0.0,
+      "eurosat_balanced_accuracy": 94.17545219638244,
+      "eurosat_balanced_accuracy_std": 0.0,
+      "eurosat_recall": [
+        94.6,
+        92.83333333333333,
+        95.09302325581396
+      ],
+      "berlin": {
+        "agreement": 95.03171247357294,
+        "balanced_agreement": 95.05568983994269,
+        "built_up_found": 98.29605963791266,
+        "other_cover_kept": 91.81532004197271,
+        "industrial_share_of_built_up": 42.91799787007455,
+        "industrial_share_of_scene": 21.415973796926178,
+        "residential_share_of_scene": 43.31065759637188
+      },
+      "berlin_balanced_agreement_std": 0.0,
+      "training_runs": 1,
+      "seconds": 11.3,
+      "details": {
+        "learning_rate": 0.1,
+        "validation_accuracy": {
+          "0.03": 92.2,
+          "0.1": 92.53,
+          "0.3": 91.2,
+          "1.0": 33.27
+        },
+        "rounds_requested": 30,
+        "rounds_used": 30,
+        "parameters_per_learner": 51,
+        "training_images": 1500
+      }
+    },
+    "bagged_mlp_angles": {
+      "label": "Bagging, MLPs of equal parameter count, 8 PCA features",
+      "family": "classical",
+      "papers": [
+        "Freund & Schapire 1997, A decision-theoretic generalization of on-line learning and an application to boosting",
+        "Zhu et al. 2009, Multi-class AdaBoost"
+      ],
+      "note": "The same bagging with one-hidden-layer networks sized to the circuit's parameter count, their learning rate chosen the same way: a classical control for the circuits. 500 training images per class.",
+      "eurosat_test_accuracy": 94.42592592592592,
+      "eurosat_test_accuracy_std": 0.0,
+      "eurosat_balanced_accuracy": 94.70852713178294,
+      "eurosat_balanced_accuracy_std": 0.0,
+      "eurosat_recall": [
+        95.8,
+        94.0,
+        94.32558139534883
+      ],
+      "berlin": {
+        "agreement": 94.82029598308668,
+        "balanced_agreement": 94.8293992291592,
+        "built_up_found": 96.05963791267305,
+        "other_cover_kept": 93.59916054564533,
+        "industrial_share_of_built_up": 43.45047923322684,
+        "industrial_share_of_scene": 20.48374905517763,
+        "residential_share_of_scene": 39.80851599899219
+      },
+      "berlin_balanced_agreement_std": 0.0,
+      "training_runs": 1,
+      "seconds": 17.2,
+      "details": {
+        "learning_rate": 0.03,
+        "validation_accuracy": {
+          "0.03": 92.53,
+          "0.1": 92.53,
+          "0.3": 92.27,
+          "1.0": 62.93
+        },
+        "rounds_requested": 30,
+        "rounds_used": 30,
+        "parameters_per_learner": 39,
+        "training_images": 1500
+      }
+    },
+    "bagged_mlp4_angles": {
+      "label": "Bagging, MLPs of equal read-out width, 8 PCA features",
+      "family": "classical",
+      "papers": [
+        "Freund & Schapire 1997, A decision-theoretic generalization of on-line learning and an application to boosting",
+        "Zhu et al. 2009, Multi-class AdaBoost"
+      ],
+      "note": "The same bagging with one-hidden-layer networks with four hidden units, as many as the circuit has read-out values, which gives them more parameters than the circuit, their learning rate chosen the same way: a classical control for the circuits. 500 training images per class.",
+      "eurosat_test_accuracy": 94.53703703703704,
+      "eurosat_test_accuracy_std": 0.0,
+      "eurosat_balanced_accuracy": 94.64832041343669,
+      "eurosat_balanced_accuracy_std": 0.0,
+      "eurosat_recall": [
+        95.6,
+        93.83333333333333,
+        94.51162790697674
+      ],
+      "berlin": {
+        "agreement": 94.87315010570825,
+        "balanced_agreement": 94.88186512632603,
+        "built_up_found": 96.05963791267305,
+        "other_cover_kept": 93.70409233997901,
+        "industrial_share_of_built_up": 43.13099041533546,
+        "industrial_share_of_scene": 20.508944318468128,
+        "residential_share_of_scene": 39.783320735701686
+      },
+      "berlin_balanced_agreement_std": 0.0,
+      "training_runs": 1,
+      "seconds": 16.8,
+      "details": {
+        "learning_rate": 0.03,
+        "validation_accuracy": {
+          "0.03": 92.53,
+          "0.1": 92.47,
+          "0.3": 92.27,
+          "1.0": 54.13
+        },
+        "rounds_requested": 30,
+        "rounds_used": 30,
+        "parameters_per_learner": 51,
+        "training_images": 1500
+      }
+    },
+    "hybrid_cnn_entangled": {
+      "label": "CNN with a 4-qubit entangling layer",
+      "family": "gate",
+      "papers": [
+        "Sebastianelli et al. 2022, On circuit-based hybrid quantum neural networks for remote sensing imagery classification"
+      ],
+      "note": "A small CNN trained from scratch on the 64 x 64 images; four features pass through the circuit before the classifier.",
+      "eurosat_test_accuracy": 68.50617283950616,
+      "eurosat_test_accuracy_std": 33.29430614265913,
+      "eurosat_balanced_accuracy": 75.74530577088717,
+      "eurosat_balanced_accuracy_std": 15.320139499796545,
+      "eurosat_recall": [
+        65.06666666666666,
+        97.27777777777779,
+        64.89147286821706
+      ],
+      "berlin": {
+        "agreement": 78.62931642001409,
+        "balanced_agreement": 78.75760681009953,
+        "built_up_found": 96.09513667021656,
+        "other_cover_kept": 61.42007694998251,
+        "industrial_share_of_built_up": 23.180688675896345,
+        "industrial_share_of_scene": 11.379860586209793,
+        "residential_share_of_scene": 64.59225665574871
+      },
+      "berlin_balanced_agreement_std": 23.246027702237736,
+      "training_runs": 3,
+      "seconds": 233.8,
+      "details": {
+        "parameters": 295035
+      }
+    },
+    "hybrid_cnn_product": {
+      "label": "CNN with a 4-qubit layer, no entanglement",
+      "family": "gate",
+      "papers": [
+        "Sebastianelli et al. 2022, On circuit-based hybrid quantum neural networks for remote sensing imagery classification"
+      ],
+      "note": "A small CNN trained from scratch on the 64 x 64 images; four features pass through the circuit before the classifier.",
+      "eurosat_test_accuracy": 97.1358024691358,
+      "eurosat_test_accuracy_std": 0.16994938145600236,
+      "eurosat_balanced_accuracy": 97.45297157622737,
+      "eurosat_balanced_accuracy_std": 0.08997468956719129,
+      "eurosat_recall": [
+        97.53333333333332,
+        97.83333333333333,
+        96.9922480620155
+      ],
+      "berlin": {
+        "agreement": 94.85553206483439,
+        "balanced_agreement": 94.88758292200593,
+        "built_up_found": 99.2190273340433,
+        "other_cover_kept": 90.55613850996853,
+        "industrial_share_of_built_up": 25.77209797657082,
+        "industrial_share_of_scene": 14.151339548164946,
+        "residential_share_of_scene": 54.74090870916268
+      },
+      "berlin_balanced_agreement_std": 0.1640953236632854,
+      "training_runs": 3,
+      "seconds": 232.0,
+      "details": {
+        "parameters": 295035
+      }
+    },
+    "cnn_control": {
+      "label": "CNN with a classical 4-unit layer",
+      "family": "classical",
+      "papers": [],
+      "note": "A small CNN trained from scratch on the 64 x 64 images; four features pass through the circuit before the classifier.",
+      "eurosat_test_accuracy": 97.2716049382716,
+      "eurosat_test_accuracy_std": 0.27564337730575184,
+      "eurosat_balanced_accuracy": 97.64246339362619,
+      "eurosat_balanced_accuracy_std": 0.367894313329653,
+      "eurosat_recall": [
+        98.2,
+        97.61111111111113,
+        97.11627906976743
+      ],
+      "berlin": {
+        "agreement": 95.24312896405918,
+        "balanced_agreement": 95.27102910264877,
+        "built_up_found": 99.04153354632587,
+        "other_cover_kept": 91.50052465897166,
+        "industrial_share_of_built_up": 28.68299609513667,
+        "industrial_share_of_scene": 15.780633240950701,
+        "residential_share_of_scene": 51.68388342991518
+      },
+      "berlin_balanced_agreement_std": 0.27059427738544606,
+      "training_runs": 3,
+      "seconds": 228.3,
+      "details": {
+        "parameters": 295035
+      }
+    }
+  },
+  "runtime_seconds": 709.6
+}

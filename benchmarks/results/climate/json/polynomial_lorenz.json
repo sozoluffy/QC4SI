@@ -1,0 +1,284 @@
+{
+  "design": "Data-only quadratic vector-field control for the Lorenz reservoir benchmark.\n\nA predeclared quadratic vector field is fitted through a four-substep RK4\nintegrator to observed transitions. No Lorenz coefficients or RHS are supplied\nto the fit. This is a strong low-dimensional dynamics prior, not a general\nreplacement for a reservoir and not a quantum method. Uses the exact existing\ntrajectory, normalization, held-out starts, threshold, and forecast horizon.\nThree seeded 80% draws of training transitions measure training-sample spread.\n",
+  "runs": [
+    {
+      "evaluations": 4,
+      "train_transition_rmse": 2.0857219829899718e-16,
+      "seed": 0,
+      "training_transitions": 3993,
+      "parameters": 30,
+      "validation_valid_time_mean": 9.06,
+      "weights": [
+        [
+          0.020030282623773755,
+          -0.004089425362886296,
+          -7.092715853259869
+        ],
+        [
+          -10.0,
+          4.030747017438364,
+          0.008954998803800853
+        ],
+        [
+          11.480738666518498,
+          -1.0000000000000002,
+          -0.006050352423181925
+        ],
+        [
+          -2.7531354875058596e-16,
+          0.0056798352621981315,
+          -2.6666666666666687
+        ],
+        [
+          1.873840415892219e-15,
+          -5.695449513633426e-16,
+          6.641313088805596e-15
+        ],
+        [
+          -3.2474244781600145e-15,
+          -7.054621231192424e-17,
+          8.153331050028084
+        ],
+        [
+          -2.4149686296464095e-16,
+          -7.654029709887506,
+          2.3665097543389626e-16
+        ],
+        [
+          6.631604589765888e-16,
+          6.236582887784742e-16,
+          2.8616318010708956e-15
+        ],
+        [
+          1.4393028813843102e-16,
+          1.9879987667662946e-16,
+          -2.3623250567017756e-16
+        ],
+        [
+          -3.638836321266406e-16,
+          1.67660779049068e-16,
+          -1.4992724621563887e-15
+        ]
+      ],
+      "valid_time_mean": 14.495999999999999,
+      "valid_time_median": 14.496,
+      "valid_times": [
+        14.496,
+        14.496,
+        14.496,
+        14.496,
+        14.496,
+        14.496,
+        14.496,
+        14.496,
+        14.496,
+        14.496,
+        14.496,
+        14.496,
+        14.496,
+        14.496,
+        14.496,
+        14.496,
+        14.496,
+        14.496,
+        14.496,
+        14.496
+      ],
+      "horizon_censored_fraction": 1.0,
+      "test_one_step_rmse": 2.1149651779966146e-16
+    },
+    {
+      "evaluations": 4,
+      "train_transition_rmse": 2.0825321253891655e-16,
+      "seed": 1,
+      "training_transitions": 3993,
+      "parameters": 30,
+      "validation_valid_time_mean": 9.06,
+      "weights": [
+        [
+          0.020030282623773998,
+          -0.004089425362886179,
+          -7.092715853259869
+        ],
+        [
+          -10.0,
+          4.030747017438364,
+          0.008954998803799777
+        ],
+        [
+          11.480738666518498,
+          -1.0000000000000004,
+          -0.006050352423180937
+        ],
+        [
+          7.392665762457239e-16,
+          0.005679835262198328,
+          -2.66666666666667
+        ],
+        [
+          -1.0856263884120026e-15,
+          -9.687098365541672e-16,
+          9.982455231493812e-15
+        ],
+        [
+          8.198692197159199e-16,
+          4.5673148460921365e-17,
+          8.153331050028081
+        ],
+        [
+          -8.149089481186423e-16,
+          -7.6540297098875065,
+          9.967029300387308e-16
+        ],
+        [
+          -7.503179988169637e-16,
+          7.749991293680344e-16,
+          4.277295313463356e-15
+        ],
+        [
+          7.629064206253382e-16,
+          7.692428790054453e-16,
+          -6.807840370350261e-16
+        ],
+        [
+          2.074572280691826e-16,
+          -4.090308755602586e-17,
+          -2.3385376634099057e-15
+        ]
+      ],
+      "valid_time_mean": 14.495999999999999,
+      "valid_time_median": 14.496,
+      "valid_times": [
+        14.496,
+        14.496,
+        14.496,
+        14.496,
+        14.496,
+        14.496,
+        14.496,
+        14.496,
+        14.496,
+        14.496,
+        14.496,
+        14.496,
+        14.496,
+        14.496,
+        14.496,
+        14.496,
+        14.496,
+        14.496,
+        14.496,
+        14.496
+      ],
+      "horizon_censored_fraction": 1.0,
+      "test_one_step_rmse": 2.1151446342207924e-16
+    },
+    {
+      "evaluations": 4,
+      "train_transition_rmse": 2.0927117050778995e-16,
+      "seed": 2,
+      "training_transitions": 3993,
+      "parameters": 30,
+      "validation_valid_time_mean": 9.06,
+      "weights": [
+        [
+          0.0200302826237739,
+          -0.004089425362886245,
+          -7.092715853259869
+        ],
+        [
+          -10.0,
+          4.030747017438364,
+          0.008954998803800266
+        ],
+        [
+          11.480738666518498,
+          -1.0000000000000002,
+          -0.006050352423181315
+        ],
+        [
+          -1.9886475385521311e-16,
+          0.005679835262198809,
+          -2.66666666666667
+        ],
+        [
+          1.2514077666494095e-15,
+          -2.21839376844884e-15,
+          9.934508734231907e-15
+        ],
+        [
+          -2.181049917563553e-15,
+          1.0910613606097545e-15,
+          8.153331050028081
+        ],
+        [
+          -6.215886003365716e-16,
+          -7.654029709887506,
+          8.872654334486648e-16
+        ],
+        [
+          2.3745826261641263e-16,
+          4.3839468064162905e-16,
+          4.078719144609567e-15
+        ],
+        [
+          2.3662638848412875e-16,
+          2.5928102639388523e-17,
+          -7.427495088686068e-16
+        ],
+        [
+          -4.2710460296705273e-16,
+          4.524255451429717e-16,
+          -2.2410608557757824e-15
+        ]
+      ],
+      "valid_time_mean": 14.495999999999999,
+      "valid_time_median": 14.496,
+      "valid_times": [
+        14.496,
+        14.496,
+        14.496,
+        14.496,
+        14.496,
+        14.496,
+        14.496,
+        14.496,
+        14.496,
+        14.496,
+        14.496,
+        14.496,
+        14.496,
+        14.496,
+        14.496,
+        14.496,
+        14.496,
+        14.496,
+        14.496,
+        14.496
+      ],
+      "horizon_censored_fraction": 1.0,
+      "test_one_step_rmse": 2.119943547645407e-16
+    }
+  ],
+  "valid_time": {
+    "mean": 14.496,
+    "std": 1.7763568394002505e-15,
+    "median": 14.495999999999999
+  },
+  "existing_baselines": {
+    "quantum_reservoir": {
+      "median": 8.591598000000001,
+      "min": 8.125914000000002,
+      "max": 9.088086
+    },
+    "echo_state_network": {
+      "median": 8.784576,
+      "min": 8.459322000000002,
+      "max": 9.79386
+    },
+    "persistence": 0.057078,
+    "note": "mean over 20 held-out starts; median/min/max over 5 reservoir seeds"
+  },
+  "horizon_lyapunov_times": 14.496,
+  "limitations": "Noiseless fully observed three-dimensional system, quadratic dynamics prior, known sampling interval and matched RK4 integrator. Not noise-tested. Three training draws on one trajectory; original reservoirs use five random reservoir seeds and all training transitions. Horizon-censored results are lower bounds."
+}

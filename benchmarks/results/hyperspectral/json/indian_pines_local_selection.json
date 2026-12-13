@@ -1,0 +1,82 @@
+{
+  "candidate_grid": {
+    "svc__C": [
+      10,
+      100,
+      1000
+    ],
+    "svc__gamma": [
+      "scale",
+      0.01,
+      0.1
+    ]
+  },
+  "candidates": [
+    "spectra",
+    "mean3",
+    "mean5",
+    "differences"
+  ],
+  "selected_before_test_evaluation": [
+    {
+      "protocol": "blocks",
+      "seed": 0,
+      "kind": "mean3",
+      "params": {
+        "svc__C": 100,
+        "svc__gamma": 0.01
+      },
+      "cv": 0.6440589492956782
+    },
+    {
+      "protocol": "blocks",
+      "seed": 1,
+      "kind": "mean3",
+      "params": {
+        "svc__C": 1000,
+        "svc__gamma": "scale"
+      },
+      "cv": 0.6586442707525849
+    },
+    {
+      "protocol": "blocks",
+      "seed": 2,
+      "kind": "mean3",
+      "params": {
+        "svc__C": 1000,
+        "svc__gamma": "scale"
+      },
+      "cv": 0.6930535773876008
+    },
+    {
+      "protocol": "random_10",
+      "seed": 0,
+      "kind": "mean5",
+      "params": {
+        "svc__C": 100,
+        "svc__gamma": "scale"
+      },
+      "cv": 0.9203957330440482
+    },
+    {
+      "protocol": "random_10",
+      "seed": 1,
+      "kind": "mean5",
+      "params": {
+        "svc__C": 1000,
+        "svc__gamma": "scale"
+      },
+      "cv": 0.9417474631048433
+    },
+    {
+      "protocol": "random_10",
+      "seed": 2,
+      "kind": "mean5",
+      "params": {
+        "svc__C": 100,
+        "svc__gamma": 0.01
+      },
+      "cv": 0.9213506000406806
+    }
+  ]
+}

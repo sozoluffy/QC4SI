@@ -1,0 +1,42 @@
+# Large data and archives: GitHub rejects files over 100 MB.
+Archive.zip
+*.mat
+*.mat.[0-9]*
+
+# Notebook and Python byproducts
+.ipynb_checkpoints/
+__pycache__/
+*.pyc
+.pytest_cache/
+*.egg-info/
+
+# Compiled code (the chain kernel is built into the system temporary directory, not here)
+*.so
+*.dylib
+*.o
+
+# Local tooling
+.DS_Store
+Thumbs.db
+.claude/
+.idea/
+.vscode/
+
+# Benchmark environment and downloaded data
+.venv/
+benchmarks/data/
+
+# Benchmark logs. The small .npz arrays in benchmarks/results/ are kept: the figures are drawn from them.
+benchmarks/results/**/*.log
+
+# The two documents are in the repository as PDFs only. Their LaTeX sources, the files generated for
+# them, and everything a LaTeX run leaves behind are not part of the repository.
+report/*
+!report/QC4SI_paper.pdf
+!report/QC4SI_technical_report.pdf
+
+# Local files that are not part of the repository.
+PQC4EO/
+TensorNetwork/
+NOTEBOOKS.md
+HANDOFF.md

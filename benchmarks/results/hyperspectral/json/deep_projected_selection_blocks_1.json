@@ -1,0 +1,230 @@
+{
+  "raw_rbf": {
+    "encoding_scale": 0.0,
+    "width_multiplier": 0.05,
+    "C": 10000.0,
+    "validation_accuracy": 65.11111111111111,
+    "by_scale": {
+      "0.0": {
+        "width_multiplier": 0.05,
+        "C": 10000.0,
+        "validation_accuracy": 65.11111111111111
+      }
+    },
+    "on_the_earlier_grid": {
+      "encoding_scale": 0.0,
+      "width_multiplier": 0.05,
+      "C": 10000.0
+    }
+  },
+  "polynomial_rbf": {
+    "encoding_scale": 0.0,
+    "width_multiplier": 0.05,
+    "C": 10000.0,
+    "validation_accuracy": 66.55555555555556,
+    "by_scale": {
+      "0.0": {
+        "width_multiplier": 0.05,
+        "C": 10000.0,
+        "validation_accuracy": 66.55555555555556
+      }
+    },
+    "on_the_earlier_grid": {
+      "encoding_scale": 0.0,
+      "width_multiplier": 0.05,
+      "C": 10000.0
+    }
+  },
+  "depth_1": {
+    "encoding_scale": 0.05,
+    "width_multiplier": 0.5,
+    "C": 10000.0,
+    "validation_accuracy": 66.11111111111111,
+    "by_scale": {
+      "0.0125": {
+        "width_multiplier": 50.0,
+        "C": 10000.0,
+        "validation_accuracy": 64.99999999999999
+      },
+      "0.05": {
+        "width_multiplier": 0.5,
+        "C": 10000.0,
+        "validation_accuracy": 66.11111111111111
+      },
+      "0.1": {
+        "width_multiplier": 0.5,
+        "C": 10000.0,
+        "validation_accuracy": 65.55555555555556
+      },
+      "0.2": {
+        "width_multiplier": 0.05,
+        "C": 10000.0,
+        "validation_accuracy": 64.66666666666666
+      },
+      "0.4": {
+        "width_multiplier": 0.5,
+        "C": 1000.0,
+        "validation_accuracy": 65.11111111111111
+      },
+      "0.8": {
+        "width_multiplier": 0.5,
+        "C": 100.0,
+        "validation_accuracy": 62.22222222222222
+      },
+      "3.2": {
+        "width_multiplier": 0.5,
+        "C": 10.0,
+        "validation_accuracy": 54.888888888888886
+      }
+    },
+    "on_the_earlier_grid": {
+      "encoding_scale": 0.05,
+      "width_multiplier": 0.5,
+      "C": 10000.0
+    }
+  },
+  "depth_2": {
+    "encoding_scale": 0.05,
+    "width_multiplier": 5.0,
+    "C": 1000.0,
+    "validation_accuracy": 66.0,
+    "by_scale": {
+      "0.0125": {
+        "width_multiplier": 50.0,
+        "C": 10000.0,
+        "validation_accuracy": 65.33333333333333
+      },
+      "0.05": {
+        "width_multiplier": 5.0,
+        "C": 1000.0,
+        "validation_accuracy": 66.0
+      },
+      "0.1": {
+        "width_multiplier": 0.5,
+        "C": 10000.0,
+        "validation_accuracy": 65.44444444444444
+      },
+      "0.2": {
+        "width_multiplier": 0.05,
+        "C": 10000.0,
+        "validation_accuracy": 65.55555555555556
+      },
+      "0.4": {
+        "width_multiplier": 0.5,
+        "C": 100.0,
+        "validation_accuracy": 64.0
+      },
+      "0.8": {
+        "width_multiplier": 0.5,
+        "C": 10.0,
+        "validation_accuracy": 61.66666666666667
+      },
+      "3.2": {
+        "width_multiplier": 0.5,
+        "C": 10.0,
+        "validation_accuracy": 51.44444444444445
+      }
+    },
+    "on_the_earlier_grid": {
+      "encoding_scale": 0.05,
+      "width_multiplier": 5.0,
+      "C": 1000.0
+    }
+  },
+  "depth_3": {
+    "encoding_scale": 0.05,
+    "width_multiplier": 0.5,
+    "C": 10000.0,
+    "validation_accuracy": 65.88888888888889,
+    "by_scale": {
+      "0.0125": {
+        "width_multiplier": 5.0,
+        "C": 10000.0,
+        "validation_accuracy": 65.44444444444444
+      },
+      "0.05": {
+        "width_multiplier": 0.5,
+        "C": 10000.0,
+        "validation_accuracy": 65.88888888888889
+      },
+      "0.1": {
+        "width_multiplier": 0.05,
+        "C": 10000.0,
+        "validation_accuracy": 65.33333333333333
+      },
+      "0.2": {
+        "width_multiplier": 0.05,
+        "C": 10000.0,
+        "validation_accuracy": 65.22222222222223
+      },
+      "0.4": {
+        "width_multiplier": 0.5,
+        "C": 10.0,
+        "validation_accuracy": 64.55555555555556
+      },
+      "0.8": {
+        "width_multiplier": 0.5,
+        "C": 10.0,
+        "validation_accuracy": 62.44444444444445
+      },
+      "3.2": {
+        "width_multiplier": 0.5,
+        "C": 10.0,
+        "validation_accuracy": 46.44444444444444
+      }
+    },
+    "on_the_earlier_grid": {
+      "encoding_scale": 0.05,
+      "width_multiplier": 0.5,
+      "C": 10000.0
+    }
+  },
+  "depth_4": {
+    "encoding_scale": 0.05,
+    "width_multiplier": 0.5,
+    "C": 10000.0,
+    "validation_accuracy": 65.88888888888889,
+    "by_scale": {
+      "0.0125": {
+        "width_multiplier": 5.0,
+        "C": 10000.0,
+        "validation_accuracy": 65.44444444444444
+      },
+      "0.05": {
+        "width_multiplier": 0.5,
+        "C": 10000.0,
+        "validation_accuracy": 65.88888888888889
+      },
+      "0.1": {
+        "width_multiplier": 0.05,
+        "C": 10000.0,
+        "validation_accuracy": 65.55555555555556
+      },
+      "0.2": {
+        "width_multiplier": 0.5,
+        "C": 100.0,
+        "validation_accuracy": 64.66666666666667
+      },
+      "0.4": {
+        "width_multiplier": 0.5,
+        "C": 10.0,
+        "validation_accuracy": 63.66666666666666
+      },
+      "0.8": {
+        "width_multiplier": 0.5,
+        "C": 10.0,
+        "validation_accuracy": 60.22222222222222
+      },
+      "3.2": {
+        "width_multiplier": 0.5,
+        "C": 10.0,
+        "validation_accuracy": 44.666666666666664
+      }
+    },
+    "on_the_earlier_grid": {
+      "encoding_scale": 0.05,
+      "width_multiplier": 0.5,
+      "C": 10000.0
+    }
+  }
+}

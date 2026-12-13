@@ -1,0 +1,221 @@
+{
+  "protocol": {
+    "training_pixels": 695,
+    "test_pixels": 9671,
+    "classes": 16,
+    "note": "Fixed sets distributed with the SpectralFormer code. Spatial features are computed over the whole image, as patch-based networks do."
+  },
+  "published": {
+    "source": "Hong et al. 2022, SpectralFormer, arXiv:2107.02988, Table VIII (Indian Pines, standard sets)",
+    "SVM": 72.36,
+    "1-D CNN": 70.43,
+    "2-D CNN": 75.89,
+    "Vision transformer": 71.86,
+    "SpectralFormer, pixel-wise": 78.55,
+    "SpectralFormer, 7 x 7 patches": 81.76
+  },
+  "feature_sets": {
+    "spectra": "Spectra",
+    "context": "+ context,\n5 and 9 px",
+    "multiscale": "+ mean and std,\n5 to 27 px",
+    "morphology": "+ morphological\nprofiles"
+  },
+  "models": {
+    "svm": "SVM (RBF), all features",
+    "tt": "Tensor-train MLP (rank 4), all features",
+    "rbf_pca": "SVM (RBF), 8 inputs by PCA",
+    "zz_pca": "Quantum kernel (ZZ), 8 inputs by PCA",
+    "rbf_lda": "SVM (RBF), 8 inputs by discriminant analysis",
+    "zz_lda": "Quantum kernel (ZZ), 8 inputs by discriminant analysis",
+    "zz_aligned": "Quantum kernel (ZZ), alignment-trained scales"
+  },
+  "results": {
+    "spectra/svm": {
+      "overall_accuracy": 76.8689897632096,
+      "average_accuracy": 85.44339392510267,
+      "runs": 1,
+      "smoothed_overall_accuracy": 80.25023265432738
+    },
+    "spectra/tt": {
+      "overall_accuracy": 74.74235687450454,
+      "average_accuracy": 83.03434360764612,
+      "runs": 3
+    },
+    "spectra/rbf_pca": {
+      "overall_accuracy": 60.758970116844175,
+      "average_accuracy": 69.0665664686313,
+      "runs": 1,
+      "smoothed_overall_accuracy": 72.33998552373075
+    },
+    "spectra/zz_pca": {
+      "overall_accuracy": 47.502843552890084,
+      "average_accuracy": 50.978558943892494,
+      "runs": 1,
+      "smoothed_overall_accuracy": 67.18022955226967
+    },
+    "spectra/rbf_lda": {
+      "overall_accuracy": 76.65184572433047,
+      "average_accuracy": 85.37126544439654,
+      "runs": 1,
+      "smoothed_overall_accuracy": 80.61213938579257
+    },
+    "spectra/zz_lda": {
+      "overall_accuracy": 77.07579360976113,
+      "average_accuracy": 84.52002564702916,
+      "runs": 1,
+      "smoothed_overall_accuracy": 75.66952745321063
+    },
+    "spectra/zz_aligned": {
+      "overall_accuracy": 77.9650501499328,
+      "average_accuracy": 86.33150926696094,
+      "runs": 1,
+      "smoothed_overall_accuracy": 81.16016957915417
+    },
+    "context/svm": {
+      "overall_accuracy": 81.82194188811911,
+      "average_accuracy": 91.94215537971748,
+      "runs": 1,
+      "smoothed_overall_accuracy": 82.32861131217041
+    },
+    "context/tt": {
+      "overall_accuracy": 78.99562265191467,
+      "average_accuracy": 88.57293590119541,
+      "runs": 3
+    },
+    "context/rbf_pca": {
+      "overall_accuracy": 85.02740150966808,
+      "average_accuracy": 92.74659991851406,
+      "runs": 1,
+      "smoothed_overall_accuracy": 83.03174439044567
+    },
+    "context/zz_pca": {
+      "overall_accuracy": 85.61679247233998,
+      "average_accuracy": 91.43281902283111,
+      "runs": 1,
+      "smoothed_overall_accuracy": 87.7055113225106
+    },
+    "context/rbf_lda": {
+      "overall_accuracy": 83.57977458380726,
+      "average_accuracy": 91.41464032851151,
+      "runs": 1,
+      "smoothed_overall_accuracy": 82.01840554234309
+    },
+    "context/zz_lda": {
+      "overall_accuracy": 86.7955743976838,
+      "average_accuracy": 93.29908859434039,
+      "runs": 1,
+      "smoothed_overall_accuracy": 89.2979009409575
+    },
+    "context/zz_aligned": {
+      "overall_accuracy": 87.33326439871782,
+      "average_accuracy": 92.8191402789656,
+      "runs": 1,
+      "smoothed_overall_accuracy": 83.54875400682452
+    },
+    "multiscale/svm": {
+      "overall_accuracy": 93.17547306379899,
+      "average_accuracy": 96.80799932717176,
+      "runs": 1,
+      "smoothed_overall_accuracy": 93.18581325612656
+    },
+    "multiscale/tt": {
+      "overall_accuracy": 88.58787440113053,
+      "average_accuracy": 93.968485426386,
+      "runs": 3
+    },
+    "multiscale/rbf_pca": {
+      "overall_accuracy": 88.8429324785441,
+      "average_accuracy": 94.75806410879444,
+      "runs": 1,
+      "smoothed_overall_accuracy": 88.8429324785441
+    },
+    "multiscale/zz_pca": {
+      "overall_accuracy": 87.03339882121807,
+      "average_accuracy": 93.41393426406324,
+      "runs": 1,
+      "smoothed_overall_accuracy": 87.4780270913039
+    },
+    "multiscale/rbf_lda": {
+      "overall_accuracy": 80.9223451556199,
+      "average_accuracy": 90.73599590841307,
+      "runs": 1,
+      "smoothed_overall_accuracy": 78.70954399751835
+    },
+    "multiscale/zz_lda": {
+      "overall_accuracy": 86.08210112708096,
+      "average_accuracy": 92.3452732470017,
+      "runs": 1,
+      "smoothed_overall_accuracy": 82.57677592803226
+    },
+    "multiscale/zz_aligned": {
+      "overall_accuracy": 86.50604901251164,
+      "average_accuracy": 92.39695568873188,
+      "runs": 1,
+      "smoothed_overall_accuracy": 83.38331092958329
+    },
+    "morphology/svm": {
+      "overall_accuracy": 96.14310826181367,
+      "average_accuracy": 98.12240413874565,
+      "runs": 1,
+      "smoothed_overall_accuracy": 94.15779133491883
+    },
+    "morphology/tt": {
+      "overall_accuracy": 90.72484748216317,
+      "average_accuracy": 95.34903169625157,
+      "runs": 3
+    },
+    "morphology/rbf_pca": {
+      "overall_accuracy": 86.74387343604592,
+      "average_accuracy": 93.49708572782411,
+      "runs": 1,
+      "smoothed_overall_accuracy": 84.22086650811706
+    },
+    "morphology/zz_pca": {
+      "overall_accuracy": 89.49436459518147,
+      "average_accuracy": 95.66375425091739,
+      "runs": 1,
+      "smoothed_overall_accuracy": 87.40564574501086
+    },
+    "morphology/rbf_lda": {
+      "overall_accuracy": 85.1101230482887,
+      "average_accuracy": 92.67882251488453,
+      "runs": 1,
+      "smoothed_overall_accuracy": 80.41567573156861
+    },
+    "morphology/zz_lda": {
+      "overall_accuracy": 85.14114362527143,
+      "average_accuracy": 92.57042802121177,
+      "runs": 1,
+      "smoothed_overall_accuracy": 80.58111880880985
+    },
+    "morphology/zz_aligned": {
+      "overall_accuracy": 85.0170613173405,
+      "average_accuracy": 92.88457761327285,
+      "runs": 1,
+      "smoothed_overall_accuracy": 81.22221073311964
+    }
+  },
+  "same_eight_inputs": {
+    "Quantum kernel (ZZ)": 89.49436459518147,
+    "RBF-kernel SVM, inputs clipped to [0, pi]": 86.74387343604592,
+    "Polynomial-kernel SVM": 87.93299555371729,
+    "RBF-kernel SVM, inputs not clipped": 85.20318477923689,
+    "k nearest neighbours": 86.13380208871885,
+    "Random forest": 86.96101747492503
+  },
+  "headline": {
+    "classical": {
+      "configuration": "morphology/svm",
+      "overall_accuracy": 96.14310826181367
+    },
+    "quantum_kernel": {
+      "configuration": "morphology/zz_pca",
+      "overall_accuracy": 89.49436459518147
+    },
+    "tensor_train": {
+      "configuration": "morphology/tt",
+      "overall_accuracy": 90.72484748216317
+    },
+    "note": "Fixed in advance: all engineered features, PCA reduction for the eight-input model, no smoothing."
+  }
+}

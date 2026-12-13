@@ -1,0 +1,32 @@
+{
+  "product/0": {
+    "validation_accuracy": 94.14351851851852,
+    "multiplier": 0.2,
+    "alpha": 1e-06
+  },
+  "rbf/0": {
+    "validation_accuracy": 94.12037037037037,
+    "multiplier": 0.2,
+    "alpha": 1e-06
+  },
+  "product/1": {
+    "validation_accuracy": 94.32870370370371,
+    "multiplier": 0.2,
+    "alpha": 1e-06
+  },
+  "rbf/1": {
+    "validation_accuracy": 94.32870370370371,
+    "multiplier": 0.2,
+    "alpha": 1e-06
+  },
+  "product/2": {
+    "validation_accuracy": 94.32870370370371,
+    "multiplier": 0.2,
+    "alpha": 1e-06
+  },
+  "rbf/2": {
+    "validation_accuracy": 94.32870370370371,
+    "multiplier": 0.2,
+    "alpha": 1e-06
+  }
+}

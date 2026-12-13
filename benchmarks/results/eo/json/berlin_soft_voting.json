@@ -1,0 +1,646 @@
+{
+  "scene": "Western Berlin, 26 June 2026",
+  "protocol": "Compare hard and calibrated probability voting on Berlin's patch grid.\n\nReproduce the selected classical heads from the source benchmark. Calibrate\nout-of-fold EuroSAT scores. EuroSAT has no patch adjacency, so the voting\nradius, spectral scale and soft blend are fixed before Berlin scoring.\n",
+  "tasks": {
+    "three": {
+      "classes": [
+        "Industrial",
+        "Residential",
+        "Rest"
+      ],
+      "reference": "OpenStreetMap land use and ESA WorldCover 2021",
+      "reference_patches": 2153,
+      "map_model_labels": {
+        "baseline": "ResNet18 + logistic regression",
+        "hard": "Hard vote",
+        "soft": "Calibrated soft vote",
+        "calibrated": "Calibrated, no vote",
+        "classical_reference": "Archived three-class CNN control (draw 0)"
+      },
+      "runs": [
+        {
+          "seed": 0,
+          "training_patches": 6800,
+          "scores": {
+            "baseline": {
+              "overall_accuracy": 92.10404087320019,
+              "average_accuracy": 91.98680293927373,
+              "macro_f1": 88.53907372034587,
+              "per_class_recall": [
+                91.76470588235294,
+                92.27430555555556,
+                91.92139737991266
+              ],
+              "boundary_pixels": 72,
+              "boundary_accuracy": 59.72222222222222
+            },
+            "calibrated": {
+              "overall_accuracy": 92.15048769159313,
+              "average_accuracy": 92.04555779128731,
+              "macro_f1": 88.57480609095518,
+              "per_class_recall": [
+                91.76470588235294,
+                92.01388888888889,
+                92.35807860262008
+              ],
+              "boundary_pixels": 72,
+              "boundary_accuracy": 59.72222222222222
+            },
+            "hard": {
+              "overall_accuracy": 94.4263817928472,
+              "average_accuracy": 92.10740907231404,
+              "macro_f1": 91.69003247785935,
+              "per_class_recall": [
+                87.05882352941177,
+                95.48611111111111,
+                93.77729257641921
+              ],
+              "boundary_pixels": 72,
+              "boundary_accuracy": 59.72222222222222
+            },
+            "soft": {
+              "overall_accuracy": 92.84718996748722,
+              "average_accuracy": 92.89499166357469,
+              "macro_f1": 89.881836697251,
+              "per_class_recall": [
+                92.94117647058823,
+                92.62152777777777,
+                93.12227074235808
+              ],
+              "boundary_pixels": 72,
+              "boundary_accuracy": 61.111111111111114
+            }
+          },
+          "classical_reference": {
+            "overall_accuracy": 95.16953088713423,
+            "average_accuracy": 96.28459289465422,
+            "macro_f1": 89.42078606254361,
+            "per_class_recall": [
+              98.82352941176471,
+              95.05208333333333,
+              94.97816593886463
+            ],
+            "boundary_pixels": 72,
+            "boundary_accuracy": 75.0
+          }
+        }
+      ],
+      "summary": {
+        "baseline": {
+          "overall_accuracy": {
+            "mean": 92.10404087320019,
+            "std": 0.0,
+            "values": [
+              92.10404087320019
+            ]
+          },
+          "average_accuracy": {
+            "mean": 91.98680293927373,
+            "std": 0.0,
+            "values": [
+              91.98680293927373
+            ]
+          },
+          "macro_f1": {
+            "mean": 88.53907372034587,
+            "std": 0.0,
+            "values": [
+              88.53907372034587
+            ]
+          },
+          "boundary_accuracy": {
+            "mean": 59.72222222222222,
+            "std": 0.0,
+            "values": [
+              59.72222222222222
+            ]
+          }
+        },
+        "calibrated": {
+          "overall_accuracy": {
+            "mean": 92.15048769159313,
+            "std": 0.0,
+            "values": [
+              92.15048769159313
+            ]
+          },
+          "average_accuracy": {
+            "mean": 92.04555779128731,
+            "std": 0.0,
+            "values": [
+              92.04555779128731
+            ]
+          },
+          "macro_f1": {
+            "mean": 88.57480609095518,
+            "std": 0.0,
+            "values": [
+              88.57480609095518
+            ]
+          },
+          "boundary_accuracy": {
+            "mean": 59.72222222222222,
+            "std": 0.0,
+            "values": [
+              59.72222222222222
+            ]
+          }
+        },
+        "hard": {
+          "overall_accuracy": {
+            "mean": 94.4263817928472,
+            "std": 0.0,
+            "values": [
+              94.4263817928472
+            ]
+          },
+          "average_accuracy": {
+            "mean": 92.10740907231404,
+            "std": 0.0,
+            "values": [
+              92.10740907231404
+            ]
+          },
+          "macro_f1": {
+            "mean": 91.69003247785935,
+            "std": 0.0,
+            "values": [
+              91.69003247785935
+            ]
+          },
+          "boundary_accuracy": {
+            "mean": 59.72222222222222,
+            "std": 0.0,
+            "values": [
+              59.72222222222222
+            ]
+          }
+        },
+        "soft": {
+          "overall_accuracy": {
+            "mean": 92.84718996748722,
+            "std": 0.0,
+            "values": [
+              92.84718996748722
+            ]
+          },
+          "average_accuracy": {
+            "mean": 92.89499166357469,
+            "std": 0.0,
+            "values": [
+              92.89499166357469
+            ]
+          },
+          "macro_f1": {
+            "mean": 89.881836697251,
+            "std": 0.0,
+            "values": [
+              89.881836697251
+            ]
+          },
+          "boundary_accuracy": {
+            "mean": 61.111111111111114,
+            "std": 0.0,
+            "values": [
+              61.111111111111114
+            ]
+          }
+        }
+      }
+    },
+    "tree": {
+      "classes": [
+        "Other cover",
+        "Tree cover"
+      ],
+      "reference": "ESA WorldCover 2021",
+      "reference_patches": 613,
+      "map_model_labels": {
+        "baseline": "ResNet18 + AdaBoost decision stumps",
+        "hard": "Hard vote",
+        "soft": "Calibrated soft vote",
+        "calibrated": "Calibrated, no vote"
+      },
+      "runs": [
+        {
+          "seed": 0,
+          "training_patches": 1000,
+          "scores": {
+            "baseline": {
+              "overall_accuracy": 68.67862969004894,
+              "average_accuracy": 76.73542655470366,
+              "macro_f1": 68.61774744027304,
+              "per_class_recall": [
+                99.4949494949495,
+                53.975903614457835
+              ],
+              "boundary_pixels": 0,
+              "boundary_accuracy": null,
+              "forest_precision": 99.55555555555556,
+              "forest_recall": 53.975903614457835
+            },
+            "calibrated": {
+              "overall_accuracy": 68.67862969004894,
+              "average_accuracy": 76.73542655470366,
+              "macro_f1": 68.61774744027304,
+              "per_class_recall": [
+                99.4949494949495,
+                53.975903614457835
+              ],
+              "boundary_pixels": 0,
+              "boundary_accuracy": null,
+              "forest_precision": 99.55555555555556,
+              "forest_recall": 53.975903614457835,
+              "forest_average_precision": 97.02320930941507
+            },
+            "hard": {
+              "overall_accuracy": 66.394779771615,
+              "average_accuracy": 75.18072289156626,
+              "macro_f1": 66.38395519209472,
+              "per_class_recall": [
+                100.0,
+                50.36144578313253
+              ],
+              "boundary_pixels": 0,
+              "boundary_accuracy": null,
+              "forest_precision": 100.0,
+              "forest_recall": 50.36144578313253
+            },
+            "soft": {
+              "overall_accuracy": 68.84176182707994,
+              "average_accuracy": 76.98795180722891,
+              "macro_f1": 68.78560783592336,
+              "per_class_recall": [
+                100.0,
+                53.975903614457835
+              ],
+              "boundary_pixels": 0,
+              "boundary_accuracy": null,
+              "forest_precision": 100.0,
+              "forest_recall": 53.975903614457835,
+              "forest_average_precision": 97.26158551324666
+            }
+          }
+        },
+        {
+          "seed": 1,
+          "training_patches": 1000,
+          "scores": {
+            "baseline": {
+              "overall_accuracy": 69.82055464926592,
+              "average_accuracy": 77.18267007423634,
+              "macro_f1": 69.69150303739754,
+              "per_class_recall": [
+                97.97979797979798,
+                56.3855421686747
+              ],
+              "boundary_pixels": 0,
+              "boundary_accuracy": null,
+              "forest_precision": 98.31932773109243,
+              "forest_recall": 56.3855421686747
+            },
+            "calibrated": {
+              "overall_accuracy": 69.33115823817292,
+              "average_accuracy": 76.95326761591822,
+              "macro_f1": 69.2308513819471,
+              "per_class_recall": [
+                98.48484848484848,
+                55.42168674698795
+              ],
+              "boundary_pixels": 0,
+              "boundary_accuracy": null,
+              "forest_precision": 98.71244635193133,
+              "forest_recall": 55.42168674698795,
+              "forest_average_precision": 96.85092020888573
+            },
+            "hard": {
+              "overall_accuracy": 69.33115823817292,
+              "average_accuracy": 77.34939759036145,
+              "macro_f1": 69.26236504075449,
+              "per_class_recall": [
+                100.0,
+                54.69879518072289
+              ],
+              "boundary_pixels": 0,
+              "boundary_accuracy": null,
+              "forest_precision": 100.0,
+              "forest_recall": 54.69879518072289
+            },
+            "soft": {
+              "overall_accuracy": 69.9836867862969,
+              "average_accuracy": 77.69928197639041,
+              "macro_f1": 69.88551411850143,
+              "per_class_recall": [
+                99.4949494949495,
+                55.903614457831324
+              ],
+              "boundary_pixels": 0,
+              "boundary_accuracy": null,
+              "forest_precision": 99.57081545064378,
+              "forest_recall": 55.903614457831324,
+              "forest_average_precision": 97.10434180487636
+            }
+          }
+        },
+        {
+          "seed": 2,
+          "training_patches": 1000,
+          "scores": {
+            "baseline": {
+              "overall_accuracy": 67.21044045676999,
+              "average_accuracy": 75.65108920530608,
+              "macro_f1": 67.1821438559576,
+              "per_class_recall": [
+                99.4949494949495,
+                51.80722891566265
+              ],
+              "boundary_pixels": 0,
+              "boundary_accuracy": null,
+              "forest_precision": 99.53703703703704,
+              "forest_recall": 51.80722891566265
+            },
+            "calibrated": {
+              "overall_accuracy": 65.90538336052202,
+              "average_accuracy": 74.68723378361932,
+              "macro_f1": 65.89630765381227,
+              "per_class_recall": [
+                99.4949494949495,
+                49.87951807228916
+              ],
+              "boundary_pixels": 0,
+              "boundary_accuracy": null,
+              "forest_precision": 99.51923076923077,
+              "forest_recall": 49.87951807228916,
+              "forest_average_precision": 97.16011034689808
+            },
+            "hard": {
+              "overall_accuracy": 64.92659053833604,
+              "average_accuracy": 74.09638554216868,
+              "macro_f1": 64.9262171836121,
+              "per_class_recall": [
+                100.0,
+                48.19277108433735
+              ],
+              "boundary_pixels": 0,
+              "boundary_accuracy": null,
+              "forest_precision": 100.0,
+              "forest_recall": 48.19277108433735
+            },
+            "soft": {
+              "overall_accuracy": 65.57911908646004,
+              "average_accuracy": 74.57831325301206,
+              "macro_f1": 65.5758211283012,
+              "per_class_recall": [
+                100.0,
+                49.1566265060241
+              ],
+              "boundary_pixels": 0,
+              "boundary_accuracy": null,
+              "forest_precision": 100.0,
+              "forest_recall": 49.1566265060241,
+              "forest_average_precision": 97.45262525506571
+            }
+          }
+        }
+      ],
+      "summary": {
+        "baseline": {
+          "overall_accuracy": {
+            "mean": 68.56987493202828,
+            "std": 1.0683459871880663,
+            "values": [
+              68.67862969004894,
+              69.82055464926592,
+              67.21044045676999
+            ]
+          },
+          "average_accuracy": {
+            "mean": 76.5230619447487,
+            "std": 0.6430443401971021,
+            "values": [
+              76.73542655470366,
+              77.18267007423634,
+              75.65108920530608
+            ]
+          },
+          "macro_f1": {
+            "mean": 68.49713144454272,
+            "std": 1.0279857454228094,
+            "values": [
+              68.61774744027304,
+              69.69150303739754,
+              67.1821438559576
+            ]
+          },
+          "forest_precision": {
+            "mean": 99.13730677456168,
+            "std": 0.5784479351668435,
+            "values": [
+              99.55555555555556,
+              98.31932773109243,
+              99.53703703703704
+            ]
+          },
+          "forest_recall": {
+            "mean": 54.05622489959839,
+            "std": 1.8699512814173198,
+            "values": [
+              53.975903614457835,
+              56.3855421686747,
+              51.80722891566265
+            ]
+          }
+        },
+        "calibrated": {
+          "overall_accuracy": {
+            "mean": 67.97172376291462,
+            "std": 1.4852093837680969,
+            "values": [
+              68.67862969004894,
+              69.33115823817292,
+              65.90538336052202
+            ]
+          },
+          "average_accuracy": {
+            "mean": 76.1253093180804,
+            "std": 1.020754496797807,
+            "values": [
+              76.73542655470366,
+              76.95326761591822,
+              74.68723378361932
+            ]
+          },
+          "macro_f1": {
+            "mean": 67.91496882534413,
+            "std": 1.449188003656271,
+            "values": [
+              68.61774744027304,
+              69.2308513819471,
+              65.89630765381227
+            ]
+          },
+          "forest_precision": {
+            "mean": 99.26241089223923,
+            "std": 0.38916630482989745,
+            "values": [
+              99.55555555555556,
+              98.71244635193133,
+              99.51923076923077
+            ]
+          },
+          "forest_recall": {
+            "mean": 53.09236947791165,
+            "std": 2.3472512764983864,
+            "values": [
+              53.975903614457835,
+              55.42168674698795,
+              49.87951807228916
+            ]
+          },
+          "forest_average_precision": {
+            "mean": 97.01141328839962,
+            "std": 0.1265016335727785,
+            "values": [
+              97.02320930941507,
+              96.85092020888573,
+              97.16011034689808
+            ]
+          }
+        },
+        "hard": {
+          "overall_accuracy": {
+            "mean": 66.88417618270798,
+            "std": 1.8311536966267274,
+            "values": [
+              66.394779771615,
+              69.33115823817292,
+              64.92659053833604
+            ]
+          },
+          "average_accuracy": {
+            "mean": 75.5421686746988,
+            "std": 1.3524062843761244,
+            "values": [
+              75.18072289156626,
+              77.34939759036145,
+              74.09638554216868
+            ]
+          },
+          "macro_f1": {
+            "mean": 66.85751247215377,
+            "std": 1.8016172240282406,
+            "values": [
+              66.38395519209472,
+              69.26236504075449,
+              64.9262171836121
+            ]
+          },
+          "forest_precision": {
+            "mean": 100.0,
+            "std": 0.0,
+            "values": [
+              100.0,
+              100.0,
+              100.0
+            ]
+          },
+          "forest_recall": {
+            "mean": 51.08433734939759,
+            "std": 2.704812568752245,
+            "values": [
+              50.36144578313253,
+              54.69879518072289,
+              48.19277108433735
+            ]
+          }
+        },
+        "soft": {
+          "overall_accuracy": {
+            "mean": 68.13485589994563,
+            "std": 1.8663406527167465,
+            "values": [
+              68.84176182707994,
+              69.9836867862969,
+              65.57911908646004
+            ]
+          },
+          "average_accuracy": {
+            "mean": 76.42184901221046,
+            "std": 1.3355312860361992,
+            "values": [
+              76.98795180722891,
+              77.69928197639041,
+              74.57831325301206
+            ]
+          },
+          "macro_f1": {
+            "mean": 68.08231436090865,
+            "std": 1.8283562201139287,
+            "values": [
+              68.78560783592336,
+              69.88551411850143,
+              65.5758211283012
+            ]
+          },
+          "forest_precision": {
+            "mean": 99.85693848354792,
+            "std": 0.20231953682018475,
+            "values": [
+              100.0,
+              99.57081545064378,
+              100.0
+            ]
+          },
+          "forest_recall": {
+            "mean": 53.01204819277109,
+            "std": 2.837513531350312,
+            "values": [
+              53.975903614457835,
+              55.903614457831324,
+              49.1566265060241
+            ]
+          },
+          "forest_average_precision": {
+            "mean": 97.27285085772957,
+            "std": 0.14240908540466454,
+            "values": [
+              97.26158551324666,
+              97.10434180487636,
+              97.45262525506571
+            ]
+          }
+        }
+      }
+    }
+  },
+  "settings": {
+    "baseline": [
+      "raw",
+      0,
+      0.0,
+      0.0
+    ],
+    "calibrated": [
+      "soft",
+      0,
+      0.0,
+      0.0
+    ],
+    "hard": [
+      "hard",
+      2,
+      1.0,
+      1.0
+    ],
+    "soft": [
+      "soft",
+      2,
+      1.0,
+      0.5
+    ]
+  },
+  "label_convention": "0-based class IDs; -1 unscored in reference",
+  "metric_units": "percent",
+  "limitations": "One scene. Reference polygons and land cover contain label and temporal mismatch. Patches overlap by half. Tree and three-class heads were chosen by the strongest source balanced accuracy among the previously tested classical heads. The archived CNN won on the earlier Berlin reference and is displayed as a historical comparator. Results are descriptive for this scene. Strongest classifiable prior CNN has no saved probability outputs.",
+  "runtime_seconds": 121.5
+}

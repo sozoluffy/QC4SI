@@ -1,0 +1,348 @@
+{
+  "protocol": {
+    "eurosat": "27,000 patches, 80% for training and 20% for testing, stratified at random (one split)",
+    "scene": "Sentinel-2 L2A true colour, western Berlin, 26 June 2026, 2048 x 2048 pixels of 10 m, cut into 3,969 patches of 64 pixels with stride 32",
+    "scene_adjustment": "each colour channel shifted and scaled to the mean and standard deviation of the EuroSAT training images",
+    "reference": "ESA WorldCover 2021; only patches where one land-cover group covers at least 90% are compared",
+    "reference_patches": {
+      "Tree cover": 415,
+      "Grass and shrub": 16,
+      "Cropland": 18,
+      "Built-up": 36,
+      "Water": 33
+    },
+    "simulation": "Exact state-vector simulation without noise or shot sampling; the QUBO is solved by simulated annealing."
+  },
+  "classes": [
+    "AnnualCrop",
+    "Forest",
+    "HerbaceousVegetation",
+    "Highway",
+    "Industrial",
+    "Pasture",
+    "PermanentCrop",
+    "Residential",
+    "River",
+    "SeaLake"
+  ],
+  "methods": {
+    "logistic": {
+      "label": "Logistic regression on backbone features",
+      "family": "classical",
+      "papers": [],
+      "note": "Frozen ImageNet ResNet18, 512 features, linear classifier: the transfer-learning baseline.",
+      "eurosat_test_accuracy": 93.7962962962963,
+      "eurosat_test_accuracy_std": 0.0,
+      "berlin": {
+        "agreement": 65.83011583011583,
+        "balanced_agreement": 67.06526104417672
+      },
+      "berlin_balanced_agreement_std": 0.0,
+      "training_runs": 1,
+      "seconds": 1.4,
+      "details": {}
+    },
+    "quantum_transfer": {
+      "label": "Quantum transfer learning (8 qubits)",
+      "family": "gate",
+      "papers": [
+        "Mari et al. 2020, Transfer learning in hybrid classical-quantum neural networks",
+        "Otgonbaatar et al. 2023, Quantum transfer learning for real-world, small, and high-dimensional remotely sensed datasets"
+      ],
+      "note": "Frozen backbone, a linear layer to eight qubits, six layers of CNOT ring and trainable rotations, linear read-out.",
+      "eurosat_test_accuracy": 89.37037037037037,
+      "eurosat_test_accuracy_std": 0.0,
+      "berlin": {
+        "agreement": 59.45945945945946,
+        "balanced_agreement": 61.587075575027384
+      },
+      "berlin_balanced_agreement_std": 0.0,
+      "training_runs": 1,
+      "seconds": 376.4,
+      "details": {
+        "parameters": 4242
+      }
+    },
+    "transfer_control": {
+      "label": "Transfer learning, classical bottleneck of 8",
+      "family": "classical",
+      "papers": [],
+      "note": "The same network with the circuit replaced by two eight-unit tanh layers.",
+      "eurosat_test_accuracy": 91.61111111111111,
+      "eurosat_test_accuracy_std": 0.0,
+      "berlin": {
+        "agreement": 67.37451737451737,
+        "balanced_agreement": 69.85441767068272
+      },
+      "berlin_balanced_agreement_std": 0.0,
+      "training_runs": 1,
+      "seconds": 1.1,
+      "details": {
+        "parameters": 4338
+      }
+    },
+    "readout_circuit": {
+      "label": "Readout-qubit circuit on 16 bits (17 qubits)",
+      "family": "gate",
+      "papers": [
+        "Farhi & Neven 2018, Classification with quantum neural networks on near term processors",
+        "Otgonbaatar & Datcu 2022, Classification of remote sensing images with parameterized quantum gates"
+      ],
+      "note": "Each image is reduced to 16 bits (sign of 16 principal components of the backbone features). One 17-qubit circuit per class with an XX and a ZZ layer; evaluated in closed form, which equals full simulation.",
+      "eurosat_test_accuracy": 69.5925925925926,
+      "eurosat_test_accuracy_std": 0.0,
+      "berlin": {
+        "agreement": 39.189189189189186,
+        "balanced_agreement": 42.24154192527686
+      },
+      "berlin_balanced_agreement_std": 0.0,
+      "training_runs": 1,
+      "seconds": 4.0,
+      "details": {
+        "parameters": 340,
+        "qubits": 17
+      },
+      "classical_control": {
+        "eurosat_test_accuracy": 77.75925925925927,
+        "berlin": {
+          "agreement": 54.054054054054056,
+          "balanced_agreement": 58.17034805890228
+        }
+      }
+    },
+    "hybrid_cnn_entangled": {
+      "label": "CNN with a 4-qubit entangling layer",
+      "family": "gate",
+      "papers": [
+        "Sebastianelli et al. 2022, On circuit-based hybrid quantum neural networks for remote sensing imagery classification"
+      ],
+      "note": "A small CNN trained from scratch on the 64 x 64 images; four features pass through the circuit before the classifier.",
+      "eurosat_test_accuracy": 57.49382716049382,
+      "eurosat_test_accuracy_std": 6.4761059425113885,
+      "berlin": {
+        "agreement": 40.86229086229087,
+        "balanced_agreement": 59.274491907022025
+      },
+      "berlin_balanced_agreement_std": 10.180924128221575,
+      "training_runs": 3,
+      "seconds": 727.2,
+      "details": {
+        "parameters": 295070
+      }
+    },
+    "hybrid_cnn_product": {
+      "label": "CNN with a 4-qubit layer, no entanglement",
+      "family": "gate",
+      "papers": [
+        "Sebastianelli et al. 2022, On circuit-based hybrid quantum neural networks for remote sensing imagery classification"
+      ],
+      "note": "A small CNN trained from scratch on the 64 x 64 images; four features pass through the circuit before the classifier.",
+      "eurosat_test_accuracy": 76.8641975308642,
+      "eurosat_test_accuracy_std": 9.098572790563319,
+      "berlin": {
+        "agreement": 47.49034749034749,
+        "balanced_agreement": 65.84393128067826
+      },
+      "berlin_balanced_agreement_std": 14.580036093211861,
+      "training_runs": 3,
+      "seconds": 726.7,
+      "details": {
+        "parameters": 295070
+      }
+    },
+    "cnn_control": {
+      "label": "CNN with a classical 4-unit layer",
+      "family": "classical",
+      "papers": [],
+      "note": "A small CNN trained from scratch on the 64 x 64 images; four features pass through the circuit before the classifier.",
+      "eurosat_test_accuracy": 77.99382716049384,
+      "eurosat_test_accuracy_std": 5.942575632808868,
+      "berlin": {
+        "agreement": 52.57400257400258,
+        "balanced_agreement": 67.30969331872946
+      },
+      "berlin_balanced_agreement_std": 12.106313681066254,
+      "training_runs": 3,
+      "seconds": 718.8,
+      "details": {
+        "parameters": 295070
+      }
+    },
+    "quanvolution": {
+      "label": "Quanvolution: random 4-qubit filters + CNN",
+      "family": "gate",
+      "papers": [
+        "Henderson et al. 2020, Quanvolutional neural networks: Powering image recognition with quantum circuits",
+        "Henderson et al. 2021, Methods for accelerating geospatial data processing using quantum computers"
+      ],
+      "note": "A fixed random four-qubit circuit acts on every 2 x 2 window of the grey image; a small CNN is trained on its four output channels.",
+      "eurosat_test_accuracy": 68.27777777777779,
+      "eurosat_test_accuracy_std": 0.0,
+      "berlin": {
+        "agreement": 49.61389961389961,
+        "balanced_agreement": 59.3542046975782
+      },
+      "berlin_balanced_agreement_std": 0.0,
+      "training_runs": 1,
+      "seconds": 72.2,
+      "details": {
+        "parameters": 85930
+      }
+    },
+    "random_filter_control": {
+      "label": "Random classical filters + CNN",
+      "family": "classical",
+      "papers": [],
+      "note": "The same pipeline with the circuit replaced by four fixed random 2 x 2 filters and a tanh.",
+      "eurosat_test_accuracy": 67.61111111111111,
+      "eurosat_test_accuracy_std": 0.0,
+      "berlin": {
+        "agreement": 50.57915057915058,
+        "balanced_agreement": 63.67238651576
+      },
+      "berlin_balanced_agreement_std": 0.0,
+      "training_runs": 1,
+      "seconds": 62.6,
+      "details": {
+        "parameters": 85930
+      }
+    },
+    "quantum_kernel_product": {
+      "label": "Quantum kernel SVM, no entanglement",
+      "family": "gate",
+      "papers": [
+        "Havl\u00ed\u010dek et al. 2019, Supervised learning with quantum-enhanced feature spaces",
+        "Delilbasic et al. 2021, Quantum support vector machine algorithms for remote sensing data classification"
+      ],
+      "note": "Fidelity kernel on eight principal components of the backbone features; 200 training images per class.",
+      "eurosat_test_accuracy": 83.51851851851852,
+      "eurosat_test_accuracy_std": 0.0,
+      "berlin": {
+        "agreement": 56.17760617760618,
+        "balanced_agreement": 60.49002068881587
+      },
+      "berlin_balanced_agreement_std": 0.0,
+      "training_runs": 1,
+      "seconds": 3.1,
+      "details": {
+        "feature_scale": 0.1,
+        "C": 100,
+        "cv_accuracy": 84.05,
+        "kernel_off_diagonal_mean": 0.921613697865744,
+        "kernel_off_diagonal_std": 0.03737936340650373,
+        "training_images": 2000
+      }
+    },
+    "quantum_kernel_zz": {
+      "label": "Quantum kernel SVM, ZZ feature map",
+      "family": "gate",
+      "papers": [
+        "Havl\u00ed\u010dek et al. 2019, Supervised learning with quantum-enhanced feature spaces",
+        "Delilbasic et al. 2021, Quantum support vector machine algorithms for remote sensing data classification"
+      ],
+      "note": "The entangling feature map of Havl\u00ed\u010dek et al. on the same inputs.",
+      "eurosat_test_accuracy": 81.7962962962963,
+      "eurosat_test_accuracy_std": 0.0,
+      "berlin": {
+        "agreement": 53.66795366795367,
+        "balanced_agreement": 56.72295241572349
+      },
+      "berlin_balanced_agreement_std": 0.0,
+      "training_runs": 1,
+      "seconds": 4.1,
+      "details": {
+        "feature_scale": 0.1,
+        "C": 1,
+        "cv_accuracy": 79.05,
+        "kernel_off_diagonal_mean": 0.07168060205181326,
+        "kernel_off_diagonal_std": 0.08866424723862157,
+        "training_images": 2000
+      }
+    },
+    "svm_reduced": {
+      "label": "SVM (RBF), 8 PCA features",
+      "family": "classical",
+      "papers": [],
+      "note": "Classical kernel on the same eight inputs and the same 200 images per class.",
+      "eurosat_test_accuracy": 83.51851851851852,
+      "eurosat_test_accuracy_std": 0.0,
+      "berlin": {
+        "agreement": 58.301158301158296,
+        "balanced_agreement": 60.88125228185469
+      },
+      "berlin_balanced_agreement_std": 0.0,
+      "training_runs": 1,
+      "seconds": 3.0,
+      "details": {
+        "C": 1,
+        "gamma": "scale",
+        "training_images": 2000
+      }
+    },
+    "quantum_extreme_learning": {
+      "label": "Quantum extreme learning",
+      "family": "gate",
+      "papers": [
+        "Dao et al. 2026, Breaking concentration barriers for quantum extreme learning on digital quantum processors"
+      ],
+      "note": "Fixed random eight-qubit circuit, linear read-out of 52 expectation values; 500 training images per class.",
+      "eurosat_test_accuracy": 80.38888888888889,
+      "eurosat_test_accuracy_std": 0.0,
+      "berlin": {
+        "agreement": 58.4942084942085,
+        "balanced_agreement": 61.537817938420346
+      },
+      "berlin_balanced_agreement_std": 0.0,
+      "training_runs": 1,
+      "seconds": 9.0,
+      "details": {
+        "readout_features": 52,
+        "training_images": 5000
+      },
+      "classical_control": {
+        "eurosat_test_accuracy": 83.42592592592592,
+        "berlin": {
+          "agreement": 56.56370656370656,
+          "balanced_agreement": 68.3574297188755
+        }
+      }
+    },
+    "tt_mlp": {
+      "label": "Tensor-train MLP on backbone features",
+      "family": "inspired",
+      "papers": [
+        "Novikov et al. 2015, Tensorizing neural networks",
+        "Otgonbaatar & Kranzlm\u00fcller 2023, Quantum-inspired tensor network for Earth science"
+      ],
+      "note": "A 64-unit hidden layer on the 512 backbone features, stored as a rank-4 tensor train.",
+      "eurosat_test_accuracy": 92.42592592592592,
+      "eurosat_test_accuracy_std": 0.0,
+      "berlin": {
+        "agreement": 63.51351351351351,
+        "balanced_agreement": 65.70180722891565
+      },
+      "berlin_balanced_agreement_std": 0.0,
+      "training_runs": 1,
+      "seconds": 26.1,
+      "details": {
+        "parameters": 1482,
+        "first_layer_parameters": 832,
+        "training_images": 21600
+      }
+    }
+  },
+  "tree_cover": {
+    "papers": [
+      "Neven et al. 2008, Training a binary classifier with the quantum adiabatic algorithm",
+      "Boyda et al. 2017, Deploying a quantum annealing processor to detect tree cover in aerial imagery of California"
+    ],
+    "weak_classifiers_selected": 20,
+    "weak_classifiers_available": 288,
+    "eurosat_test_accuracy": 96.07407407407408,
+    "eurosat_test_accuracy_adaboost": 97.62962962962963,
+    "berlin_agreement": 64.76345840130506,
+    "berlin_agreement_adaboost": 59.70636215334421,
+    "berlin_patches_compared": 613
+  },
+  "runtime_seconds": 2752.2
+}

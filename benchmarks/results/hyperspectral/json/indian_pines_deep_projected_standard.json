@@ -1,0 +1,1022 @@
+{
+  "design": "Does a deeper circuit, one without a closed form, do anything an RBF kernel does not?\n\n    python benchmarks/hyperspectral/deep_projected.py --protocol blocks --depths 1 2 3 4\n    python benchmarks/hyperspectral/deep_projected.py --protocol standard --depths 1 2 3\n\n``projected_study.py`` tests a projected quantum kernel (Huang et al. 2021) whose circuit has one\nlayer and a closed form, and ``projected_check.py`` shows that at the settings validation chooses\nit is an RBF kernel in another notation. This script repeats the layer: each layer is a Hadamard\non every qubit followed by the same nearest-neighbour phase unitary. From the second layer on\nthere is no closed form, and the one-qubit expectation values <X>, <Y>, <Z> are computed with the\nexact matrix-product-state simulator of ``qc4eo/mps.py`` (bond dimension 2**depth, nothing\ntruncated, one qubit per input: 200 on the held-out blocks, 197 on the standard sets).\n\nThe protocol is that of ``projected_study.py``, so the numbers can be set side by side: the same\nIndian Pines inputs, training draws, folds, grids of kernel width and C, and the same two classical\ncontrols on the same inputs. The grid of encoding scales is that study's five values with two\nadded between its steps, 0.1 and 0.4: a first run showed the validation accuracy of the deeper\ncircuits peaking at 0.2 and falling by 0.8, with nothing in between. (No test pixel of the held-out\nblocks had been scored when they were added.) For each depth the setting is chosen by\ncross-validation on the training pixels and saved before the test pixels are scored. Depth 1 uses\nthe closed form; restricted to the five scales of the earlier study, it and the controls must\nreproduce that study exactly, which the script checks.\n\nBeside the headline, every encoding scale is reported with its own best width and C, because the\nquestion has two parts: where on the scale axis the circuit stops being an RBF kernel, and what\nhappens to the accuracy there. For each depth and scale the script measures, on training pixels,\n\n* the distance of the kernel matrix from the nearest RBF kernel on the same inputs, as a share of\n  the kernel's own spread;\n* how much an expectation value differs between pixels, in units of the shot noise of one estimate\n  at 10,000 shots. This is where concentration shows: if a deep circuit sends every pixel to\n  nearly the same one-qubit states, nothing is left to measure;\n* the accuracy when every expectation value is sampled with 10,000 shots.\n\nThe simulation is exact and classical. A circuit of fixed depth on a chain is cheap to simulate\nwhether or not it has a closed form, so nothing here bears on quantum advantage. The shot model is\nindependent binomial sampling of each expectation value, without device noise.\n\nWrites ``indian_pines_deep_projected_<protocol>.json`` and, for the maps of training draw 0,\n``deep_projected_maps_<protocol>.npz`` (``--maps-only`` writes the maps from a finished run);\n``figures.py`` draws both.\n",
+  "paper": "Huang et al. 2021, Power of data in quantum machine learning",
+  "protocol": "standard",
+  "depths": [
+    1,
+    2,
+    3
+  ],
+  "coupling": 0.5,
+  "shots": 10000,
+  "grid": {
+    "encoding_scales": [
+      0.0125,
+      0.05,
+      0.1,
+      0.2,
+      0.4,
+      0.8,
+      3.2
+    ],
+    "encoding_scales_of_the_earlier_study": [
+      0.0125,
+      0.05,
+      0.2,
+      0.8,
+      3.2
+    ],
+    "width_multipliers": [
+      0.005,
+      0.05,
+      0.5,
+      5.0,
+      50.0,
+      500.0
+    ],
+    "C": [
+      0.1,
+      1.0,
+      10.0,
+      100.0,
+      1000.0,
+      10000.0
+    ]
+  },
+  "simulation": "Exact: the closed form at depth 1, a matrix product state of bond dimension 2**depth, without truncation, at larger depth.",
+  "reproduces_projected_study": {
+    "raw_rbf": true,
+    "polynomial_rbf": true,
+    "depth_1": true
+  },
+  "runs": [
+    {
+      "seed": 0,
+      "training_pixels": 695,
+      "test_pixels": 9671,
+      "inputs": 197,
+      "parameters": {
+        "raw_rbf": {
+          "encoding_scale": 0.0,
+          "width_multiplier": 0.5,
+          "C": 10.0,
+          "validation_accuracy": 97.12230215827337,
+          "by_scale": {
+            "0.0": {
+              "width_multiplier": 0.5,
+              "C": 10.0,
+              "validation_accuracy": 97.12230215827337
+            }
+          },
+          "on_the_earlier_grid": {
+            "encoding_scale": 0.0,
+            "width_multiplier": 0.5,
+            "C": 10.0
+          }
+        },
+        "polynomial_rbf": {
+          "encoding_scale": 0.0,
+          "width_multiplier": 0.5,
+          "C": 10.0,
+          "validation_accuracy": 97.2661870503597,
+          "by_scale": {
+            "0.0": {
+              "width_multiplier": 0.5,
+              "C": 10.0,
+              "validation_accuracy": 97.2661870503597
+            }
+          },
+          "on_the_earlier_grid": {
+            "encoding_scale": 0.0,
+            "width_multiplier": 0.5,
+            "C": 10.0
+          }
+        },
+        "depth_1": {
+          "encoding_scale": 0.2,
+          "width_multiplier": 5.0,
+          "C": 10.0,
+          "validation_accuracy": 97.84172661870504,
+          "by_scale": {
+            "0.0125": {
+              "width_multiplier": 500.0,
+              "C": 10.0,
+              "validation_accuracy": 97.2661870503597
+            },
+            "0.05": {
+              "width_multiplier": 50.0,
+              "C": 10.0,
+              "validation_accuracy": 97.2661870503597
+            },
+            "0.1": {
+              "width_multiplier": 5.0,
+              "C": 10.0,
+              "validation_accuracy": 97.41007194244604
+            },
+            "0.2": {
+              "width_multiplier": 5.0,
+              "C": 10.0,
+              "validation_accuracy": 97.84172661870504
+            },
+            "0.4": {
+              "width_multiplier": 5.0,
+              "C": 10.0,
+              "validation_accuracy": 96.97841726618705
+            },
+            "0.8": {
+              "width_multiplier": 0.5,
+              "C": 10.0,
+              "validation_accuracy": 96.83453237410072
+            },
+            "3.2": {
+              "width_multiplier": 0.5,
+              "C": 10.0,
+              "validation_accuracy": 83.45323741007195
+            }
+          },
+          "on_the_earlier_grid": {
+            "encoding_scale": 0.2,
+            "width_multiplier": 5.0,
+            "C": 10.0
+          }
+        },
+        "depth_2": {
+          "encoding_scale": 0.2,
+          "width_multiplier": 0.005,
+          "C": 10000.0,
+          "validation_accuracy": 97.84172661870504,
+          "by_scale": {
+            "0.0125": {
+              "width_multiplier": 500.0,
+              "C": 10.0,
+              "validation_accuracy": 97.12230215827337
+            },
+            "0.05": {
+              "width_multiplier": 50.0,
+              "C": 10.0,
+              "validation_accuracy": 97.41007194244604
+            },
+            "0.1": {
+              "width_multiplier": 0.05,
+              "C": 10000.0,
+              "validation_accuracy": 97.55395683453237
+            },
+            "0.2": {
+              "width_multiplier": 0.005,
+              "C": 10000.0,
+              "validation_accuracy": 97.84172661870504
+            },
+            "0.4": {
+              "width_multiplier": 0.005,
+              "C": 1000.0,
+              "validation_accuracy": 96.97841726618705
+            },
+            "0.8": {
+              "width_multiplier": 0.5,
+              "C": 10.0,
+              "validation_accuracy": 96.40287769784172
+            },
+            "3.2": {
+              "width_multiplier": 0.5,
+              "C": 10.0,
+              "validation_accuracy": 78.56115107913668
+            }
+          },
+          "on_the_earlier_grid": {
+            "encoding_scale": 0.2,
+            "width_multiplier": 0.005,
+            "C": 10000.0
+          }
+        },
+        "depth_3": {
+          "encoding_scale": 0.2,
+          "width_multiplier": 0.5,
+          "C": 10.0,
+          "validation_accuracy": 97.84172661870504,
+          "by_scale": {
+            "0.0125": {
+              "width_multiplier": 500.0,
+              "C": 10.0,
+              "validation_accuracy": 96.97841726618705
+            },
+            "0.05": {
+              "width_multiplier": 5.0,
+              "C": 10.0,
+              "validation_accuracy": 97.55395683453237
+            },
+            "0.1": {
+              "width_multiplier": 0.005,
+              "C": 10000.0,
+              "validation_accuracy": 97.55395683453237
+            },
+            "0.2": {
+              "width_multiplier": 0.5,
+              "C": 10.0,
+              "validation_accuracy": 97.84172661870504
+            },
+            "0.4": {
+              "width_multiplier": 0.005,
+              "C": 1000.0,
+              "validation_accuracy": 97.41007194244604
+            },
+            "0.8": {
+              "width_multiplier": 0.5,
+              "C": 10.0,
+              "validation_accuracy": 95.8273381294964
+            },
+            "3.2": {
+              "width_multiplier": 0.5,
+              "C": 10.0,
+              "validation_accuracy": 67.62589928057554
+            }
+          },
+          "on_the_earlier_grid": {
+            "encoding_scale": 0.2,
+            "width_multiplier": 0.5,
+            "C": 10.0
+          }
+        }
+      },
+      "scores": {
+        "raw_rbf": 96.47399441629614,
+        "polynomial_rbf": 96.5360355702616,
+        "depth_1": 96.61875710888222,
+        "depth_2": 95.33657326026264,
+        "depth_3": 96.31889153138249
+      },
+      "scores_on_the_earlier_grid": {
+        "raw_rbf": 96.47399441629614,
+        "polynomial_rbf": 96.5360355702616,
+        "depth_1": 96.61875710888222
+      },
+      "shot_scores": {
+        "depth_1": [
+          96.60841691655465,
+          96.61875710888222,
+          96.5877365318995
+        ],
+        "depth_2": [
+          95.36759383724537,
+          95.35725364491779,
+          95.30555268327991
+        ],
+        "depth_3": [
+          96.28787095439975,
+          96.33957191603764,
+          96.31889153138249
+        ]
+      },
+      "sweep": {
+        "raw_rbf": {
+          "0.0": {
+            "accuracy": 96.47399441629614,
+            "width_multiplier": 0.5,
+            "C": 10.0,
+            "validation_accuracy": 97.12230215827337
+          }
+        },
+        "polynomial_rbf": {
+          "0.0": {
+            "accuracy": 96.5360355702616,
+            "width_multiplier": 0.5,
+            "C": 10.0,
+            "validation_accuracy": 97.2661870503597
+          }
+        },
+        "depth_1": {
+          "0.0125": {
+            "accuracy": 96.6290973012098,
+            "width_multiplier": 500.0,
+            "C": 10.0,
+            "validation_accuracy": 97.2661870503597,
+            "accuracy_with_shots": 94.27153345052218,
+            "mean_gap_to_nearest_rbf_kernel": 0.0002838495916538566,
+            "kernel_value_spread": 0.1343659724437164,
+            "gap_percent_of_spread": 0.21125109764881603,
+            "variation_between_pixels": 0.01301289644502686,
+            "variation_in_units_of_shot_noise": 1.301289644502686
+          },
+          "0.05": {
+            "accuracy": 96.56705614724434,
+            "width_multiplier": 50.0,
+            "C": 10.0,
+            "validation_accuracy": 97.2661870503597,
+            "accuracy_with_shots": 96.39127287767552,
+            "mean_gap_to_nearest_rbf_kernel": 0.0015572986415617522,
+            "kernel_value_spread": 0.11878453727128803,
+            "gap_percent_of_spread": 1.3110280827251868,
+            "variation_between_pixels": 0.05685549254211834,
+            "variation_in_units_of_shot_noise": 5.685549254211834
+          },
+          "0.1": {
+            "accuracy": 96.57739633957192,
+            "width_multiplier": 5.0,
+            "C": 10.0,
+            "validation_accuracy": 97.41007194244604,
+            "accuracy_with_shots": 96.46365422396856,
+            "mean_gap_to_nearest_rbf_kernel": 0.006501958360748123,
+            "kernel_value_spread": 0.1201819588961248,
+            "gap_percent_of_spread": 5.4100951760720335,
+            "variation_between_pixels": 0.12064708420515945,
+            "variation_in_units_of_shot_noise": 12.064708420515945
+          },
+          "0.2": {
+            "accuracy": 96.61875710888222,
+            "width_multiplier": 5.0,
+            "C": 10.0,
+            "validation_accuracy": 97.84172661870504,
+            "accuracy_with_shots": 96.55671595491677,
+            "mean_gap_to_nearest_rbf_kernel": 0.011962735135181318,
+            "kernel_value_spread": 0.09122344178655782,
+            "gap_percent_of_spread": 13.11366344099514,
+            "variation_between_pixels": 0.24072074433521265,
+            "variation_in_units_of_shot_noise": 24.072074433521266
+          },
+          "0.4": {
+            "accuracy": 96.38093268534794,
+            "width_multiplier": 5.0,
+            "C": 10.0,
+            "validation_accuracy": 96.97841726618705,
+            "accuracy_with_shots": 96.34991210836522,
+            "mean_gap_to_nearest_rbf_kernel": 0.003475689132162527,
+            "kernel_value_spread": 0.029647192104370678,
+            "gap_percent_of_spread": 11.723501908466167,
+            "variation_between_pixels": 0.39139383350254164,
+            "variation_in_units_of_shot_noise": 39.139383350254164
+          },
+          "0.8": {
+            "accuracy": 95.61575845310723,
+            "width_multiplier": 0.5,
+            "C": 10.0,
+            "validation_accuracy": 96.83453237410072,
+            "accuracy_with_shots": 95.66745941474511,
+            "mean_gap_to_nearest_rbf_kernel": 0.10013173581993569,
+            "kernel_value_spread": 0.062237514098578625,
+            "gap_percent_of_spread": 160.8864641690798,
+            "variation_between_pixels": 0.4801212642799188,
+            "variation_in_units_of_shot_noise": 48.01212642799188
+          },
+          "3.2": {
+            "accuracy": 82.34929169682556,
+            "width_multiplier": 0.5,
+            "C": 10.0,
+            "validation_accuracy": 83.45323741007195,
+            "accuracy_with_shots": 82.33895150449798,
+            "mean_gap_to_nearest_rbf_kernel": 0.11717685226265374,
+            "kernel_value_spread": 0.04150500141304306,
+            "gap_percent_of_spread": 282.31983682291985,
+            "variation_between_pixels": 0.42524004741406746,
+            "variation_in_units_of_shot_noise": 42.52400474140675
+          }
+        },
+        "depth_2": {
+          "0.0125": {
+            "accuracy": 96.48433460862373,
+            "width_multiplier": 500.0,
+            "C": 10.0,
+            "validation_accuracy": 97.12230215827337,
+            "accuracy_with_shots": 92.68948402440286,
+            "mean_gap_to_nearest_rbf_kernel": 0.0007801911888857947,
+            "kernel_value_spread": 0.13227501864422372,
+            "gap_percent_of_spread": 0.5898250454866707,
+            "variation_between_pixels": 0.0091299752211545,
+            "variation_in_units_of_shot_noise": 0.9129975221154499
+          },
+          "0.05": {
+            "accuracy": 96.52569537793403,
+            "width_multiplier": 50.0,
+            "C": 10.0,
+            "validation_accuracy": 97.41007194244604,
+            "accuracy_with_shots": 96.36025230069279,
+            "mean_gap_to_nearest_rbf_kernel": 0.006233444184480937,
+            "kernel_value_spread": 0.12864262100066026,
+            "gap_percent_of_spread": 4.845551292404828,
+            "variation_between_pixels": 0.043748770026728244,
+            "variation_in_units_of_shot_noise": 4.374877002672824
+          },
+          "0.1": {
+            "accuracy": 96.21548960810671,
+            "width_multiplier": 0.05,
+            "C": 10000.0,
+            "validation_accuracy": 97.55395683453237,
+            "accuracy_with_shots": 95.93630441526213,
+            "mean_gap_to_nearest_rbf_kernel": 0.00031148258181935124,
+            "kernel_value_spread": 0.0018774787827911495,
+            "gap_percent_of_spread": 16.5904714702707,
+            "variation_between_pixels": 0.09750194572698204,
+            "variation_in_units_of_shot_noise": 9.750194572698204
+          },
+          "0.2": {
+            "accuracy": 95.33657326026264,
+            "width_multiplier": 0.005,
+            "C": 10000.0,
+            "validation_accuracy": 97.84172661870504,
+            "accuracy_with_shots": 95.37793402957296,
+            "mean_gap_to_nearest_rbf_kernel": 0.0002154741207233006,
+            "kernel_value_spread": 0.0005778743991385004,
+            "gap_percent_of_spread": 37.28736227881544,
+            "variation_between_pixels": 0.19762058992771142,
+            "variation_in_units_of_shot_noise": 19.76205899277114
+          },
+          "0.4": {
+            "accuracy": 94.57139902802192,
+            "width_multiplier": 0.005,
+            "C": 1000.0,
+            "validation_accuracy": 96.97841726618705,
+            "accuracy_with_shots": 94.54037845103919,
+            "mean_gap_to_nearest_rbf_kernel": 0.0009042439340162295,
+            "kernel_value_spread": 0.000979412358475761,
+            "gap_percent_of_spread": 92.32515050386799,
+            "variation_between_pixels": 0.3119948759928566,
+            "variation_in_units_of_shot_noise": 31.199487599285657
+          },
+          "0.8": {
+            "accuracy": 94.61275979733223,
+            "width_multiplier": 0.5,
+            "C": 10.0,
+            "validation_accuracy": 96.40287769784172,
+            "accuracy_with_shots": 94.55071864336676,
+            "mean_gap_to_nearest_rbf_kernel": 0.09344469898454603,
+            "kernel_value_spread": 0.045252126901786184,
+            "gap_percent_of_spread": 206.49791597056978,
+            "variation_between_pixels": 0.3750894634716834,
+            "variation_in_units_of_shot_noise": 37.50894634716834
+          },
+          "3.2": {
+            "accuracy": 78.16151380415675,
+            "width_multiplier": 0.5,
+            "C": 10.0,
+            "validation_accuracy": 78.56115107913668,
+            "accuracy_with_shots": 78.28559611208769,
+            "mean_gap_to_nearest_rbf_kernel": 0.11060147484359853,
+            "kernel_value_spread": 0.03156245589250446,
+            "gap_percent_of_spread": 350.421004057116,
+            "variation_between_pixels": 0.36753872068613275,
+            "variation_in_units_of_shot_noise": 36.753872068613276
+          }
+        },
+        "depth_3": {
+          "0.0125": {
+            "accuracy": 96.28787095439975,
+            "width_multiplier": 500.0,
+            "C": 10.0,
+            "validation_accuracy": 96.97841726618705,
+            "accuracy_with_shots": 95.06772825974564,
+            "mean_gap_to_nearest_rbf_kernel": 0.0002473671756367097,
+            "kernel_value_spread": 0.07479742825595402,
+            "gap_percent_of_spread": 0.3307161508150099,
+            "variation_between_pixels": 0.0184128096733473,
+            "variation_in_units_of_shot_noise": 1.8412809673347301
+          },
+          "0.05": {
+            "accuracy": 96.51535518560645,
+            "width_multiplier": 5.0,
+            "C": 10.0,
+            "validation_accuracy": 97.55395683453237,
+            "accuracy_with_shots": 96.55671595491677,
+            "mean_gap_to_nearest_rbf_kernel": 0.008506870963976176,
+            "kernel_value_spread": 0.10710248933812312,
+            "gap_percent_of_spread": 7.942738788376748,
+            "variation_between_pixels": 0.08588673234414472,
+            "variation_in_units_of_shot_noise": 8.588673234414472
+          },
+          "0.1": {
+            "accuracy": 96.21548960810671,
+            "width_multiplier": 0.005,
+            "C": 10000.0,
+            "validation_accuracy": 97.55395683453237,
+            "accuracy_with_shots": 96.18446903112398,
+            "mean_gap_to_nearest_rbf_kernel": 0.00015735798961332917,
+            "kernel_value_spread": 0.0005558893695024875,
+            "gap_percent_of_spread": 28.307429184005116,
+            "variation_between_pixels": 0.1756796905165553,
+            "variation_in_units_of_shot_noise": 17.56796905165553
+          },
+          "0.2": {
+            "accuracy": 96.31889153138249,
+            "width_multiplier": 0.5,
+            "C": 10.0,
+            "validation_accuracy": 97.84172661870504,
+            "accuracy_with_shots": 96.28787095439975,
+            "mean_gap_to_nearest_rbf_kernel": 0.050278685318702374,
+            "kernel_value_spread": 0.06692311465529349,
+            "gap_percent_of_spread": 75.12902765759935,
+            "variation_between_pixels": 0.2965513571029604,
+            "variation_in_units_of_shot_noise": 29.655135710296037
+          },
+          "0.4": {
+            "accuracy": 95.23317133698687,
+            "width_multiplier": 0.005,
+            "C": 1000.0,
+            "validation_accuracy": 97.41007194244604,
+            "accuracy_with_shots": 95.20215076000413,
+            "mean_gap_to_nearest_rbf_kernel": 0.00196269671304663,
+            "kernel_value_spread": 0.0011420791505504881,
+            "gap_percent_of_spread": 171.8529501305229,
+            "variation_between_pixels": 0.38543672872641865,
+            "variation_in_units_of_shot_noise": 38.543672872641864
+          },
+          "0.8": {
+            "accuracy": 94.6748009512977,
+            "width_multiplier": 0.5,
+            "C": 10.0,
+            "validation_accuracy": 95.8273381294964,
+            "accuracy_with_shots": 94.69548133595285,
+            "mean_gap_to_nearest_rbf_kernel": 0.10736541986212528,
+            "kernel_value_spread": 0.04306086809443896,
+            "gap_percent_of_spread": 249.33408129779633,
+            "variation_between_pixels": 0.39342499838262707,
+            "variation_in_units_of_shot_noise": 39.342499838262704
+          },
+          "3.2": {
+            "accuracy": 63.08551339054907,
+            "width_multiplier": 0.5,
+            "C": 10.0,
+            "validation_accuracy": 67.62589928057554,
+            "accuracy_with_shots": 63.0234722365836,
+            "mean_gap_to_nearest_rbf_kernel": 0.11109434159014203,
+            "kernel_value_spread": 0.030799003096098933,
+            "gap_percent_of_spread": 360.707589279776,
+            "variation_between_pixels": 0.3450600875670071,
+            "variation_in_units_of_shot_noise": 34.50600875670071
+          }
+        }
+      }
+    }
+  ],
+  "summary": {
+    "raw_rbf": {
+      "mean": 96.47399441629614,
+      "std": 0.0,
+      "values": [
+        96.47399441629614
+      ],
+      "chosen_scales": [
+        0.0
+      ]
+    },
+    "polynomial_rbf": {
+      "mean": 96.5360355702616,
+      "std": 0.0,
+      "values": [
+        96.5360355702616
+      ],
+      "chosen_scales": [
+        0.0
+      ]
+    },
+    "depth_1": {
+      "mean": 96.61875710888222,
+      "std": 0.0,
+      "values": [
+        96.61875710888222
+      ],
+      "chosen_scales": [
+        0.2
+      ],
+      "with_shots": {
+        "mean": 96.60497018577878,
+        "std": 0.0,
+        "values": [
+          [
+            96.60841691655465,
+            96.61875710888222,
+            96.5877365318995
+          ]
+        ]
+      },
+      "bond_dimension": 2
+    },
+    "depth_2": {
+      "mean": 95.33657326026264,
+      "std": 0.0,
+      "values": [
+        95.33657326026264
+      ],
+      "chosen_scales": [
+        0.2
+      ],
+      "with_shots": {
+        "mean": 95.34346672181437,
+        "std": 0.0,
+        "values": [
+          [
+            95.36759383724537,
+            95.35725364491779,
+            95.30555268327991
+          ]
+        ]
+      },
+      "bond_dimension": 4
+    },
+    "depth_3": {
+      "mean": 96.31889153138249,
+      "std": 0.0,
+      "values": [
+        96.31889153138249
+      ],
+      "chosen_scales": [
+        0.2
+      ],
+      "with_shots": {
+        "mean": 96.31544480060661,
+        "std": 0.0,
+        "values": [
+          [
+            96.28787095439975,
+            96.33957191603764,
+            96.31889153138249
+          ]
+        ]
+      },
+      "bond_dimension": 8
+    }
+  },
+  "sweep": {
+    "depth_1": {
+      "0.0125": {
+        "accuracy": {
+          "mean": 96.6290973012098,
+          "std": 0.0
+        },
+        "accuracy_with_shots": {
+          "mean": 94.27153345052218,
+          "std": 0.0
+        },
+        "gap_percent_of_spread": {
+          "mean": 0.21125109764881603,
+          "std": 0.0
+        },
+        "variation_in_units_of_shot_noise": {
+          "mean": 1.301289644502686,
+          "std": 0.0
+        }
+      },
+      "0.05": {
+        "accuracy": {
+          "mean": 96.56705614724434,
+          "std": 0.0
+        },
+        "accuracy_with_shots": {
+          "mean": 96.39127287767552,
+          "std": 0.0
+        },
+        "gap_percent_of_spread": {
+          "mean": 1.3110280827251868,
+          "std": 0.0
+        },
+        "variation_in_units_of_shot_noise": {
+          "mean": 5.685549254211834,
+          "std": 0.0
+        }
+      },
+      "0.1": {
+        "accuracy": {
+          "mean": 96.57739633957192,
+          "std": 0.0
+        },
+        "accuracy_with_shots": {
+          "mean": 96.46365422396856,
+          "std": 0.0
+        },
+        "gap_percent_of_spread": {
+          "mean": 5.4100951760720335,
+          "std": 0.0
+        },
+        "variation_in_units_of_shot_noise": {
+          "mean": 12.064708420515945,
+          "std": 0.0
+        }
+      },
+      "0.2": {
+        "accuracy": {
+          "mean": 96.61875710888222,
+          "std": 0.0
+        },
+        "accuracy_with_shots": {
+          "mean": 96.55671595491677,
+          "std": 0.0
+        },
+        "gap_percent_of_spread": {
+          "mean": 13.11366344099514,
+          "std": 0.0
+        },
+        "variation_in_units_of_shot_noise": {
+          "mean": 24.072074433521266,
+          "std": 0.0
+        }
+      },
+      "0.4": {
+        "accuracy": {
+          "mean": 96.38093268534794,
+          "std": 0.0
+        },
+        "accuracy_with_shots": {
+          "mean": 96.34991210836522,
+          "std": 0.0
+        },
+        "gap_percent_of_spread": {
+          "mean": 11.723501908466167,
+          "std": 0.0
+        },
+        "variation_in_units_of_shot_noise": {
+          "mean": 39.139383350254164,
+          "std": 0.0
+        }
+      },
+      "0.8": {
+        "accuracy": {
+          "mean": 95.61575845310723,
+          "std": 0.0
+        },
+        "accuracy_with_shots": {
+          "mean": 95.66745941474511,
+          "std": 0.0
+        },
+        "gap_percent_of_spread": {
+          "mean": 160.8864641690798,
+          "std": 0.0
+        },
+        "variation_in_units_of_shot_noise": {
+          "mean": 48.01212642799188,
+          "std": 0.0
+        }
+      },
+      "3.2": {
+        "accuracy": {
+          "mean": 82.34929169682556,
+          "std": 0.0
+        },
+        "accuracy_with_shots": {
+          "mean": 82.33895150449798,
+          "std": 0.0
+        },
+        "gap_percent_of_spread": {
+          "mean": 282.31983682291985,
+          "std": 0.0
+        },
+        "variation_in_units_of_shot_noise": {
+          "mean": 42.52400474140675,
+          "std": 0.0
+        }
+      }
+    },
+    "depth_2": {
+      "0.0125": {
+        "accuracy": {
+          "mean": 96.48433460862373,
+          "std": 0.0
+        },
+        "accuracy_with_shots": {
+          "mean": 92.68948402440286,
+          "std": 0.0
+        },
+        "gap_percent_of_spread": {
+          "mean": 0.5898250454866707,
+          "std": 0.0
+        },
+        "variation_in_units_of_shot_noise": {
+          "mean": 0.9129975221154499,
+          "std": 0.0
+        }
+      },
+      "0.05": {
+        "accuracy": {
+          "mean": 96.52569537793403,
+          "std": 0.0
+        },
+        "accuracy_with_shots": {
+          "mean": 96.36025230069279,
+          "std": 0.0
+        },
+        "gap_percent_of_spread": {
+          "mean": 4.845551292404828,
+          "std": 0.0
+        },
+        "variation_in_units_of_shot_noise": {
+          "mean": 4.374877002672824,
+          "std": 0.0
+        }
+      },
+      "0.1": {
+        "accuracy": {
+          "mean": 96.21548960810671,
+          "std": 0.0
+        },
+        "accuracy_with_shots": {
+          "mean": 95.93630441526213,
+          "std": 0.0
+        },
+        "gap_percent_of_spread": {
+          "mean": 16.5904714702707,
+          "std": 0.0
+        },
+        "variation_in_units_of_shot_noise": {
+          "mean": 9.750194572698204,
+          "std": 0.0
+        }
+      },
+      "0.2": {
+        "accuracy": {
+          "mean": 95.33657326026264,
+          "std": 0.0
+        },
+        "accuracy_with_shots": {
+          "mean": 95.37793402957296,
+          "std": 0.0
+        },
+        "gap_percent_of_spread": {
+          "mean": 37.28736227881544,
+          "std": 0.0
+        },
+        "variation_in_units_of_shot_noise": {
+          "mean": 19.76205899277114,
+          "std": 0.0
+        }
+      },
+      "0.4": {
+        "accuracy": {
+          "mean": 94.57139902802192,
+          "std": 0.0
+        },
+        "accuracy_with_shots": {
+          "mean": 94.54037845103919,
+          "std": 0.0
+        },
+        "gap_percent_of_spread": {
+          "mean": 92.32515050386799,
+          "std": 0.0
+        },
+        "variation_in_units_of_shot_noise": {
+          "mean": 31.199487599285657,
+          "std": 0.0
+        }
+      },
+      "0.8": {
+        "accuracy": {
+          "mean": 94.61275979733223,
+          "std": 0.0
+        },
+        "accuracy_with_shots": {
+          "mean": 94.55071864336676,
+          "std": 0.0
+        },
+        "gap_percent_of_spread": {
+          "mean": 206.49791597056978,
+          "std": 0.0
+        },
+        "variation_in_units_of_shot_noise": {
+          "mean": 37.50894634716834,
+          "std": 0.0
+        }
+      },
+      "3.2": {
+        "accuracy": {
+          "mean": 78.16151380415675,
+          "std": 0.0
+        },
+        "accuracy_with_shots": {
+          "mean": 78.28559611208769,
+          "std": 0.0
+        },
+        "gap_percent_of_spread": {
+          "mean": 350.421004057116,
+          "std": 0.0
+        },
+        "variation_in_units_of_shot_noise": {
+          "mean": 36.753872068613276,
+          "std": 0.0
+        }
+      }
+    },
+    "depth_3": {
+      "0.0125": {
+        "accuracy": {
+          "mean": 96.28787095439975,
+          "std": 0.0
+        },
+        "accuracy_with_shots": {
+          "mean": 95.06772825974564,
+          "std": 0.0
+        },
+        "gap_percent_of_spread": {
+          "mean": 0.3307161508150099,
+          "std": 0.0
+        },
+        "variation_in_units_of_shot_noise": {
+          "mean": 1.8412809673347301,
+          "std": 0.0
+        }
+      },
+      "0.05": {
+        "accuracy": {
+          "mean": 96.51535518560645,
+          "std": 0.0
+        },
+        "accuracy_with_shots": {
+          "mean": 96.55671595491677,
+          "std": 0.0
+        },
+        "gap_percent_of_spread": {
+          "mean": 7.942738788376748,
+          "std": 0.0
+        },
+        "variation_in_units_of_shot_noise": {
+          "mean": 8.588673234414472,
+          "std": 0.0
+        }
+      },
+      "0.1": {
+        "accuracy": {
+          "mean": 96.21548960810671,
+          "std": 0.0
+        },
+        "accuracy_with_shots": {
+          "mean": 96.18446903112398,
+          "std": 0.0
+        },
+        "gap_percent_of_spread": {
+          "mean": 28.307429184005116,
+          "std": 0.0
+        },
+        "variation_in_units_of_shot_noise": {
+          "mean": 17.56796905165553,
+          "std": 0.0
+        }
+      },
+      "0.2": {
+        "accuracy": {
+          "mean": 96.31889153138249,
+          "std": 0.0
+        },
+        "accuracy_with_shots": {
+          "mean": 96.28787095439975,
+          "std": 0.0
+        },
+        "gap_percent_of_spread": {
+          "mean": 75.12902765759935,
+          "std": 0.0
+        },
+        "variation_in_units_of_shot_noise": {
+          "mean": 29.655135710296037,
+          "std": 0.0
+        }
+      },
+      "0.4": {
+        "accuracy": {
+          "mean": 95.23317133698687,
+          "std": 0.0
+        },
+        "accuracy_with_shots": {
+          "mean": 95.20215076000413,
+          "std": 0.0
+        },
+        "gap_percent_of_spread": {
+          "mean": 171.8529501305229,
+          "std": 0.0
+        },
+        "variation_in_units_of_shot_noise": {
+          "mean": 38.543672872641864,
+          "std": 0.0
+        }
+      },
+      "0.8": {
+        "accuracy": {
+          "mean": 94.6748009512977,
+          "std": 0.0
+        },
+        "accuracy_with_shots": {
+          "mean": 94.69548133595285,
+          "std": 0.0
+        },
+        "gap_percent_of_spread": {
+          "mean": 249.33408129779633,
+          "std": 0.0
+        },
+        "variation_in_units_of_shot_noise": {
+          "mean": 39.342499838262704,
+          "std": 0.0
+        }
+      },
+      "3.2": {
+        "accuracy": {
+          "mean": 63.08551339054907,
+          "std": 0.0
+        },
+        "accuracy_with_shots": {
+          "mean": 63.0234722365836,
+          "std": 0.0
+        },
+        "gap_percent_of_spread": {
+          "mean": 360.707589279776,
+          "std": 0.0
+        },
+        "variation_in_units_of_shot_noise": {
+          "mean": 34.50600875670071,
+          "std": 0.0
+        }
+      }
+    }
+  },
+  "seconds": 317.4
+}

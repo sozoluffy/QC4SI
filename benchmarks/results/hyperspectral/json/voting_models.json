@@ -1,0 +1,690 @@
+{
+  "method": "Edge-aware (bilateral) voting of each model's hard predictions, guided by eight whitened principal components",
+  "paper": "Tomasi & Manduchi 1998, Bilateral filtering for gray and color images",
+  "rule": "Every model is voted with the setting and guide that the training folds chose for the SVM of the same scene, protocol, and training draw. Nothing is chosen for the other models, and no test label is used before scoring.",
+  "caveats": "One training draw per model, so a paired change without a spread. The setting was chosen for the SVM's errors, not for each model's. Only maps with a prediction for every pixel are used.",
+  "protocols": {
+    "pavia_u": {
+      "title": "Pavia University, held-out blocks",
+      "protocol": "100 training pixels per class from the training blocks, training draw 0; scored on the labelled pixels of the held-out blocks",
+      "classes": 9,
+      "test_pixels": 30534,
+      "setting": {
+        "radius_in_pixels": 42,
+        "range_scale": 0.5,
+        "guide_features": "mean3",
+        "chosen_by": "the training folds of pavia_bilateral_transfer.py, for its SVM"
+      },
+      "reproduces_the_voted_svm_map_of_that_run": true,
+      "models": {
+        "quantum_kernel_product": {
+          "label": "Quantum kernel SVM, no entanglement",
+          "family": "gate",
+          "before": 65.73000589506779,
+          "after": 75.59114429815943,
+          "gain": 9.861138403091644,
+          "mean_class_accuracy_before": 78.94568049782804,
+          "mean_class_accuracy_after": 89.51499205354895,
+          "pixels_changed_percent": 35.891996142719385
+        },
+        "svm_reduced": {
+          "label": "SVM (RBF), 8 PCA features",
+          "family": "classical",
+          "before": 65.89375777821445,
+          "after": 75.99397393070021,
+          "gain": 10.100216152485757,
+          "mean_class_accuracy_before": 79.0866906130879,
+          "mean_class_accuracy_after": 89.6013538217018,
+          "pixels_changed_percent": 36.159250585480095
+        },
+        "tt_mlp_rank4": {
+          "label": "Tensor-train MLP (rank 4), all bands",
+          "family": "inspired",
+          "before": 63.72895788301565,
+          "after": 71.79537564681993,
+          "gain": 8.066417763804282,
+          "mean_class_accuracy_before": 76.73827628957672,
+          "mean_class_accuracy_after": 84.20971234583155,
+          "pixels_changed_percent": 35.14740322358452
+        },
+        "circuit_classifier": {
+          "label": "Circuit classifier (QNN)",
+          "family": "gate",
+          "before": 63.02482478548503,
+          "after": 72.05737865985459,
+          "gain": 9.032553874369562,
+          "mean_class_accuracy_before": 74.5032937134321,
+          "mean_class_accuracy_after": 81.68132936326397,
+          "pixels_changed_percent": 38.968866235018595
+        },
+        "quantum_extreme_learning": {
+          "label": "Quantum extreme learning",
+          "family": "gate",
+          "before": 59.70393659527085,
+          "after": 71.72659985589834,
+          "gain": 12.022663260627496,
+          "mean_class_accuracy_before": 74.325183600386,
+          "mean_class_accuracy_after": 83.60465374338469,
+          "pixels_changed_percent": 40.08265601322496
+        },
+        "qubo_svm_ensemble": {
+          "label": "QUBO SVM ensemble",
+          "family": "annealing",
+          "before": 66.32606274972161,
+          "after": 69.1229449138665,
+          "gain": 2.7968821641448898,
+          "mean_class_accuracy_before": 70.1267355250663,
+          "mean_class_accuracy_after": 67.46619614997284,
+          "pixels_changed_percent": 33.027276484364236
+        },
+        "quantum_kernel_zz": {
+          "label": "Quantum kernel SVM, ZZ feature map",
+          "family": "gate",
+          "before": 59.95938953297963,
+          "after": 69.67642627890221,
+          "gain": 9.717036745922584,
+          "mean_class_accuracy_before": 73.42575344828619,
+          "mean_class_accuracy_after": 82.32804492622262,
+          "pixels_changed_percent": 40.36162005785921
+        },
+        "mlp_reduced": {
+          "label": "MLP, 8 PCA features, equal parameters",
+          "family": "classical",
+          "before": 59.05875417567302,
+          "after": 68.84784175018012,
+          "gain": 9.7890875745071,
+          "mean_class_accuracy_before": 68.53250449299665,
+          "mean_class_accuracy_after": 75.87169684643654,
+          "pixels_changed_percent": 37.24824355971897
+        },
+        "mps_classifier": {
+          "label": "Matrix product state, all bands",
+          "family": "inspired",
+          "before": 63.990960896050304,
+          "after": 70.80958931027706,
+          "gain": 6.818628414226758,
+          "mean_class_accuracy_before": 75.19104637199243,
+          "mean_class_accuracy_after": 79.02227573733646,
+          "pixels_changed_percent": 35.261055241768844
+        },
+        "qubo_band_selection": {
+          "label": "QUBO band selection (12 bands) + SVM",
+          "family": "annealing",
+          "before": 54.162572869588,
+          "after": 57.080631427261416,
+          "gain": 2.918058557673419,
+          "mean_class_accuracy_before": 74.73886307487646,
+          "mean_class_accuracy_after": 80.06270187080564,
+          "pixels_changed_percent": 35.725306516049045
+        },
+        "coreset_qubo_svm": {
+          "label": "Coreset + weighted QUBO SVM",
+          "family": "annealing",
+          "before": 65.6022794262134,
+          "after": 70.07270583611711,
+          "gain": 4.470426409903709,
+          "mean_class_accuracy_before": 68.68741014126914,
+          "mean_class_accuracy_after": 68.96604747934157,
+          "pixels_changed_percent": 28.902741424438627
+        },
+        "svm_all_bands": {
+          "label": "SVM (RBF), all bands",
+          "family": "classical",
+          "before": 55.93764328289775,
+          "after": 57.25420842339687,
+          "gain": 1.3165651404991152,
+          "mean_class_accuracy_before": 81.59174515846695,
+          "mean_class_accuracy_after": 84.43160106189681,
+          "pixels_changed_percent": 28.83937181429949
+        },
+        "qboost": {
+          "label": "QBoost on selected bands",
+          "family": "annealing",
+          "before": 43.2075718870767,
+          "after": 44.44553612366542,
+          "gain": 1.2379642365887165,
+          "mean_class_accuracy_before": 60.87742123079125,
+          "mean_class_accuracy_after": 64.95679464409743,
+          "pixels_changed_percent": 37.958396473343434
+        },
+        "adaboost_stump_all": {
+          "label": "AdaBoost, decision stumps, all bands",
+          "family": "classical",
+          "before": 39.75240715268225,
+          "after": 41.77638042837493,
+          "gain": 2.0239732756926756,
+          "mean_class_accuracy_before": 44.04919331163042,
+          "mean_class_accuracy_after": 48.421876339688275,
+          "pixels_changed_percent": 41.98236671717868
+        },
+        "adaboost_tree_all": {
+          "label": "AdaBoost, depth-3 trees, all bands",
+          "family": "classical",
+          "before": 59.229056134145544,
+          "after": 65.7005305561014,
+          "gain": 6.471474421955854,
+          "mean_class_accuracy_before": 70.63990768997206,
+          "mean_class_accuracy_after": 73.06706669050077,
+          "pixels_changed_percent": 38.71883179501309
+        },
+        "gradient_boosting_all": {
+          "label": "Gradient boosting, all bands",
+          "family": "classical",
+          "before": 51.64734394445536,
+          "after": 48.742385537433684,
+          "gain": -2.904958407021674,
+          "mean_class_accuracy_before": 71.88227945745247,
+          "mean_class_accuracy_after": 74.9702714868089,
+          "pixels_changed_percent": 36.65449786471966
+        },
+        "hist_gradient_boosting_all": {
+          "label": "Histogram gradient boosting, all bands",
+          "family": "classical",
+          "before": 52.0665487653108,
+          "after": 51.319840178162046,
+          "gain": -0.7467085871487527,
+          "mean_class_accuracy_before": 72.731920324686,
+          "mean_class_accuracy_after": 75.73429688681327,
+          "pixels_changed_percent": 35.33269045323047
+        },
+        "adaboost_tree_angles": {
+          "label": "AdaBoost, depth-3 trees, 8 PCA features",
+          "family": "classical",
+          "before": 61.76393528525578,
+          "after": 67.82275496168207,
+          "gain": 6.058819676426282,
+          "mean_class_accuracy_before": 69.8892893049821,
+          "mean_class_accuracy_after": 67.84421571641336,
+          "pixels_changed_percent": 37.37360517977683
+        },
+        "gradient_boosting_angles": {
+          "label": "Gradient boosting, 8 PCA features",
+          "family": "classical",
+          "before": 61.33490535141154,
+          "after": 66.82386847448745,
+          "gain": 5.488963123075912,
+          "mean_class_accuracy_before": 73.3215448815964,
+          "mean_class_accuracy_after": 76.3833181665357,
+          "pixels_changed_percent": 38.45915415346467
+        },
+        "adaboost_mlp_angles": {
+          "label": "AdaBoost, MLPs of equal parameter count, 8 PCA features",
+          "family": "classical",
+          "before": 56.73020239732757,
+          "after": 69.94170432959979,
+          "gain": 13.21150193227222,
+          "mean_class_accuracy_before": 64.62187253395727,
+          "mean_class_accuracy_after": 68.65055050122588,
+          "pixels_changed_percent": 40.12191761950682
+        },
+        "adaboost_mlp4_angles": {
+          "label": "AdaBoost, MLPs of equal read-out width, 8 PCA features",
+          "family": "classical",
+          "before": 42.84404270649112,
+          "after": 33.3202331826816,
+          "gain": -9.523809523809526,
+          "mean_class_accuracy_before": 56.329048432324726,
+          "mean_class_accuracy_after": 56.01229171861952,
+          "pixels_changed_percent": 42.56095880975341
+        },
+        "adaboost_circuit_angles": {
+          "label": "AdaBoost, 4-qubit circuits, 8 PCA features",
+          "family": "gate",
+          "before": 62.39929259186481,
+          "after": 73.72437283028755,
+          "gain": 11.325080238422743,
+          "mean_class_accuracy_before": 70.29029029236432,
+          "mean_class_accuracy_after": 78.67700699066285,
+          "pixels_changed_percent": 41.57115305138449
+        },
+        "bagged_mlp_angles": {
+          "label": "Bagging, MLPs of equal parameter count, 8 PCA features",
+          "family": "classical",
+          "before": 66.42103884194668,
+          "after": 72.91543852754306,
+          "gain": 6.4943996855963775,
+          "mean_class_accuracy_before": 66.80498211106654,
+          "mean_class_accuracy_after": 69.92784936058749,
+          "pixels_changed_percent": 31.519493043118885
+        },
+        "bagged_mlp4_angles": {
+          "label": "Bagging, MLPs of equal read-out width, 8 PCA features",
+          "family": "classical",
+          "before": 61.24975437217528,
+          "after": 73.0267898080828,
+          "gain": 11.777035435907514,
+          "mean_class_accuracy_before": 68.4831835230397,
+          "mean_class_accuracy_after": 74.94868967007315,
+          "pixels_changed_percent": 35.96363135418102
+        },
+        "bagged_circuit_angles": {
+          "label": "Bagging, 4-qubit circuits, 8 PCA features",
+          "family": "gate",
+          "before": 63.02809982314797,
+          "after": 71.80520075980874,
+          "gain": 8.777100936660773,
+          "mean_class_accuracy_before": 70.36176730980962,
+          "mean_class_accuracy_after": 74.01594371084747,
+          "pixels_changed_percent": 34.25747348119575
+        }
+      },
+      "summary": {
+        "models": 25,
+        "mean_before": 58.59173380493877,
+        "mean_after": 64.45575424117378,
+        "mean_gain": 5.864020436235016,
+        "smallest_gain": -9.523809523809526,
+        "largest_gain": 13.21150193227222,
+        "models_gaining": 22,
+        "models_losing": 3
+      },
+      "by_family": {
+        "gate": {
+          "models": 6,
+          "mean_gain": 10.1225955765158,
+          "smallest_gain": 8.777100936660773,
+          "largest_gain": 12.022663260627496,
+          "models_gaining": 6
+        },
+        "classical": {
+          "models": 13,
+          "mean_gain": 4.581273838495297,
+          "smallest_gain": -9.523809523809526,
+          "largest_gain": 13.21150193227222,
+          "models_gaining": 10
+        },
+        "inspired": {
+          "models": 2,
+          "mean_gain": 7.44252308901552,
+          "smallest_gain": 6.818628414226758,
+          "largest_gain": 8.066417763804282,
+          "models_gaining": 2
+        },
+        "annealing": {
+          "models": 4,
+          "mean_gain": 2.8558328420776835,
+          "smallest_gain": 1.2379642365887165,
+          "largest_gain": 4.470426409903709,
+          "models_gaining": 4
+        }
+      }
+    },
+    "indian_pines": {
+      "title": "Indian Pines, held-out blocks",
+      "protocol": "100 training pixels per class from the training blocks, training draw 0; scored on the labelled pixels of the held-out blocks",
+      "classes": 9,
+      "test_pixels": 5545,
+      "setting": {
+        "radius_in_pixels": 4,
+        "range_scale": 1.0,
+        "guide_features": "mean3",
+        "chosen_by": "the training folds of bilateral_vote.py, for its SVM"
+      },
+      "reproduces_the_voted_svm_map_of_that_run": true,
+      "models": {
+        "svm_all_bands": {
+          "label": "SVM (RBF), all bands",
+          "family": "classical",
+          "before": 64.95942290351668,
+          "after": 70.98286744815148,
+          "gain": 6.023444544634799,
+          "mean_class_accuracy_before": 64.96166462466374,
+          "mean_class_accuracy_after": 70.70629041645847,
+          "pixels_changed_percent": 30.663133577931784
+        },
+        "tt_mlp_rank4": {
+          "label": "Tensor-train MLP (rank 4), all bands",
+          "family": "inspired",
+          "before": 62.14607754733995,
+          "after": 68.81875563570784,
+          "gain": 6.6726780883678956,
+          "mean_class_accuracy_before": 65.79931851623142,
+          "mean_class_accuracy_after": 73.14965053314336,
+          "pixels_changed_percent": 32.84413643158038
+        },
+        "qubo_band_selection": {
+          "label": "QUBO band selection (12 bands) + SVM",
+          "family": "annealing",
+          "before": 61.69522091974752,
+          "after": 68.06131650135256,
+          "gain": 6.366095581605045,
+          "mean_class_accuracy_before": 63.23773672634729,
+          "mean_class_accuracy_after": 69.43277157957968,
+          "pixels_changed_percent": 30.812610409022966
+        },
+        "quantum_kernel_product": {
+          "label": "Quantum kernel SVM, no entanglement",
+          "family": "gate",
+          "before": 54.03065825067628,
+          "after": 60.05410279531109,
+          "gain": 6.023444544634806,
+          "mean_class_accuracy_before": 55.98557695490928,
+          "mean_class_accuracy_after": 62.32413052472846,
+          "pixels_changed_percent": 32.60633238211714
+        },
+        "svm_reduced": {
+          "label": "SVM (RBF), 8 PCA features",
+          "family": "classical",
+          "before": 54.15689810640217,
+          "after": 60.79350766456267,
+          "gain": 6.636609558160501,
+          "mean_class_accuracy_before": 56.30127543215476,
+          "mean_class_accuracy_after": 62.568164927623016,
+          "pixels_changed_percent": 33.666259002581874
+        },
+        "mps_classifier": {
+          "label": "Matrix product state, all bands",
+          "family": "inspired",
+          "before": 53.43552750225428,
+          "after": 58.39495040577096,
+          "gain": 4.959422903516682,
+          "mean_class_accuracy_before": 55.21427566552389,
+          "mean_class_accuracy_after": 60.49459894104058,
+          "pixels_changed_percent": 30.357385514336187
+        },
+        "quantum_kernel_zz": {
+          "label": "Quantum kernel SVM, ZZ feature map",
+          "family": "gate",
+          "before": 51.559963931469795,
+          "after": 63.84129846708747,
+          "gain": 12.281334535617674,
+          "mean_class_accuracy_before": 53.6521538348148,
+          "mean_class_accuracy_after": 64.35635477634646,
+          "pixels_changed_percent": 39.998641119717355
+        },
+        "quantum_extreme_learning": {
+          "label": "Quantum extreme learning",
+          "family": "gate",
+          "before": 50.3155996393147,
+          "after": 62.398557258791705,
+          "gain": 12.082957619477007,
+          "mean_class_accuracy_before": 52.623017978325805,
+          "mean_class_accuracy_after": 63.23479824229157,
+          "pixels_changed_percent": 39.604565837749696
+        },
+        "mlp_reduced": {
+          "label": "MLP, 8 PCA features, equal parameters",
+          "family": "classical",
+          "before": 47.862939585211905,
+          "after": 54.46348061316501,
+          "gain": 6.600541027953106,
+          "mean_class_accuracy_before": 50.07854066798725,
+          "mean_class_accuracy_after": 57.898238123145596,
+          "pixels_changed_percent": 30.89414322598179
+        },
+        "circuit_classifier": {
+          "label": "Circuit classifier (QNN)",
+          "family": "gate",
+          "before": 46.34806131650135,
+          "after": 50.94679891794409,
+          "gain": 4.598737601442743,
+          "mean_class_accuracy_before": 50.36474935398564,
+          "mean_class_accuracy_after": 56.873106725660385,
+          "pixels_changed_percent": 31.233863296643566
+        },
+        "qubo_svm_ensemble": {
+          "label": "QUBO SVM ensemble",
+          "family": "annealing",
+          "before": 47.105500450856624,
+          "after": 50.11722272317403,
+          "gain": 3.0117222723174066,
+          "mean_class_accuracy_before": 45.53495561849282,
+          "mean_class_accuracy_after": 49.8067325742474,
+          "pixels_changed_percent": 27.32028808261992
+        },
+        "qboost": {
+          "label": "QBoost on selected bands",
+          "family": "annealing",
+          "before": 47.14156898106402,
+          "after": 51.41568981064022,
+          "gain": 4.274120829576198,
+          "mean_class_accuracy_before": 43.101107411688105,
+          "mean_class_accuracy_after": 47.41898722291053,
+          "pixels_changed_percent": 27.021334420437558
+        },
+        "coreset_qubo_svm": {
+          "label": "Coreset + weighted QUBO SVM",
+          "family": "annealing",
+          "before": 44.14788097385031,
+          "after": 48.25969341749324,
+          "gain": 4.1118124436429255,
+          "mean_class_accuracy_before": 47.885018365333515,
+          "mean_class_accuracy_after": 52.561032550460226,
+          "pixels_changed_percent": 30.89414322598179
+        },
+        "adaboost_stump_all": {
+          "label": "AdaBoost, decision stumps, all bands",
+          "family": "classical",
+          "before": 32.7141568981064,
+          "after": 34.37330928764653,
+          "gain": 1.6591523895401252,
+          "mean_class_accuracy_before": 34.708356766850265,
+          "mean_class_accuracy_after": 39.15157688709319,
+          "pixels_changed_percent": 32.694659600489196
+        },
+        "adaboost_tree_all": {
+          "label": "AdaBoost, depth-3 trees, all bands",
+          "family": "classical",
+          "before": 55.09467989179441,
+          "after": 64.79711451758341,
+          "gain": 9.702434625789003,
+          "mean_class_accuracy_before": 54.67501460720019,
+          "mean_class_accuracy_after": 63.58679735529127,
+          "pixels_changed_percent": 34.99796167957603
+        },
+        "gradient_boosting_all": {
+          "label": "Gradient boosting, all bands",
+          "family": "classical",
+          "before": 54.950405770964835,
+          "after": 64.72497745716862,
+          "gain": 9.774571686203785,
+          "mean_class_accuracy_before": 56.78761180950151,
+          "mean_class_accuracy_after": 65.66872502735066,
+          "pixels_changed_percent": 35.90161706753635
+        },
+        "hist_gradient_boosting_all": {
+          "label": "Histogram gradient boosting, all bands",
+          "family": "classical",
+          "before": 56.68169522091975,
+          "after": 64.27412082957619,
+          "gain": 7.592425608656441,
+          "mean_class_accuracy_before": 58.34150365686198,
+          "mean_class_accuracy_after": 64.7767105176504,
+          "pixels_changed_percent": 34.046745481723065
+        },
+        "adaboost_tree_angles": {
+          "label": "AdaBoost, depth-3 trees, 8 PCA features",
+          "family": "classical",
+          "before": 48.385933273219116,
+          "after": 56.73579801623084,
+          "gain": 8.349864743011722,
+          "mean_class_accuracy_before": 47.80100019615116,
+          "mean_class_accuracy_after": 55.49104259043266,
+          "pixels_changed_percent": 32.19866829732301
+        },
+        "gradient_boosting_angles": {
+          "label": "Gradient boosting, 8 PCA features",
+          "family": "classical",
+          "before": 47.91704238052299,
+          "after": 55.56357078449053,
+          "gain": 7.646528403967537,
+          "mean_class_accuracy_before": 48.861386970341385,
+          "mean_class_accuracy_after": 56.08074286082112,
+          "pixels_changed_percent": 34.318521538252476
+        },
+        "adaboost_mlp_angles": {
+          "label": "AdaBoost, MLPs of equal parameter count, 8 PCA features",
+          "family": "classical",
+          "before": 35.617673579801625,
+          "after": 41.08205590622182,
+          "gain": 5.464382326420193,
+          "mean_class_accuracy_before": 35.811923426943,
+          "mean_class_accuracy_after": 41.240640672684655,
+          "pixels_changed_percent": 40.08696833808941
+        },
+        "adaboost_mlp4_angles": {
+          "label": "AdaBoost, MLPs of equal read-out width, 8 PCA features",
+          "family": "classical",
+          "before": 36.44724977457169,
+          "after": 41.56898106402164,
+          "gain": 5.121731289449954,
+          "mean_class_accuracy_before": 38.66731216609481,
+          "mean_class_accuracy_after": 44.11172737933588,
+          "pixels_changed_percent": 37.70892784345699
+        },
+        "adaboost_circuit_angles": {
+          "label": "AdaBoost, 4-qubit circuits, 8 PCA features",
+          "family": "gate",
+          "before": 36.89810640216411,
+          "after": 44.63480613165014,
+          "gain": 7.736699729486027,
+          "mean_class_accuracy_before": 36.0372146605506,
+          "mean_class_accuracy_after": 44.79994790705014,
+          "pixels_changed_percent": 44.877021334420434
+        },
+        "bagged_mlp_angles": {
+          "label": "Bagging, MLPs of equal parameter count, 8 PCA features",
+          "family": "classical",
+          "before": 37.06041478809738,
+          "after": 40.46889089269612,
+          "gain": 3.4084761045987406,
+          "mean_class_accuracy_before": 42.30415282415096,
+          "mean_class_accuracy_after": 46.85550864742798,
+          "pixels_changed_percent": 28.08805544231553
+        },
+        "bagged_mlp4_angles": {
+          "label": "Bagging, MLPs of equal read-out width, 8 PCA features",
+          "family": "classical",
+          "before": 42.66907123534716,
+          "after": 48.34986474301172,
+          "gain": 5.680793507664561,
+          "mean_class_accuracy_before": 44.37835375435348,
+          "mean_class_accuracy_after": 50.08289081074109,
+          "pixels_changed_percent": 28.842233999184675
+        },
+        "bagged_circuit_angles": {
+          "label": "Bagging, 4-qubit circuits, 8 PCA features",
+          "family": "gate",
+          "before": 43.51668169522092,
+          "after": 47.2497745716862,
+          "gain": 3.7330928764652853,
+          "mean_class_accuracy_before": 43.60341860756977,
+          "mean_class_accuracy_after": 47.380800119032784,
+          "pixels_changed_percent": 29.20913167549939
+        }
+      },
+      "summary": {
+        "models": 25,
+        "mean_before": 48.51433724075744,
+        "mean_after": 54.89486023444545,
+        "mean_gain": 6.380522993688007,
+        "smallest_gain": 1.6591523895401252,
+        "largest_gain": 12.281334535617674,
+        "models_gaining": 25,
+        "models_losing": 0
+      },
+      "by_family": {
+        "classical": {
+          "models": 13,
+          "mean_gain": 6.435458139696189,
+          "smallest_gain": 1.6591523895401252,
+          "largest_gain": 9.774571686203785,
+          "models_gaining": 13
+        },
+        "inspired": {
+          "models": 2,
+          "mean_gain": 5.816050495942289,
+          "smallest_gain": 4.959422903516682,
+          "largest_gain": 6.6726780883678956,
+          "models_gaining": 2
+        },
+        "annealing": {
+          "models": 4,
+          "mean_gain": 4.440937781785394,
+          "smallest_gain": 3.0117222723174066,
+          "largest_gain": 6.366095581605045,
+          "models_gaining": 4
+        },
+        "gate": {
+          "models": 6,
+          "mean_gain": 7.742711151187257,
+          "smallest_gain": 3.7330928764652853,
+          "largest_gain": 12.281334535617674,
+          "models_gaining": 6
+        }
+      }
+    },
+    "indian_pines_standard": {
+      "title": "Indian Pines, standard sets",
+      "protocol": "the fixed training and test sets of Hong et al.; scored on the test pixels",
+      "classes": 16,
+      "test_pixels": 9671,
+      "setting": {
+        "radius_in_pixels": 5,
+        "range_scale": 0.5,
+        "guide_features": "mean3",
+        "chosen_by": "the training folds of voting_standard.py, for its SVM"
+      },
+      "reproduces_the_voted_svm_map_of_that_run": true,
+      "models": {
+        "svm_spectra": {
+          "label": "SVM (RBF), spectra",
+          "family": "classical",
+          "before": 76.8689897632096,
+          "after": 92.29655671595492,
+          "gain": 15.427566952745323,
+          "mean_class_accuracy_before": 85.44339392510267,
+          "mean_class_accuracy_after": 92.36279199730284,
+          "pixels_changed_percent": 29.112960760998813
+        },
+        "svm_all": {
+          "label": "SVM (RBF), all engineered features",
+          "family": "classical",
+          "before": 96.14310826181367,
+          "after": 97.60107538000207,
+          "gain": 1.4579671181884066,
+          "mean_class_accuracy_before": 98.12240413874565,
+          "mean_class_accuracy_after": 98.3757197426081,
+          "pixels_changed_percent": 7.196195005945303
+        },
+        "zz8_all": {
+          "label": "Quantum kernel (ZZ), 8 PCA inputs, all engineered features",
+          "family": "gate",
+          "before": 89.49436459518147,
+          "after": 92.41029883155826,
+          "gain": 2.915934236376799,
+          "mean_class_accuracy_before": 95.66375425091739,
+          "mean_class_accuracy_after": 95.42445606452863,
+          "pixels_changed_percent": 10.592152199762188
+        }
+      },
+      "summary": {
+        "models": 3,
+        "mean_before": 87.50215420673491,
+        "mean_after": 94.10264364250509,
+        "mean_gain": 6.600489435770176,
+        "smallest_gain": 1.4579671181884066,
+        "largest_gain": 15.427566952745323,
+        "models_gaining": 3,
+        "models_losing": 0
+      },
+      "by_family": {
+        "classical": {
+          "models": 2,
+          "mean_gain": 8.442767035466865,
+          "smallest_gain": 1.4579671181884066,
+          "largest_gain": 15.427566952745323,
+          "models_gaining": 2
+        },
+        "gate": {
+          "models": 1,
+          "mean_gain": 2.915934236376799,
+          "smallest_gain": 2.915934236376799,
+          "largest_gain": 2.915934236376799,
+          "models_gaining": 1
+        }
+      }
+    }
+  },
+  "seconds": 114.5
+}

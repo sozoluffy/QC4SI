@@ -1,0 +1,2403 @@
+{
+  "design": "The kernels of this benchmark on the task of a published study of quantum kernels for Indian Pines.\n\n    python benchmarks/hyperspectral/published_task.py\n\nThe task is the one of arXiv:2605.17587, published as doi:10.1109/JSTARS.2026.3727251 (Section IV-A\nand Tables II and III of the first version on arXiv): the 50 bands of Indian\nPines with the largest variance and one qubit per band; two classes (corn-mintill, soybean-notill)\nwith 50 training, 50 validation, and 100 test pixels, and four classes (the two, hay-windrowed, and\ngrass-pasture) with 100, 100, and 200 pixels; balanced sets; training and test pixels spatially\nseparated; the hyperparameters chosen by the accuracy on the validation pixels; the accuracy on the\ntest pixels as mean and standard deviation over the splits.\n\nThe same as in the source: the scene, the classes, the number of bands and their ranking by\nvariance, the sizes and the balance of the three sets, the selection on a validation set, an SVM on\na precomputed kernel with one classifier per class against the rest, and the score.\n\nNot the same, and fixed here before any test score was computed:\n- The splits. The source uses four folds of an earlier article. Here, each of ten draws assigns the\n  10 x 10 blocks of the scene at random to training (15 blocks), validation (15), and test (70), so\n  that no block holds pixels of two sets, and repeats the assignment until every class has enough\n  pixels in each set. The bands are ranked on all pixels of the training and validation blocks.\n- The circuit. The source applies H, R_z, R_y, a chain of CNOT gates, and R_z to each qubit. Here the\n  feature map is the diagonal one of ``qc4eo/chain_kernel.py``, without a coupling (product) and with\n  a coupling of neighbouring qubits (chain), computed exactly for 50 qubits.\n- The search. The source runs 50 iterations of Bayesian optimization. Here every kernel is searched\n  over one grid of bandwidths and SVM penalties. The first search (``narrow``: 7 bandwidths, 5\n  penalties, the first of the best candidates) chose a candidate at an edge of its grid in up to 7\n  of 10 draws, because equal validation scores were resolved to the first corner of the grid. The\n  search that is reported (``wide``) has 11 bandwidths and 8 penalties and takes the candidate in the\n  centre of the best ones. Both are run and saved, so that the effect of the search can be read.\n\nClassical models on the same inputs: the Gaussian (RBF) kernel, the RBF kernel on the inputs and\nthe products of neighbouring inputs (the control of the chain), logistic regression, and k nearest\nneighbours. The last two are the strongest of the other classical models in the tables of the source.\n",
+  "source": {
+    "identifier": "arXiv:2605.17587",
+    "doi": "10.1109/JSTARS.2026.3727251",
+    "title": "Large-Scale Quantum Kernels for Hyperspectral Data Classification",
+    "read": "the first version on arXiv; its section and table numbers are used here"
+  },
+  "scene": "Indian Pines",
+  "setup": {
+    "bands": 50,
+    "seeds": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9
+    ],
+    "blocks": {
+      "train": 15,
+      "validation": 15,
+      "test": 70
+    },
+    "searches": {
+      "wide": {
+        "multipliers": [
+          0.001,
+          0.003,
+          0.01,
+          0.03,
+          0.1,
+          0.3,
+          1.0,
+          3.0,
+          10.0,
+          30.0,
+          100.0
+        ],
+        "C": [
+          0.01,
+          0.1,
+          1.0,
+          10.0,
+          100.0,
+          1000.0,
+          10000.0,
+          100000.0
+        ],
+        "logistic_C": [
+          0.0001,
+          0.001,
+          0.01,
+          0.1,
+          1.0,
+          10.0,
+          100.0,
+          1000.0,
+          10000.0,
+          100000.0
+        ],
+        "neighbours": [
+          1,
+          3,
+          5,
+          7,
+          9,
+          15,
+          25
+        ],
+        "rule": "centre"
+      },
+      "narrow": {
+        "multipliers": [
+          0.01,
+          0.03,
+          0.1,
+          0.3,
+          1.0,
+          3.0,
+          10.0
+        ],
+        "C": [
+          0.1,
+          1.0,
+          10.0,
+          100.0,
+          1000.0
+        ],
+        "logistic_C": [
+          0.01,
+          0.1,
+          1.0,
+          10.0,
+          100.0,
+          1000.0
+        ],
+        "neighbours": [
+          1,
+          3,
+          5,
+          7,
+          9,
+          15
+        ],
+        "rule": "first"
+      }
+    },
+    "reported_search": "wide",
+    "order": [
+      "product",
+      "chain",
+      "rbf",
+      "rbf_pairs",
+      "logistic",
+      "knn"
+    ],
+    "circuit": "H on each of 50 qubits, then exp(i sqrt(gamma) [sum x_j Z_j + beta sum x_j x_(j+1) Z_j Z_(j+1)]); beta = 0 (product) or 0.5 (chain). Exact contraction, no state vector, no shots, no hardware."
+  },
+  "published": {
+    "two_classes": {
+      "table": "Table II",
+      "values": {
+        "quantum": {
+          "mean": 78.0,
+          "std": 6.2
+        },
+        "rbf": {
+          "mean": 72.0,
+          "std": 5.0
+        },
+        "logistic": {
+          "mean": 78.0,
+          "std": 9.8
+        },
+        "knn": {
+          "mean": 75.2,
+          "std": 3.9
+        }
+      }
+    },
+    "four_classes": {
+      "table": "Table III",
+      "values": {
+        "quantum": {
+          "mean": 83.3,
+          "std": 3.1
+        },
+        "rbf": {
+          "mean": 82.6,
+          "std": 7.1
+        },
+        "logistic": {
+          "mean": 74.0,
+          "std": 9.0
+        },
+        "knn": {
+          "mean": 81.5,
+          "std": 3.4
+        }
+      }
+    }
+  },
+  "tasks": {
+    "two_classes": {
+      "classes": [
+        "Corn-mintill",
+        "Soybean-notill"
+      ],
+      "per_class": {
+        "train": 25,
+        "validation": 25,
+        "test": 50
+      },
+      "runs": {
+        "product": [
+          {
+            "test": 73.0,
+            "validation": 84.0,
+            "multiplier": 0.03,
+            "C": 10.0,
+            "at_edge": false
+          },
+          {
+            "test": 77.0,
+            "validation": 98.0,
+            "multiplier": 0.03,
+            "C": 10000.0,
+            "at_edge": false
+          },
+          {
+            "test": 78.0,
+            "validation": 98.0,
+            "multiplier": 0.003,
+            "C": 100.0,
+            "at_edge": false
+          },
+          {
+            "test": 83.0,
+            "validation": 86.0,
+            "multiplier": 0.003,
+            "C": 10000.0,
+            "at_edge": false
+          },
+          {
+            "test": 68.0,
+            "validation": 76.0,
+            "multiplier": 3.0,
+            "C": 1000.0,
+            "at_edge": false
+          },
+          {
+            "test": 62.0,
+            "validation": 64.0,
+            "multiplier": 100.0,
+            "C": 10.0,
+            "at_edge": true
+          },
+          {
+            "test": 71.0,
+            "validation": 76.0,
+            "multiplier": 100.0,
+            "C": 100.0,
+            "at_edge": true
+          },
+          {
+            "test": 66.0,
+            "validation": 78.0,
+            "multiplier": 0.003,
+            "C": 1.0,
+            "at_edge": false
+          },
+          {
+            "test": 51.0,
+            "validation": 64.0,
+            "multiplier": 0.001,
+            "C": 0.1,
+            "at_edge": true
+          },
+          {
+            "test": 85.0,
+            "validation": 74.0,
+            "multiplier": 0.001,
+            "C": 10000.0,
+            "at_edge": true
+          }
+        ],
+        "chain": [
+          {
+            "test": 67.0,
+            "validation": 78.0,
+            "multiplier": 0.03,
+            "C": 1.0,
+            "at_edge": false
+          },
+          {
+            "test": 76.0,
+            "validation": 98.0,
+            "multiplier": 0.01,
+            "C": 10000.0,
+            "at_edge": false
+          },
+          {
+            "test": 79.0,
+            "validation": 96.0,
+            "multiplier": 0.003,
+            "C": 100.0,
+            "at_edge": false
+          },
+          {
+            "test": 81.0,
+            "validation": 86.0,
+            "multiplier": 0.001,
+            "C": 10000.0,
+            "at_edge": true
+          },
+          {
+            "test": 70.0,
+            "validation": 72.0,
+            "multiplier": 1.0,
+            "C": 1000.0,
+            "at_edge": false
+          },
+          {
+            "test": 54.0,
+            "validation": 64.0,
+            "multiplier": 0.01,
+            "C": 0.1,
+            "at_edge": false
+          },
+          {
+            "test": 70.0,
+            "validation": 70.0,
+            "multiplier": 100.0,
+            "C": 1000.0,
+            "at_edge": true
+          },
+          {
+            "test": 76.0,
+            "validation": 76.0,
+            "multiplier": 1.0,
+            "C": 10.0,
+            "at_edge": false
+          },
+          {
+            "test": 45.0,
+            "validation": 56.00000000000001,
+            "multiplier": 0.3,
+            "C": 0.01,
+            "at_edge": true
+          },
+          {
+            "test": 83.0,
+            "validation": 70.0,
+            "multiplier": 1.0,
+            "C": 10.0,
+            "at_edge": false
+          }
+        ],
+        "rbf": [
+          {
+            "test": 73.0,
+            "validation": 84.0,
+            "multiplier": 0.03,
+            "C": 10.0,
+            "at_edge": false
+          },
+          {
+            "test": 77.0,
+            "validation": 98.0,
+            "multiplier": 0.03,
+            "C": 10000.0,
+            "at_edge": false
+          },
+          {
+            "test": 78.0,
+            "validation": 98.0,
+            "multiplier": 0.003,
+            "C": 100.0,
+            "at_edge": false
+          },
+          {
+            "test": 83.0,
+            "validation": 86.0,
+            "multiplier": 0.003,
+            "C": 10000.0,
+            "at_edge": false
+          },
+          {
+            "test": 68.0,
+            "validation": 76.0,
+            "multiplier": 3.0,
+            "C": 1000.0,
+            "at_edge": false
+          },
+          {
+            "test": 62.0,
+            "validation": 64.0,
+            "multiplier": 100.0,
+            "C": 10.0,
+            "at_edge": true
+          },
+          {
+            "test": 72.0,
+            "validation": 70.0,
+            "multiplier": 100.0,
+            "C": 100.0,
+            "at_edge": true
+          },
+          {
+            "test": 66.0,
+            "validation": 78.0,
+            "multiplier": 0.003,
+            "C": 1.0,
+            "at_edge": false
+          },
+          {
+            "test": 66.0,
+            "validation": 68.0,
+            "multiplier": 100.0,
+            "C": 0.01,
+            "at_edge": true
+          },
+          {
+            "test": 85.0,
+            "validation": 74.0,
+            "multiplier": 0.001,
+            "C": 10000.0,
+            "at_edge": true
+          }
+        ],
+        "rbf_pairs": [
+          {
+            "test": 68.0,
+            "validation": 78.0,
+            "multiplier": 0.03,
+            "C": 1.0,
+            "at_edge": false
+          },
+          {
+            "test": 76.0,
+            "validation": 98.0,
+            "multiplier": 0.01,
+            "C": 10000.0,
+            "at_edge": false
+          },
+          {
+            "test": 79.0,
+            "validation": 96.0,
+            "multiplier": 0.003,
+            "C": 100.0,
+            "at_edge": false
+          },
+          {
+            "test": 81.0,
+            "validation": 86.0,
+            "multiplier": 0.001,
+            "C": 10000.0,
+            "at_edge": true
+          },
+          {
+            "test": 70.0,
+            "validation": 72.0,
+            "multiplier": 1.0,
+            "C": 1000.0,
+            "at_edge": false
+          },
+          {
+            "test": 55.00000000000001,
+            "validation": 64.0,
+            "multiplier": 0.003,
+            "C": 0.1,
+            "at_edge": false
+          },
+          {
+            "test": 71.0,
+            "validation": 70.0,
+            "multiplier": 100.0,
+            "C": 100.0,
+            "at_edge": true
+          },
+          {
+            "test": 56.99999999999999,
+            "validation": 76.0,
+            "multiplier": 10.0,
+            "C": 0.1,
+            "at_edge": false
+          },
+          {
+            "test": 46.0,
+            "validation": 57.99999999999999,
+            "multiplier": 0.3,
+            "C": 0.01,
+            "at_edge": true
+          },
+          {
+            "test": 83.0,
+            "validation": 70.0,
+            "multiplier": 1.0,
+            "C": 10.0,
+            "at_edge": false
+          }
+        ],
+        "logistic": [
+          {
+            "test": 71.0,
+            "validation": 84.0,
+            "parameter": 0.01,
+            "at_edge": false
+          },
+          {
+            "test": 77.0,
+            "validation": 98.0,
+            "parameter": 100.0,
+            "at_edge": false
+          },
+          {
+            "test": 78.0,
+            "validation": 98.0,
+            "parameter": 0.1,
+            "at_edge": false
+          },
+          {
+            "test": 82.0,
+            "validation": 86.0,
+            "parameter": 1000.0,
+            "at_edge": false
+          },
+          {
+            "test": 70.0,
+            "validation": 56.00000000000001,
+            "parameter": 0.1,
+            "at_edge": false
+          },
+          {
+            "test": 62.0,
+            "validation": 57.99999999999999,
+            "parameter": 0.01,
+            "at_edge": false
+          },
+          {
+            "test": 67.0,
+            "validation": 68.0,
+            "parameter": 1.0,
+            "at_edge": false
+          },
+          {
+            "test": 64.0,
+            "validation": 80.0,
+            "parameter": 0.0001,
+            "at_edge": true
+          },
+          {
+            "test": 51.0,
+            "validation": 60.0,
+            "parameter": 0.0001,
+            "at_edge": true
+          },
+          {
+            "test": 85.0,
+            "validation": 72.0,
+            "parameter": 100.0,
+            "at_edge": false
+          }
+        ],
+        "knn": [
+          {
+            "test": 67.0,
+            "validation": 76.0,
+            "parameter": 9,
+            "at_edge": false
+          },
+          {
+            "test": 62.0,
+            "validation": 84.0,
+            "parameter": 7,
+            "at_edge": false
+          },
+          {
+            "test": 77.0,
+            "validation": 90.0,
+            "parameter": 1,
+            "at_edge": false
+          },
+          {
+            "test": 78.0,
+            "validation": 80.0,
+            "parameter": 1,
+            "at_edge": false
+          },
+          {
+            "test": 75.0,
+            "validation": 72.0,
+            "parameter": 1,
+            "at_edge": false
+          },
+          {
+            "test": 52.0,
+            "validation": 62.0,
+            "parameter": 25,
+            "at_edge": true
+          },
+          {
+            "test": 61.0,
+            "validation": 66.0,
+            "parameter": 1,
+            "at_edge": false
+          },
+          {
+            "test": 60.0,
+            "validation": 70.0,
+            "parameter": 9,
+            "at_edge": false
+          },
+          {
+            "test": 38.0,
+            "validation": 50.0,
+            "parameter": 7,
+            "at_edge": false
+          },
+          {
+            "test": 74.0,
+            "validation": 64.0,
+            "parameter": 5,
+            "at_edge": false
+          }
+        ]
+      },
+      "summary": {
+        "product": {
+          "mean": 71.4,
+          "std": 10.232844722319943,
+          "values": [
+            73.0,
+            77.0,
+            78.0,
+            83.0,
+            68.0,
+            62.0,
+            71.0,
+            66.0,
+            51.0,
+            85.0
+          ],
+          "chosen_at_an_edge_of_the_grid": 4
+        },
+        "chain": {
+          "mean": 70.1,
+          "std": 12.16963434126104,
+          "values": [
+            67.0,
+            76.0,
+            79.0,
+            81.0,
+            70.0,
+            54.0,
+            70.0,
+            76.0,
+            45.0,
+            83.0
+          ],
+          "chosen_at_an_edge_of_the_grid": 3
+        },
+        "rbf": {
+          "mean": 73.0,
+          "std": 7.6739096221475585,
+          "values": [
+            73.0,
+            77.0,
+            78.0,
+            83.0,
+            68.0,
+            62.0,
+            72.0,
+            66.0,
+            66.0,
+            85.0
+          ],
+          "chosen_at_an_edge_of_the_grid": 4
+        },
+        "rbf_pairs": {
+          "mean": 68.6,
+          "std": 12.30356768493504,
+          "values": [
+            68.0,
+            76.0,
+            79.0,
+            81.0,
+            70.0,
+            55.00000000000001,
+            71.0,
+            56.99999999999999,
+            46.0,
+            83.0
+          ],
+          "chosen_at_an_edge_of_the_grid": 3
+        },
+        "logistic": {
+          "mean": 70.7,
+          "std": 10.263744172788234,
+          "values": [
+            71.0,
+            77.0,
+            78.0,
+            82.0,
+            70.0,
+            62.0,
+            67.0,
+            64.0,
+            51.0,
+            85.0
+          ],
+          "chosen_at_an_edge_of_the_grid": 2
+        },
+        "knn": {
+          "mean": 64.4,
+          "std": 12.65964717781134,
+          "values": [
+            67.0,
+            62.0,
+            77.0,
+            78.0,
+            75.0,
+            52.0,
+            61.0,
+            60.0,
+            38.0,
+            74.0
+          ],
+          "chosen_at_an_edge_of_the_grid": 1
+        }
+      },
+      "differences": {
+        "product_minus_rbf": {
+          "mean": -1.6,
+          "ci95": 3.3755953349027097,
+          "count": 10
+        },
+        "chain_minus_rbf": {
+          "mean": -2.9,
+          "ci95": 5.71738810441605,
+          "count": 10
+        },
+        "chain_minus_rbf_pairs": {
+          "mean": 1.5,
+          "ci95": 4.41297845690632,
+          "count": 10
+        },
+        "product_minus_logistic": {
+          "mean": 0.7,
+          "ci95": 1.1706040995225087,
+          "count": 10
+        },
+        "chain_minus_logistic": {
+          "mean": -0.6,
+          "ci95": 3.9355467076857718,
+          "count": 10
+        },
+        "product_minus_knn": {
+          "mean": 7.0,
+          "ci95": 4.599101447097044,
+          "count": 10
+        }
+      },
+      "other_searches": {
+        "narrow": {
+          "runs": {
+            "product": [
+              {
+                "test": 73.0,
+                "validation": 84.0,
+                "multiplier": 0.03,
+                "C": 10.0,
+                "at_edge": false
+              },
+              {
+                "test": 77.0,
+                "validation": 98.0,
+                "multiplier": 0.03,
+                "C": 1000.0,
+                "at_edge": true
+              },
+              {
+                "test": 78.0,
+                "validation": 98.0,
+                "multiplier": 0.03,
+                "C": 10.0,
+                "at_edge": false
+              },
+              {
+                "test": 82.0,
+                "validation": 86.0,
+                "multiplier": 0.01,
+                "C": 1000.0,
+                "at_edge": true
+              },
+              {
+                "test": 68.0,
+                "validation": 76.0,
+                "multiplier": 3.0,
+                "C": 10.0,
+                "at_edge": false
+              },
+              {
+                "test": 55.00000000000001,
+                "validation": 64.0,
+                "multiplier": 0.1,
+                "C": 0.1,
+                "at_edge": true
+              },
+              {
+                "test": 64.0,
+                "validation": 68.0,
+                "multiplier": 0.01,
+                "C": 1000.0,
+                "at_edge": true
+              },
+              {
+                "test": 66.0,
+                "validation": 78.0,
+                "multiplier": 0.01,
+                "C": 0.1,
+                "at_edge": true
+              },
+              {
+                "test": 47.0,
+                "validation": 60.0,
+                "multiplier": 0.01,
+                "C": 0.1,
+                "at_edge": true
+              },
+              {
+                "test": 84.0,
+                "validation": 72.0,
+                "multiplier": 0.01,
+                "C": 1000.0,
+                "at_edge": true
+              }
+            ],
+            "chain": [
+              {
+                "test": 67.0,
+                "validation": 78.0,
+                "multiplier": 0.03,
+                "C": 1.0,
+                "at_edge": false
+              },
+              {
+                "test": 77.0,
+                "validation": 98.0,
+                "multiplier": 0.01,
+                "C": 1000.0,
+                "at_edge": true
+              },
+              {
+                "test": 79.0,
+                "validation": 94.0,
+                "multiplier": 0.03,
+                "C": 10.0,
+                "at_edge": false
+              },
+              {
+                "test": 81.0,
+                "validation": 84.0,
+                "multiplier": 0.01,
+                "C": 1000.0,
+                "at_edge": true
+              },
+              {
+                "test": 69.0,
+                "validation": 72.0,
+                "multiplier": 0.3,
+                "C": 10.0,
+                "at_edge": false
+              },
+              {
+                "test": 54.0,
+                "validation": 64.0,
+                "multiplier": 0.01,
+                "C": 0.1,
+                "at_edge": true
+              },
+              {
+                "test": 66.0,
+                "validation": 68.0,
+                "multiplier": 0.01,
+                "C": 100.0,
+                "at_edge": true
+              },
+              {
+                "test": 76.0,
+                "validation": 76.0,
+                "multiplier": 1.0,
+                "C": 10.0,
+                "at_edge": false
+              },
+              {
+                "test": 45.0,
+                "validation": 56.00000000000001,
+                "multiplier": 0.3,
+                "C": 0.1,
+                "at_edge": true
+              },
+              {
+                "test": 83.0,
+                "validation": 70.0,
+                "multiplier": 1.0,
+                "C": 10.0,
+                "at_edge": false
+              }
+            ],
+            "rbf": [
+              {
+                "test": 73.0,
+                "validation": 84.0,
+                "multiplier": 0.03,
+                "C": 10.0,
+                "at_edge": false
+              },
+              {
+                "test": 77.0,
+                "validation": 98.0,
+                "multiplier": 0.03,
+                "C": 1000.0,
+                "at_edge": true
+              },
+              {
+                "test": 78.0,
+                "validation": 98.0,
+                "multiplier": 0.03,
+                "C": 10.0,
+                "at_edge": false
+              },
+              {
+                "test": 82.0,
+                "validation": 86.0,
+                "multiplier": 0.01,
+                "C": 1000.0,
+                "at_edge": true
+              },
+              {
+                "test": 68.0,
+                "validation": 76.0,
+                "multiplier": 3.0,
+                "C": 10.0,
+                "at_edge": false
+              },
+              {
+                "test": 55.00000000000001,
+                "validation": 64.0,
+                "multiplier": 0.1,
+                "C": 0.1,
+                "at_edge": true
+              },
+              {
+                "test": 64.0,
+                "validation": 68.0,
+                "multiplier": 0.01,
+                "C": 1000.0,
+                "at_edge": true
+              },
+              {
+                "test": 66.0,
+                "validation": 78.0,
+                "multiplier": 0.01,
+                "C": 0.1,
+                "at_edge": true
+              },
+              {
+                "test": 47.0,
+                "validation": 60.0,
+                "multiplier": 0.01,
+                "C": 0.1,
+                "at_edge": true
+              },
+              {
+                "test": 84.0,
+                "validation": 72.0,
+                "multiplier": 0.01,
+                "C": 1000.0,
+                "at_edge": true
+              }
+            ],
+            "rbf_pairs": [
+              {
+                "test": 68.0,
+                "validation": 78.0,
+                "multiplier": 0.03,
+                "C": 1.0,
+                "at_edge": false
+              },
+              {
+                "test": 77.0,
+                "validation": 98.0,
+                "multiplier": 0.01,
+                "C": 1000.0,
+                "at_edge": true
+              },
+              {
+                "test": 79.0,
+                "validation": 94.0,
+                "multiplier": 0.03,
+                "C": 10.0,
+                "at_edge": false
+              },
+              {
+                "test": 81.0,
+                "validation": 84.0,
+                "multiplier": 0.01,
+                "C": 1000.0,
+                "at_edge": true
+              },
+              {
+                "test": 69.0,
+                "validation": 72.0,
+                "multiplier": 0.3,
+                "C": 10.0,
+                "at_edge": false
+              },
+              {
+                "test": 54.0,
+                "validation": 64.0,
+                "multiplier": 0.01,
+                "C": 0.1,
+                "at_edge": true
+              },
+              {
+                "test": 66.0,
+                "validation": 68.0,
+                "multiplier": 0.01,
+                "C": 100.0,
+                "at_edge": true
+              },
+              {
+                "test": 76.0,
+                "validation": 76.0,
+                "multiplier": 1.0,
+                "C": 10.0,
+                "at_edge": false
+              },
+              {
+                "test": 46.0,
+                "validation": 57.99999999999999,
+                "multiplier": 0.3,
+                "C": 0.1,
+                "at_edge": true
+              },
+              {
+                "test": 83.0,
+                "validation": 70.0,
+                "multiplier": 1.0,
+                "C": 10.0,
+                "at_edge": false
+              }
+            ],
+            "logistic": [
+              {
+                "test": 71.0,
+                "validation": 84.0,
+                "parameter": 0.01,
+                "at_edge": true
+              },
+              {
+                "test": 77.0,
+                "validation": 98.0,
+                "parameter": 10.0,
+                "at_edge": false
+              },
+              {
+                "test": 78.0,
+                "validation": 98.0,
+                "parameter": 0.1,
+                "at_edge": false
+              },
+              {
+                "test": 82.0,
+                "validation": 86.0,
+                "parameter": 10.0,
+                "at_edge": false
+              },
+              {
+                "test": 70.0,
+                "validation": 56.00000000000001,
+                "parameter": 0.1,
+                "at_edge": false
+              },
+              {
+                "test": 62.0,
+                "validation": 57.99999999999999,
+                "parameter": 0.01,
+                "at_edge": true
+              },
+              {
+                "test": 66.0,
+                "validation": 68.0,
+                "parameter": 0.1,
+                "at_edge": false
+              },
+              {
+                "test": 84.0,
+                "validation": 78.0,
+                "parameter": 1000.0,
+                "at_edge": true
+              },
+              {
+                "test": 46.0,
+                "validation": 48.0,
+                "parameter": 1.0,
+                "at_edge": false
+              },
+              {
+                "test": 85.0,
+                "validation": 72.0,
+                "parameter": 100.0,
+                "at_edge": false
+              }
+            ],
+            "knn": [
+              {
+                "test": 67.0,
+                "validation": 76.0,
+                "parameter": 9,
+                "at_edge": false
+              },
+              {
+                "test": 62.0,
+                "validation": 84.0,
+                "parameter": 7,
+                "at_edge": false
+              },
+              {
+                "test": 77.0,
+                "validation": 90.0,
+                "parameter": 1,
+                "at_edge": false
+              },
+              {
+                "test": 78.0,
+                "validation": 80.0,
+                "parameter": 1,
+                "at_edge": false
+              },
+              {
+                "test": 75.0,
+                "validation": 72.0,
+                "parameter": 1,
+                "at_edge": false
+              },
+              {
+                "test": 60.0,
+                "validation": 60.0,
+                "parameter": 1,
+                "at_edge": false
+              },
+              {
+                "test": 61.0,
+                "validation": 66.0,
+                "parameter": 1,
+                "at_edge": false
+              },
+              {
+                "test": 60.0,
+                "validation": 70.0,
+                "parameter": 9,
+                "at_edge": false
+              },
+              {
+                "test": 38.0,
+                "validation": 50.0,
+                "parameter": 7,
+                "at_edge": false
+              },
+              {
+                "test": 75.0,
+                "validation": 64.0,
+                "parameter": 3,
+                "at_edge": false
+              }
+            ]
+          },
+          "summary": {
+            "product": {
+              "mean": 69.4,
+              "std": 11.87153458207208,
+              "values": [
+                73.0,
+                77.0,
+                78.0,
+                82.0,
+                68.0,
+                55.00000000000001,
+                64.0,
+                66.0,
+                47.0,
+                84.0
+              ],
+              "chosen_at_an_edge_of_the_grid": 7
+            },
+            "chain": {
+              "mean": 69.7,
+              "std": 12.302212989720363,
+              "values": [
+                67.0,
+                77.0,
+                79.0,
+                81.0,
+                69.0,
+                54.0,
+                66.0,
+                76.0,
+                45.0,
+                83.0
+              ],
+              "chosen_at_an_edge_of_the_grid": 5
+            },
+            "rbf": {
+              "mean": 69.4,
+              "std": 11.87153458207208,
+              "values": [
+                73.0,
+                77.0,
+                78.0,
+                82.0,
+                68.0,
+                55.00000000000001,
+                64.0,
+                66.0,
+                47.0,
+                84.0
+              ],
+              "chosen_at_an_edge_of_the_grid": 7
+            },
+            "rbf_pairs": {
+              "mean": 69.9,
+              "std": 12.059574342958102,
+              "values": [
+                68.0,
+                77.0,
+                79.0,
+                81.0,
+                69.0,
+                54.0,
+                66.0,
+                76.0,
+                46.0,
+                83.0
+              ],
+              "chosen_at_an_edge_of_the_grid": 5
+            },
+            "logistic": {
+              "mean": 72.1,
+              "std": 11.976365614548234,
+              "values": [
+                71.0,
+                77.0,
+                78.0,
+                82.0,
+                70.0,
+                62.0,
+                66.0,
+                84.0,
+                46.0,
+                85.0
+              ],
+              "chosen_at_an_edge_of_the_grid": 3
+            },
+            "knn": {
+              "mean": 65.3,
+              "std": 12.111060142604272,
+              "values": [
+                67.0,
+                62.0,
+                77.0,
+                78.0,
+                75.0,
+                60.0,
+                61.0,
+                60.0,
+                38.0,
+                75.0
+              ],
+              "chosen_at_an_edge_of_the_grid": 0
+            }
+          },
+          "differences": {
+            "product_minus_rbf": {
+              "mean": 0.0,
+              "ci95": 0.0,
+              "count": 10
+            },
+            "chain_minus_rbf": {
+              "mean": 0.29999999999999927,
+              "ci95": 2.9018773230529487,
+              "count": 10
+            },
+            "chain_minus_rbf_pairs": {
+              "mean": -0.2,
+              "ci95": 0.30162095503976066,
+              "count": 10
+            },
+            "product_minus_logistic": {
+              "mean": -2.6999999999999993,
+              "ci95": 4.2260583351280525,
+              "count": 10
+            },
+            "chain_minus_logistic": {
+              "mean": -2.4,
+              "ci95": 2.3167945162717256,
+              "count": 10
+            },
+            "product_minus_knn": {
+              "mean": 4.1000000000000005,
+              "ci95": 4.714486045882621,
+              "count": 10
+            }
+          }
+        }
+      }
+    },
+    "four_classes": {
+      "classes": [
+        "Corn-mintill",
+        "Soybean-notill",
+        "Hay-windrowed",
+        "Grass-pasture"
+      ],
+      "per_class": {
+        "train": 25,
+        "validation": 25,
+        "test": 50
+      },
+      "runs": {
+        "product": [
+          {
+            "test": 89.0,
+            "validation": 91.0,
+            "multiplier": 0.1,
+            "C": 1000.0,
+            "at_edge": false
+          },
+          {
+            "test": 81.5,
+            "validation": 81.0,
+            "multiplier": 0.3,
+            "C": 10000.0,
+            "at_edge": false
+          },
+          {
+            "test": 62.5,
+            "validation": 83.0,
+            "multiplier": 3.0,
+            "C": 1000.0,
+            "at_edge": false
+          },
+          {
+            "test": 83.5,
+            "validation": 80.0,
+            "multiplier": 0.01,
+            "C": 100000.0,
+            "at_edge": true
+          },
+          {
+            "test": 82.0,
+            "validation": 60.0,
+            "multiplier": 0.001,
+            "C": 100.0,
+            "at_edge": true
+          },
+          {
+            "test": 72.5,
+            "validation": 70.0,
+            "multiplier": 0.001,
+            "C": 100.0,
+            "at_edge": true
+          },
+          {
+            "test": 62.0,
+            "validation": 72.0,
+            "multiplier": 0.3,
+            "C": 0.1,
+            "at_edge": false
+          },
+          {
+            "test": 80.5,
+            "validation": 63.0,
+            "multiplier": 3.0,
+            "C": 10.0,
+            "at_edge": false
+          },
+          {
+            "test": 78.5,
+            "validation": 80.0,
+            "multiplier": 0.03,
+            "C": 10000.0,
+            "at_edge": false
+          },
+          {
+            "test": 82.0,
+            "validation": 67.0,
+            "multiplier": 0.3,
+            "C": 10.0,
+            "at_edge": false
+          }
+        ],
+        "chain": [
+          {
+            "test": 90.0,
+            "validation": 87.0,
+            "multiplier": 0.1,
+            "C": 1000.0,
+            "at_edge": false
+          },
+          {
+            "test": 83.5,
+            "validation": 83.0,
+            "multiplier": 0.3,
+            "C": 100.0,
+            "at_edge": false
+          },
+          {
+            "test": 63.0,
+            "validation": 85.0,
+            "multiplier": 0.001,
+            "C": 10000.0,
+            "at_edge": true
+          },
+          {
+            "test": 87.0,
+            "validation": 76.0,
+            "multiplier": 3.0,
+            "C": 1000.0,
+            "at_edge": false
+          },
+          {
+            "test": 92.5,
+            "validation": 52.0,
+            "multiplier": 0.01,
+            "C": 100000.0,
+            "at_edge": true
+          },
+          {
+            "test": 67.5,
+            "validation": 68.0,
+            "multiplier": 0.03,
+            "C": 0.01,
+            "at_edge": true
+          },
+          {
+            "test": 67.5,
+            "validation": 73.0,
+            "multiplier": 10.0,
+            "C": 1000.0,
+            "at_edge": false
+          },
+          {
+            "test": 78.0,
+            "validation": 63.0,
+            "multiplier": 30.0,
+            "C": 0.01,
+            "at_edge": true
+          },
+          {
+            "test": 81.0,
+            "validation": 76.0,
+            "multiplier": 10.0,
+            "C": 0.01,
+            "at_edge": true
+          },
+          {
+            "test": 82.0,
+            "validation": 67.0,
+            "multiplier": 0.1,
+            "C": 10000.0,
+            "at_edge": false
+          }
+        ],
+        "rbf": [
+          {
+            "test": 89.0,
+            "validation": 91.0,
+            "multiplier": 0.1,
+            "C": 1000.0,
+            "at_edge": false
+          },
+          {
+            "test": 81.5,
+            "validation": 81.0,
+            "multiplier": 0.3,
+            "C": 10000.0,
+            "at_edge": false
+          },
+          {
+            "test": 62.5,
+            "validation": 83.0,
+            "multiplier": 3.0,
+            "C": 1000.0,
+            "at_edge": false
+          },
+          {
+            "test": 83.5,
+            "validation": 80.0,
+            "multiplier": 0.01,
+            "C": 100000.0,
+            "at_edge": true
+          },
+          {
+            "test": 82.0,
+            "validation": 60.0,
+            "multiplier": 0.001,
+            "C": 100.0,
+            "at_edge": true
+          },
+          {
+            "test": 72.5,
+            "validation": 70.0,
+            "multiplier": 0.001,
+            "C": 100.0,
+            "at_edge": true
+          },
+          {
+            "test": 62.0,
+            "validation": 72.0,
+            "multiplier": 0.3,
+            "C": 0.1,
+            "at_edge": false
+          },
+          {
+            "test": 76.0,
+            "validation": 62.0,
+            "multiplier": 10.0,
+            "C": 1000.0,
+            "at_edge": false
+          },
+          {
+            "test": 82.0,
+            "validation": 80.0,
+            "multiplier": 10.0,
+            "C": 1000.0,
+            "at_edge": false
+          },
+          {
+            "test": 82.0,
+            "validation": 67.0,
+            "multiplier": 0.3,
+            "C": 10.0,
+            "at_edge": false
+          }
+        ],
+        "rbf_pairs": [
+          {
+            "test": 90.0,
+            "validation": 87.0,
+            "multiplier": 0.1,
+            "C": 1000.0,
+            "at_edge": false
+          },
+          {
+            "test": 83.5,
+            "validation": 83.0,
+            "multiplier": 0.3,
+            "C": 100.0,
+            "at_edge": false
+          },
+          {
+            "test": 63.0,
+            "validation": 85.0,
+            "multiplier": 0.001,
+            "C": 10000.0,
+            "at_edge": true
+          },
+          {
+            "test": 87.0,
+            "validation": 76.0,
+            "multiplier": 3.0,
+            "C": 1000.0,
+            "at_edge": false
+          },
+          {
+            "test": 93.0,
+            "validation": 52.0,
+            "multiplier": 0.03,
+            "C": 10000.0,
+            "at_edge": false
+          },
+          {
+            "test": 67.5,
+            "validation": 68.0,
+            "multiplier": 0.03,
+            "C": 0.01,
+            "at_edge": true
+          },
+          {
+            "test": 68.5,
+            "validation": 73.0,
+            "multiplier": 10.0,
+            "C": 1000.0,
+            "at_edge": false
+          },
+          {
+            "test": 75.5,
+            "validation": 62.0,
+            "multiplier": 10.0,
+            "C": 1000.0,
+            "at_edge": false
+          },
+          {
+            "test": 82.0,
+            "validation": 77.0,
+            "multiplier": 10.0,
+            "C": 0.01,
+            "at_edge": true
+          },
+          {
+            "test": 82.0,
+            "validation": 67.0,
+            "multiplier": 0.1,
+            "C": 10000.0,
+            "at_edge": false
+          }
+        ],
+        "logistic": [
+          {
+            "test": 78.5,
+            "validation": 76.0,
+            "parameter": 100000.0,
+            "at_edge": true
+          },
+          {
+            "test": 77.5,
+            "validation": 80.0,
+            "parameter": 10000.0,
+            "at_edge": false
+          },
+          {
+            "test": 62.0,
+            "validation": 82.0,
+            "parameter": 1.0,
+            "at_edge": false
+          },
+          {
+            "test": 85.0,
+            "validation": 80.0,
+            "parameter": 1000.0,
+            "at_edge": false
+          },
+          {
+            "test": 79.5,
+            "validation": 56.00000000000001,
+            "parameter": 0.001,
+            "at_edge": false
+          },
+          {
+            "test": 75.0,
+            "validation": 59.0,
+            "parameter": 100000.0,
+            "at_edge": true
+          },
+          {
+            "test": 67.5,
+            "validation": 71.0,
+            "parameter": 100.0,
+            "at_edge": false
+          },
+          {
+            "test": 75.0,
+            "validation": 55.00000000000001,
+            "parameter": 100.0,
+            "at_edge": false
+          },
+          {
+            "test": 78.0,
+            "validation": 81.0,
+            "parameter": 100.0,
+            "at_edge": false
+          },
+          {
+            "test": 82.0,
+            "validation": 67.0,
+            "parameter": 1.0,
+            "at_edge": false
+          }
+        ],
+        "knn": [
+          {
+            "test": 84.5,
+            "validation": 74.0,
+            "parameter": 1,
+            "at_edge": false
+          },
+          {
+            "test": 74.0,
+            "validation": 76.0,
+            "parameter": 7,
+            "at_edge": false
+          },
+          {
+            "test": 59.0,
+            "validation": 75.0,
+            "parameter": 1,
+            "at_edge": false
+          },
+          {
+            "test": 85.0,
+            "validation": 74.0,
+            "parameter": 3,
+            "at_edge": false
+          },
+          {
+            "test": 90.5,
+            "validation": 50.0,
+            "parameter": 3,
+            "at_edge": false
+          },
+          {
+            "test": 73.0,
+            "validation": 59.0,
+            "parameter": 5,
+            "at_edge": false
+          },
+          {
+            "test": 67.5,
+            "validation": 71.0,
+            "parameter": 1,
+            "at_edge": false
+          },
+          {
+            "test": 82.5,
+            "validation": 60.0,
+            "parameter": 1,
+            "at_edge": false
+          },
+          {
+            "test": 78.0,
+            "validation": 78.0,
+            "parameter": 1,
+            "at_edge": false
+          },
+          {
+            "test": 81.0,
+            "validation": 63.0,
+            "parameter": 1,
+            "at_edge": false
+          }
+        ]
+      },
+      "summary": {
+        "product": {
+          "mean": 77.4,
+          "std": 8.974655672751153,
+          "values": [
+            89.0,
+            81.5,
+            62.5,
+            83.5,
+            82.0,
+            72.5,
+            62.0,
+            80.5,
+            78.5,
+            82.0
+          ],
+          "chosen_at_an_edge_of_the_grid": 3
+        },
+        "chain": {
+          "mean": 79.2,
+          "std": 10.119288512538814,
+          "values": [
+            90.0,
+            83.5,
+            63.0,
+            87.0,
+            92.5,
+            67.5,
+            67.5,
+            78.0,
+            81.0,
+            82.0
+          ],
+          "chosen_at_an_edge_of_the_grid": 5
+        },
+        "rbf": {
+          "mean": 77.3,
+          "std": 9.049861877399014,
+          "values": [
+            89.0,
+            81.5,
+            62.5,
+            83.5,
+            82.0,
+            72.5,
+            62.0,
+            76.0,
+            82.0,
+            82.0
+          ],
+          "chosen_at_an_edge_of_the_grid": 3
+        },
+        "rbf_pairs": {
+          "mean": 79.2,
+          "std": 10.163114133418404,
+          "values": [
+            90.0,
+            83.5,
+            63.0,
+            87.0,
+            93.0,
+            67.5,
+            68.5,
+            75.5,
+            82.0,
+            82.0
+          ],
+          "chosen_at_an_edge_of_the_grid": 3
+        },
+        "logistic": {
+          "mean": 76.0,
+          "std": 6.765927710061479,
+          "values": [
+            78.5,
+            77.5,
+            62.0,
+            85.0,
+            79.5,
+            75.0,
+            67.5,
+            75.0,
+            78.0,
+            82.0
+          ],
+          "chosen_at_an_edge_of_the_grid": 2
+        },
+        "knn": {
+          "mean": 77.5,
+          "std": 9.348202441586771,
+          "values": [
+            84.5,
+            74.0,
+            59.0,
+            85.0,
+            90.5,
+            73.0,
+            67.5,
+            82.5,
+            78.0,
+            81.0
+          ],
+          "chosen_at_an_edge_of_the_grid": 0
+        }
+      },
+      "differences": {
+        "product_minus_rbf": {
+          "mean": 0.1,
+          "ci95": 1.3572942976789228,
+          "count": 10
+        },
+        "chain_minus_rbf": {
+          "mean": 1.9,
+          "ci95": 2.9388702079679874,
+          "count": 10
+        },
+        "chain_minus_rbf_pairs": {
+          "mean": 0.0,
+          "ci95": 0.6952019510600531,
+          "count": 10
+        },
+        "product_minus_logistic": {
+          "mean": 1.4,
+          "ci95": 3.220430539411942,
+          "count": 10
+        },
+        "chain_minus_logistic": {
+          "mean": 3.2,
+          "ci95": 4.226058335128053,
+          "count": 10
+        },
+        "product_minus_knn": {
+          "mean": -0.1,
+          "ci95": 3.362938389939709,
+          "count": 10
+        }
+      },
+      "other_searches": {
+        "narrow": {
+          "runs": {
+            "product": [
+              {
+                "test": 89.0,
+                "validation": 91.0,
+                "multiplier": 0.1,
+                "C": 1000.0,
+                "at_edge": true
+              },
+              {
+                "test": 86.0,
+                "validation": 80.0,
+                "multiplier": 1.0,
+                "C": 1000.0,
+                "at_edge": true
+              },
+              {
+                "test": 63.5,
+                "validation": 83.0,
+                "multiplier": 1.0,
+                "C": 10.0,
+                "at_edge": false
+              },
+              {
+                "test": 84.5,
+                "validation": 79.0,
+                "multiplier": 0.1,
+                "C": 1000.0,
+                "at_edge": true
+              },
+              {
+                "test": 82.0,
+                "validation": 59.0,
+                "multiplier": 0.01,
+                "C": 10.0,
+                "at_edge": true
+              },
+              {
+                "test": 67.0,
+                "validation": 68.0,
+                "multiplier": 0.03,
+                "C": 1.0,
+                "at_edge": false
+              },
+              {
+                "test": 62.0,
+                "validation": 72.0,
+                "multiplier": 0.3,
+                "C": 0.1,
+                "at_edge": true
+              },
+              {
+                "test": 80.5,
+                "validation": 63.0,
+                "multiplier": 3.0,
+                "C": 10.0,
+                "at_edge": false
+              },
+              {
+                "test": 82.0,
+                "validation": 79.0,
+                "multiplier": 10.0,
+                "C": 10.0,
+                "at_edge": true
+              },
+              {
+                "test": 82.0,
+                "validation": 67.0,
+                "multiplier": 0.3,
+                "C": 10.0,
+                "at_edge": false
+              }
+            ],
+            "chain": [
+              {
+                "test": 90.0,
+                "validation": 87.0,
+                "multiplier": 0.1,
+                "C": 1000.0,
+                "at_edge": true
+              },
+              {
+                "test": 83.5,
+                "validation": 83.0,
+                "multiplier": 0.3,
+                "C": 100.0,
+                "at_edge": false
+              },
+              {
+                "test": 63.0,
+                "validation": 85.0,
+                "multiplier": 0.01,
+                "C": 1000.0,
+                "at_edge": true
+              },
+              {
+                "test": 89.5,
+                "validation": 76.0,
+                "multiplier": 3.0,
+                "C": 10.0,
+                "at_edge": false
+              },
+              {
+                "test": 93.0,
+                "validation": 51.0,
+                "multiplier": 0.1,
+                "C": 100.0,
+                "at_edge": false
+              },
+              {
+                "test": 64.5,
+                "validation": 67.0,
+                "multiplier": 0.01,
+                "C": 1.0,
+                "at_edge": true
+              },
+              {
+                "test": 67.5,
+                "validation": 73.0,
+                "multiplier": 10.0,
+                "C": 10.0,
+                "at_edge": true
+              },
+              {
+                "test": 80.5,
+                "validation": 62.0,
+                "multiplier": 3.0,
+                "C": 10.0,
+                "at_edge": false
+              },
+              {
+                "test": 81.0,
+                "validation": 76.0,
+                "multiplier": 10.0,
+                "C": 0.1,
+                "at_edge": true
+              },
+              {
+                "test": 82.0,
+                "validation": 67.0,
+                "multiplier": 0.1,
+                "C": 1000.0,
+                "at_edge": true
+              }
+            ],
+            "rbf": [
+              {
+                "test": 89.0,
+                "validation": 91.0,
+                "multiplier": 0.1,
+                "C": 1000.0,
+                "at_edge": true
+              },
+              {
+                "test": 86.0,
+                "validation": 80.0,
+                "multiplier": 1.0,
+                "C": 1000.0,
+                "at_edge": true
+              },
+              {
+                "test": 63.5,
+                "validation": 83.0,
+                "multiplier": 1.0,
+                "C": 10.0,
+                "at_edge": false
+              },
+              {
+                "test": 84.5,
+                "validation": 79.0,
+                "multiplier": 0.1,
+                "C": 1000.0,
+                "at_edge": true
+              },
+              {
+                "test": 82.0,
+                "validation": 59.0,
+                "multiplier": 0.01,
+                "C": 10.0,
+                "at_edge": true
+              },
+              {
+                "test": 67.0,
+                "validation": 68.0,
+                "multiplier": 0.03,
+                "C": 1.0,
+                "at_edge": false
+              },
+              {
+                "test": 62.0,
+                "validation": 72.0,
+                "multiplier": 0.3,
+                "C": 0.1,
+                "at_edge": true
+              },
+              {
+                "test": 80.5,
+                "validation": 62.0,
+                "multiplier": 3.0,
+                "C": 10.0,
+                "at_edge": false
+              },
+              {
+                "test": 82.0,
+                "validation": 80.0,
+                "multiplier": 10.0,
+                "C": 10.0,
+                "at_edge": true
+              },
+              {
+                "test": 82.0,
+                "validation": 67.0,
+                "multiplier": 0.3,
+                "C": 10.0,
+                "at_edge": false
+              }
+            ],
+            "rbf_pairs": [
+              {
+                "test": 90.0,
+                "validation": 87.0,
+                "multiplier": 0.1,
+                "C": 1000.0,
+                "at_edge": true
+              },
+              {
+                "test": 83.5,
+                "validation": 83.0,
+                "multiplier": 0.3,
+                "C": 100.0,
+                "at_edge": false
+              },
+              {
+                "test": 63.0,
+                "validation": 85.0,
+                "multiplier": 0.01,
+                "C": 1000.0,
+                "at_edge": true
+              },
+              {
+                "test": 89.5,
+                "validation": 76.0,
+                "multiplier": 3.0,
+                "C": 10.0,
+                "at_edge": false
+              },
+              {
+                "test": 93.0,
+                "validation": 52.0,
+                "multiplier": 0.1,
+                "C": 100.0,
+                "at_edge": false
+              },
+              {
+                "test": 64.5,
+                "validation": 67.0,
+                "multiplier": 0.01,
+                "C": 1.0,
+                "at_edge": true
+              },
+              {
+                "test": 68.5,
+                "validation": 73.0,
+                "multiplier": 10.0,
+                "C": 10.0,
+                "at_edge": true
+              },
+              {
+                "test": 80.5,
+                "validation": 62.0,
+                "multiplier": 3.0,
+                "C": 10.0,
+                "at_edge": false
+              },
+              {
+                "test": 81.0,
+                "validation": 77.0,
+                "multiplier": 10.0,
+                "C": 0.1,
+                "at_edge": true
+              },
+              {
+                "test": 82.0,
+                "validation": 67.0,
+                "multiplier": 0.1,
+                "C": 1000.0,
+                "at_edge": true
+              }
+            ],
+            "logistic": [
+              {
+                "test": 76.0,
+                "validation": 74.0,
+                "parameter": 10.0,
+                "at_edge": false
+              },
+              {
+                "test": 77.5,
+                "validation": 79.0,
+                "parameter": 10.0,
+                "at_edge": false
+              },
+              {
+                "test": 62.0,
+                "validation": 82.0,
+                "parameter": 1.0,
+                "at_edge": false
+              },
+              {
+                "test": 85.0,
+                "validation": 80.0,
+                "parameter": 1000.0,
+                "at_edge": true
+              },
+              {
+                "test": 93.5,
+                "validation": 53.0,
+                "parameter": 1000.0,
+                "at_edge": true
+              },
+              {
+                "test": 73.5,
+                "validation": 57.99999999999999,
+                "parameter": 1.0,
+                "at_edge": false
+              },
+              {
+                "test": 63.0,
+                "validation": 71.0,
+                "parameter": 1.0,
+                "at_edge": false
+              },
+              {
+                "test": 77.0,
+                "validation": 55.00000000000001,
+                "parameter": 10.0,
+                "at_edge": false
+              },
+              {
+                "test": 78.0,
+                "validation": 81.0,
+                "parameter": 100.0,
+                "at_edge": false
+              },
+              {
+                "test": 82.0,
+                "validation": 67.0,
+                "parameter": 1.0,
+                "at_edge": false
+              }
+            ],
+            "knn": [
+              {
+                "test": 84.5,
+                "validation": 74.0,
+                "parameter": 1,
+                "at_edge": false
+              },
+              {
+                "test": 74.0,
+                "validation": 76.0,
+                "parameter": 7,
+                "at_edge": false
+              },
+              {
+                "test": 59.0,
+                "validation": 75.0,
+                "parameter": 1,
+                "at_edge": false
+              },
+              {
+                "test": 85.0,
+                "validation": 74.0,
+                "parameter": 3,
+                "at_edge": false
+              },
+              {
+                "test": 90.5,
+                "validation": 50.0,
+                "parameter": 3,
+                "at_edge": false
+              },
+              {
+                "test": 73.0,
+                "validation": 59.0,
+                "parameter": 3,
+                "at_edge": false
+              },
+              {
+                "test": 67.5,
+                "validation": 71.0,
+                "parameter": 1,
+                "at_edge": false
+              },
+              {
+                "test": 82.5,
+                "validation": 60.0,
+                "parameter": 1,
+                "at_edge": false
+              },
+              {
+                "test": 78.0,
+                "validation": 78.0,
+                "parameter": 1,
+                "at_edge": false
+              },
+              {
+                "test": 81.0,
+                "validation": 63.0,
+                "parameter": 1,
+                "at_edge": false
+              }
+            ]
+          },
+          "summary": {
+            "product": {
+              "mean": 77.85,
+              "std": 9.82358273634308,
+              "values": [
+                89.0,
+                86.0,
+                63.5,
+                84.5,
+                82.0,
+                67.0,
+                62.0,
+                80.5,
+                82.0,
+                82.0
+              ],
+              "chosen_at_an_edge_of_the_grid": 6
+            },
+            "chain": {
+              "mean": 79.45,
+              "std": 10.848579016012497,
+              "values": [
+                90.0,
+                83.5,
+                63.0,
+                89.5,
+                93.0,
+                64.5,
+                67.5,
+                80.5,
+                81.0,
+                82.0
+              ],
+              "chosen_at_an_edge_of_the_grid": 6
+            },
+            "rbf": {
+              "mean": 77.85,
+              "std": 9.82358273634308,
+              "values": [
+                89.0,
+                86.0,
+                63.5,
+                84.5,
+                82.0,
+                67.0,
+                62.0,
+                80.5,
+                82.0,
+                82.0
+              ],
+              "chosen_at_an_edge_of_the_grid": 6
+            },
+            "rbf_pairs": {
+              "mean": 79.55,
+              "std": 10.730149631347697,
+              "values": [
+                90.0,
+                83.5,
+                63.0,
+                89.5,
+                93.0,
+                64.5,
+                68.5,
+                80.5,
+                81.0,
+                82.0
+              ],
+              "chosen_at_an_edge_of_the_grid": 6
+            },
+            "logistic": {
+              "mean": 76.75,
+              "std": 9.405229042045352,
+              "values": [
+                76.0,
+                77.5,
+                62.0,
+                85.0,
+                93.5,
+                73.5,
+                63.0,
+                77.0,
+                78.0,
+                82.0
+              ],
+              "chosen_at_an_edge_of_the_grid": 2
+            },
+            "knn": {
+              "mean": 77.5,
+              "std": 9.348202441586771,
+              "values": [
+                84.5,
+                74.0,
+                59.0,
+                85.0,
+                90.5,
+                73.0,
+                67.5,
+                82.5,
+                78.0,
+                81.0
+              ],
+              "chosen_at_an_edge_of_the_grid": 0
+            }
+          },
+          "differences": {
+            "product_minus_rbf": {
+              "mean": 0.0,
+              "ci95": 0.0,
+              "count": 10
+            },
+            "chain_minus_rbf": {
+              "mean": 1.6,
+              "ci95": 3.066685727892848,
+              "count": 10
+            },
+            "chain_minus_rbf_pairs": {
+              "mean": -0.1,
+              "ci95": 0.22621571627982048,
+              "count": 10
+            },
+            "product_minus_logistic": {
+              "mean": 1.1,
+              "ci95": 4.975603123366991,
+              "count": 10
+            },
+            "chain_minus_logistic": {
+              "mean": 2.7,
+              "ci95": 4.1513991073295395,
+              "count": 10
+            },
+            "product_minus_knn": {
+              "mean": 0.35,
+              "ci95": 4.41635937156269,
+              "count": 10
+            }
+          }
+        }
+      }
+    }
+  },
+  "seconds": 91.21566462516785
+}

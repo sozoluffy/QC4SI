@@ -1,0 +1,115 @@
+{
+  "paper": [
+    "Liu, Kolden, Krovi, Loureiro, Trivisa, Childs (2021). Efficient quantum algorithm for dissipative nonlinear differential equations. PNAS 118 (35), e2026805118."
+  ],
+  "what_is_simulated": "Classical only: the forced viscous Burgers equation on 16 grid points is lifted to the truncated Carleman linear system (orders 1 to 4, up to 69,904 variables) and that linear ODE is integrated with a classical Runge-Kutta method, then compared with direct integration of the nonlinear ODE. No quantum circuit or quantum linear-system solver is simulated; the test is whether the linear system that such a solver would receive has the right solution.",
+  "metrics": {
+    "self_checks": {
+      "advection_consistency_relative_error_n64": 0.005231749418747067,
+      "advection_energy_rate": 1.8150392617153114e-17,
+      "carleman_block_identity_max_error": 2.842170943040401e-14,
+      "order1_vs_closed_form_linear_solution_max_error": 3.682609772681644e-13
+    },
+    "grid_points": 16,
+    "orders": [
+      1,
+      2,
+      3,
+      4
+    ],
+    "final_time": 3.0,
+    "definition_of_R": "R = (||u_in|| ||F2|| + ||F0|| / ||u_in||) / |Re(lambda_1)| with Euclidean norms of the grid vectors, the spectral norm of the symmetrized n x n^2 matrix F2, max over time of ||F0(t)||, and lambda_1 the eigenvalue of F1 closest to zero",
+    "error_definition": "max over sampled times of ||u_Carleman(t) - u(t)||_2 divided by max_t ||u(t)||_2",
+    "carleman_dimension_by_order": [
+      16,
+      272,
+      4368,
+      69904
+    ],
+    "qubits_to_hold_carleman_vector_by_order": [
+      4,
+      9,
+      13,
+      17
+    ],
+    "carleman_nonzeros_by_order": [
+      46,
+      1848,
+      43554,
+      916748
+    ],
+    "weak": {
+      "U0": 0.005,
+      "viscosity": 0.05,
+      "reynolds_number_U0_L_over_nu": 0.09999999999999999,
+      "R": 0.8627455231503951,
+      "R_nonlinear_term": 0.18637021252673244,
+      "R_forcing_term": 0.6763753106236626,
+      "lambda_1": -0.4920774191352397,
+      "norm_F2": 6.291156218586757,
+      "norm_u_in": 0.014577379737113254,
+      "max_relative_error_by_order": [
+        0.0009210575271539113,
+        2.231021582112747e-06,
+        5.9627518483529706e-09,
+        1.593627051263835e-11
+      ],
+      "relative_error_at_final_time_by_order": [
+        1.5625709072919002e-06,
+        2.240656375686927e-08,
+        7.150230296278507e-11,
+        1.929489047726801e-13
+      ],
+      "mean_error_ratio_per_order": 0.002586425533416852
+    },
+    "paper": {
+      "U0": 1.0,
+      "viscosity": 0.05,
+      "reynolds_number_U0_L_over_nu": 20.0,
+      "R": 37.95041781597015,
+      "R_nonlinear_term": 37.274042505346486,
+      "R_forcing_term": 0.6763753106236626,
+      "lambda_1": -0.4920774191352397,
+      "norm_F2": 6.291156218586757,
+      "norm_u_in": 2.9154759474226504,
+      "max_relative_error_by_order": [
+        0.1736823911661588,
+        0.08187912277353886,
+        0.042375954673389185,
+        0.022814945393169975
+      ],
+      "relative_error_at_final_time_by_order": [
+        0.0007105631937827715,
+        0.0006816646203329201,
+        0.0005717724000666517,
+        0.00022190182246268025
+      ],
+      "mean_error_ratio_per_order": 0.5083403083264872
+    },
+    "low_viscosity": {
+      "U0": 1.0,
+      "viscosity": 0.01,
+      "reynolds_number_U0_L_over_nu": 100.0,
+      "R": 189.75208907985314,
+      "R_nonlinear_term": 186.37021252673478,
+      "R_forcing_term": 3.3818765531183557,
+      "lambda_1": -0.09841548382704671,
+      "norm_F2": 6.291156218586757,
+      "norm_u_in": 2.9154759474226504,
+      "max_relative_error_by_order": [
+        0.4904993476100459,
+        0.9360353041509212,
+        2.1615338695748,
+        6.012635368797565
+      ],
+      "relative_error_at_final_time_by_order": [
+        0.23403441616305268,
+        0.4093195297175454,
+        1.675418139797288,
+        4.166350714623243
+      ],
+      "mean_error_ratio_per_order": 2.305731915586973
+    }
+  },
+  "runtime_seconds": 14.85
+}

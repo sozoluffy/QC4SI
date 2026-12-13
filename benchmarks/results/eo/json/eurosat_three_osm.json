@@ -1,0 +1,662 @@
+{
+  "protocol": {
+    "source": "OpenStreetMap land-use polygons from the Overpass API, rasterized on the 10 m grid of the scene; ESA WorldCover 2021 for rest",
+    "openstreetmap_data_as_of": "2026-11-22T17:11:06Z",
+    "licence": "(c) OpenStreetMap contributors, Open Database License",
+    "industrial": "industrial, commercial, or retail land use on at least 60% of the patch",
+    "residential": "residential land use on at least 60% of the patch",
+    "rest": "WorldCover built-up on at most 10% of the patch, and neither land-use class",
+    "thresholds": "the ones of the WorldCover rule in run.py; fixed before any model was scored",
+    "reference_patches": {
+      "Industrial": 85,
+      "Residential": 1152,
+      "Rest": 916
+    },
+    "not_scored": 1816,
+    "left_out_because_the_references_disagree": 37,
+    "scene_cover_percent": {
+      "industrial": 2.520155906677246,
+      "commercial": 4.3239593505859375,
+      "retail": 1.18408203125,
+      "residential": 37.769317626953125
+    },
+    "predictions": "as saved by run.py; models trained more than once are scored on every training run and averaged",
+    "industrial_only_check": {
+      "rule": "industrial land use alone on at least 60% of the patch",
+      "reference_patches": {
+        "Industrial": 32,
+        "Residential": 1152,
+        "Rest": 916
+      }
+    },
+    "caveats": "A volunteer map with its own dating and completeness; a land-use polygon includes streets, yards, and trees; patches overlap by half, so neighbouring patches are not independent."
+  },
+  "classes": [
+    "Industrial",
+    "Residential",
+    "Rest"
+  ],
+  "methods": {
+    "logistic": {
+      "label": "Logistic regression on backbone features",
+      "family": "classical",
+      "recall": [
+        91.76470588235294,
+        92.27430555555556,
+        91.8122270742358
+      ],
+      "balanced_agreement": 91.95041283738142,
+      "agreement": 92.05759405480724,
+      "industrial_patches_called": {
+        "Industrial": 91.76470588235294,
+        "Residential": 4.705882352941177,
+        "Rest": 3.5294117647058822
+      },
+      "residential_patches_called": {
+        "Industrial": 1.9097222222222223,
+        "Residential": 92.27430555555556,
+        "Rest": 5.815972222222222
+      },
+      "balanced_agreement_std": 0.0,
+      "training_runs": 1,
+      "industrial_only": {
+        "industrial_recall": 90.625,
+        "balanced_agreement": 91.57051087659711
+      }
+    },
+    "quantum_transfer": {
+      "label": "Quantum transfer learning (8 qubits)",
+      "family": "gate",
+      "recall": [
+        92.94117647058823,
+        82.03125,
+        87.33624454148472
+      ],
+      "balanced_agreement": 87.43622367069099,
+      "agreement": 84.7189967487227,
+      "industrial_patches_called": {
+        "Industrial": 92.94117647058823,
+        "Residential": 3.5294117647058822,
+        "Rest": 3.5294117647058822
+      },
+      "residential_patches_called": {
+        "Industrial": 4.861111111111112,
+        "Residential": 82.03125,
+        "Rest": 13.10763888888889
+      },
+      "balanced_agreement_std": 0.0,
+      "training_runs": 1,
+      "industrial_only": {
+        "industrial_recall": 93.75,
+        "balanced_agreement": 87.70583151382823
+      }
+    },
+    "transfer_control": {
+      "label": "Transfer learning, classical bottleneck of 8",
+      "family": "classical",
+      "recall": [
+        96.47058823529412,
+        92.53472222222221,
+        91.8122270742358
+      ],
+      "balanced_agreement": 93.60584584391738,
+      "agreement": 92.38272178355783,
+      "industrial_patches_called": {
+        "Industrial": 96.47058823529412,
+        "Residential": 1.1764705882352942,
+        "Rest": 2.3529411764705883
+      },
+      "residential_patches_called": {
+        "Industrial": 3.038194444444444,
+        "Residential": 92.53472222222221,
+        "Rest": 4.427083333333334
+      },
+      "balanced_agreement_std": 0.0,
+      "training_runs": 1,
+      "industrial_only": {
+        "industrial_recall": 100.0,
+        "balanced_agreement": 94.78231643215268
+      }
+    },
+    "readout_circuit": {
+      "label": "Readout-qubit circuit on 16 bits (17 qubits)",
+      "family": "gate",
+      "recall": [
+        57.647058823529406,
+        35.50347222222222,
+        71.83406113537117
+      ],
+      "balanced_agreement": 54.99486406037426,
+      "agreement": 51.83464932652113,
+      "industrial_patches_called": {
+        "Industrial": 57.647058823529406,
+        "Residential": 29.411764705882355,
+        "Rest": 12.941176470588237
+      },
+      "residential_patches_called": {
+        "Industrial": 30.29513888888889,
+        "Residential": 35.50347222222222,
+        "Rest": 34.20138888888889
+      },
+      "balanced_agreement_std": 0.0,
+      "training_runs": 1,
+      "industrial_only": {
+        "industrial_recall": 65.625,
+        "balanced_agreement": 57.65417778586447
+      }
+    },
+    "quanvolution": {
+      "label": "Quanvolution: random 4-qubit filters + CNN",
+      "family": "gate",
+      "recall": [
+        98.82352941176471,
+        82.03125,
+        93.01310043668121
+      ],
+      "balanced_agreement": 91.28929328281531,
+      "agreement": 87.3664653971203,
+      "industrial_patches_called": {
+        "Industrial": 98.82352941176471,
+        "Residential": 0.0,
+        "Rest": 1.1764705882352942
+      },
+      "residential_patches_called": {
+        "Industrial": 17.62152777777778,
+        "Residential": 82.03125,
+        "Rest": 0.3472222222222222
+      },
+      "balanced_agreement_std": 0.0,
+      "training_runs": 1,
+      "industrial_only": {
+        "industrial_recall": 96.875,
+        "balanced_agreement": 90.63978347889373
+      }
+    },
+    "random_filter_control": {
+      "label": "Random classical filters + CNN",
+      "family": "classical",
+      "recall": [
+        95.29411764705881,
+        75.78125,
+        88.53711790393012
+      ],
+      "balanced_agreement": 86.53749518366298,
+      "agreement": 81.97863446353925,
+      "industrial_patches_called": {
+        "Industrial": 95.29411764705881,
+        "Residential": 3.5294117647058822,
+        "Rest": 1.1764705882352942
+      },
+      "residential_patches_called": {
+        "Industrial": 23.177083333333336,
+        "Residential": 75.78125,
+        "Rest": 1.0416666666666665
+      },
+      "balanced_agreement_std": 0.0,
+      "training_runs": 1,
+      "industrial_only": {
+        "industrial_recall": 96.875,
+        "balanced_agreement": 87.06445596797671
+      }
+    },
+    "quantum_kernel_product": {
+      "label": "Quantum kernel SVM, no entanglement",
+      "family": "gate",
+      "recall": [
+        94.11764705882352,
+        77.17013888888889,
+        87.882096069869
+      ],
+      "balanced_agreement": 86.38996067252712,
+      "agreement": 82.3966558290757,
+      "industrial_patches_called": {
+        "Industrial": 94.11764705882352,
+        "Residential": 1.1764705882352942,
+        "Rest": 4.705882352941177
+      },
+      "residential_patches_called": {
+        "Industrial": 13.020833333333334,
+        "Residential": 77.17013888888889,
+        "Rest": 9.809027777777777
+      },
+      "balanced_agreement_std": 0.0,
+      "training_runs": 1,
+      "industrial_only": {
+        "industrial_recall": 96.875,
+        "balanced_agreement": 87.30907831958596
+      }
+    },
+    "quantum_kernel_zz": {
+      "label": "Quantum kernel SVM, ZZ feature map",
+      "family": "gate",
+      "recall": [
+        96.47058823529412,
+        70.13888888888889,
+        89.08296943231441
+      ],
+      "balanced_agreement": 85.23081551883247,
+      "agreement": 79.23827217835579,
+      "industrial_patches_called": {
+        "Industrial": 96.47058823529412,
+        "Residential": 2.3529411764705883,
+        "Rest": 1.1764705882352942
+      },
+      "residential_patches_called": {
+        "Industrial": 18.055555555555554,
+        "Residential": 70.13888888888889,
+        "Rest": 11.805555555555555
+      },
+      "balanced_agreement_std": 0.0,
+      "training_runs": 1,
+      "industrial_only": {
+        "industrial_recall": 100.0,
+        "balanced_agreement": 86.40728610706776
+      }
+    },
+    "svm_reduced": {
+      "label": "SVM (RBF), 8 PCA features",
+      "family": "classical",
+      "recall": [
+        96.47058823529412,
+        77.77777777777779,
+        91.70305676855895
+      ],
+      "balanced_agreement": 88.65047426054362,
+      "agreement": 84.44031583836508,
+      "industrial_patches_called": {
+        "Industrial": 96.47058823529412,
+        "Residential": 1.1764705882352942,
+        "Rest": 2.3529411764705883
+      },
+      "residential_patches_called": {
+        "Industrial": 13.194444444444445,
+        "Residential": 77.77777777777779,
+        "Rest": 9.027777777777777
+      },
+      "balanced_agreement_std": 0.0,
+      "training_runs": 1,
+      "industrial_only": {
+        "industrial_recall": 100.0,
+        "balanced_agreement": 89.82694484877891
+      }
+    },
+    "quantum_extreme_learning": {
+      "label": "Quantum extreme learning",
+      "family": "gate",
+      "recall": [
+        96.47058823529412,
+        82.20486111111111,
+        93.44978165938865
+      ],
+      "balanced_agreement": 90.70841033526462,
+      "agreement": 87.55225267069206,
+      "industrial_patches_called": {
+        "Industrial": 96.47058823529412,
+        "Residential": 0.0,
+        "Rest": 3.5294117647058822
+      },
+      "residential_patches_called": {
+        "Industrial": 8.506944444444445,
+        "Residential": 82.20486111111111,
+        "Rest": 9.288194444444445
+      },
+      "balanced_agreement_std": 0.0,
+      "training_runs": 1,
+      "industrial_only": {
+        "industrial_recall": 100.0,
+        "balanced_agreement": 91.88488092349992
+      }
+    },
+    "tt_mlp": {
+      "label": "Tensor-train MLP on backbone features",
+      "family": "inspired",
+      "recall": [
+        85.88235294117646,
+        94.44444444444444,
+        90.28384279475983
+      ],
+      "balanced_agreement": 90.20354672679359,
+      "agreement": 92.33627496516489,
+      "industrial_patches_called": {
+        "Industrial": 85.88235294117646,
+        "Residential": 5.88235294117647,
+        "Rest": 8.235294117647058
+      },
+      "residential_patches_called": {
+        "Industrial": 1.215277777777778,
+        "Residential": 94.44444444444444,
+        "Rest": 4.340277777777778
+      },
+      "balanced_agreement_std": 0.0,
+      "training_runs": 1,
+      "industrial_only": {
+        "industrial_recall": 87.5,
+        "balanced_agreement": 90.74276241306809
+      }
+    },
+    "adaboost_tree_all": {
+      "label": "AdaBoost, depth-3 trees, 512 backbone features",
+      "family": "classical",
+      "recall": [
+        98.82352941176471,
+        88.97569444444444,
+        94.43231441048034
+      ],
+      "balanced_agreement": 94.07717942222983,
+      "agreement": 91.68601950766373,
+      "industrial_patches_called": {
+        "Industrial": 98.82352941176471,
+        "Residential": 1.1764705882352942,
+        "Rest": 0.0
+      },
+      "residential_patches_called": {
+        "Industrial": 5.381944444444445,
+        "Residential": 88.97569444444444,
+        "Rest": 5.642361111111112
+      },
+      "balanced_agreement_std": 0.0,
+      "training_runs": 1,
+      "industrial_only": {
+        "industrial_recall": 96.875,
+        "balanced_agreement": 93.42766961830826
+      }
+    },
+    "gradient_boosting_all": {
+      "label": "Gradient boosting, 512 backbone features",
+      "family": "classical",
+      "recall": [
+        96.47058823529412,
+        78.90625,
+        95.3056768558952
+      ],
+      "balanced_agreement": 90.22750503039644,
+      "agreement": 86.57686948444031,
+      "industrial_patches_called": {
+        "Industrial": 96.47058823529412,
+        "Residential": 1.1764705882352942,
+        "Rest": 2.3529411764705883
+      },
+      "residential_patches_called": {
+        "Industrial": 8.42013888888889,
+        "Residential": 78.90625,
+        "Rest": 12.67361111111111
+      },
+      "balanced_agreement_std": 0.0,
+      "training_runs": 1,
+      "industrial_only": {
+        "industrial_recall": 96.875,
+        "balanced_agreement": 90.36230895196506
+      }
+    },
+    "adaboost_circuit_angles": {
+      "label": "AdaBoost, 4-qubit circuits, 8 PCA features",
+      "family": "gate",
+      "recall": [
+        92.94117647058823,
+        82.03125,
+        88.64628820960698
+      ],
+      "balanced_agreement": 87.87290489339841,
+      "agreement": 85.27635856943799,
+      "industrial_patches_called": {
+        "Industrial": 92.94117647058823,
+        "Residential": 5.88235294117647,
+        "Rest": 1.1764705882352942
+      },
+      "residential_patches_called": {
+        "Industrial": 9.98263888888889,
+        "Residential": 82.03125,
+        "Rest": 7.986111111111111
+      },
+      "balanced_agreement_std": 0.0,
+      "training_runs": 1,
+      "industrial_only": {
+        "industrial_recall": 96.875,
+        "balanced_agreement": 89.18417940320232
+      }
+    },
+    "bagged_circuit_angles": {
+      "label": "Bagging, 4-qubit circuits, 8 PCA features",
+      "family": "gate",
+      "recall": [
+        96.47058823529412,
+        84.46180555555556,
+        95.08733624454149
+      ],
+      "balanced_agreement": 92.00657667846372,
+      "agreement": 89.4565722248026,
+      "industrial_patches_called": {
+        "Industrial": 96.47058823529412,
+        "Residential": 1.1764705882352942,
+        "Rest": 2.3529411764705883
+      },
+      "residential_patches_called": {
+        "Industrial": 8.940972222222223,
+        "Residential": 84.46180555555556,
+        "Rest": 6.597222222222222
+      },
+      "balanced_agreement_std": 0.0,
+      "training_runs": 1,
+      "industrial_only": {
+        "industrial_recall": 100.0,
+        "balanced_agreement": 93.183047266699
+      }
+    },
+    "qboost": {
+      "label": "QBoost (QUBO) on 12 selected backbone features",
+      "family": "annealing",
+      "recall": [
+        96.47058823529412,
+        50.34722222222222,
+        82.20524017467248
+      ],
+      "balanced_agreement": 76.34101687739627,
+      "agreement": 65.72224802601022,
+      "industrial_patches_called": {
+        "Industrial": 96.47058823529412,
+        "Residential": 3.5294117647058822,
+        "Rest": 0.0
+      },
+      "residential_patches_called": {
+        "Industrial": 26.041666666666668,
+        "Residential": 50.34722222222222,
+        "Rest": 23.61111111111111
+      },
+      "balanced_agreement_std": 0.0,
+      "training_runs": 1,
+      "industrial_only": {
+        "industrial_recall": 93.75,
+        "balanced_agreement": 75.43415413229825
+      }
+    },
+    "adaboost_mlp_angles": {
+      "label": "AdaBoost, MLPs of equal parameter count, 8 PCA features",
+      "family": "classical",
+      "recall": [
+        96.47058823529412,
+        80.12152777777779,
+        94.75982532751091
+      ],
+      "balanced_agreement": 90.45064711352761,
+      "agreement": 86.99489084997678,
+      "industrial_patches_called": {
+        "Industrial": 96.47058823529412,
+        "Residential": 0.0,
+        "Rest": 3.5294117647058822
+      },
+      "residential_patches_called": {
+        "Industrial": 11.11111111111111,
+        "Residential": 80.12152777777779,
+        "Rest": 8.76736111111111
+      },
+      "balanced_agreement_std": 0.0,
+      "training_runs": 1,
+      "industrial_only": {
+        "industrial_recall": 100.0,
+        "balanced_agreement": 91.62711770176288
+      }
+    },
+    "adaboost_mlp4_angles": {
+      "label": "AdaBoost, MLPs of equal read-out width, 8 PCA features",
+      "family": "classical",
+      "recall": [
+        98.82352941176471,
+        83.85416666666666,
+        94.21397379912663
+      ],
+      "balanced_agreement": 92.29722329251933,
+      "agreement": 88.85276358569439,
+      "industrial_patches_called": {
+        "Industrial": 98.82352941176471,
+        "Residential": 0.0,
+        "Rest": 1.1764705882352942
+      },
+      "residential_patches_called": {
+        "Industrial": 8.333333333333332,
+        "Residential": 83.85416666666666,
+        "Rest": 7.8125
+      },
+      "balanced_agreement_std": 0.0,
+      "training_runs": 1,
+      "industrial_only": {
+        "industrial_recall": 100.0,
+        "balanced_agreement": 92.68938015526443
+      }
+    },
+    "bagged_mlp_angles": {
+      "label": "Bagging, MLPs of equal parameter count, 8 PCA features",
+      "family": "classical",
+      "recall": [
+        97.6470588235294,
+        82.20486111111111,
+        96.17903930131004
+      ],
+      "balanced_agreement": 92.01031974531686,
+      "agreement": 88.7598699489085,
+      "industrial_patches_called": {
+        "Industrial": 97.6470588235294,
+        "Residential": 0.0,
+        "Rest": 2.3529411764705883
+      },
+      "residential_patches_called": {
+        "Industrial": 9.20138888888889,
+        "Residential": 82.20486111111111,
+        "Rest": 8.59375
+      },
+      "balanced_agreement_std": 0.0,
+      "training_runs": 1,
+      "industrial_only": {
+        "industrial_recall": 100.0,
+        "balanced_agreement": 92.79463347080706
+      }
+    },
+    "bagged_mlp4_angles": {
+      "label": "Bagging, MLPs of equal read-out width, 8 PCA features",
+      "family": "classical",
+      "recall": [
+        97.6470588235294,
+        82.29166666666666,
+        96.2882096069869
+      ],
+      "balanced_agreement": 92.07564503239432,
+      "agreement": 88.85276358569439,
+      "industrial_patches_called": {
+        "Industrial": 97.6470588235294,
+        "Residential": 0.0,
+        "Rest": 2.3529411764705883
+      },
+      "residential_patches_called": {
+        "Industrial": 8.854166666666668,
+        "Residential": 82.29166666666666,
+        "Rest": 8.854166666666668
+      },
+      "balanced_agreement_std": 0.0,
+      "training_runs": 1,
+      "industrial_only": {
+        "industrial_recall": 100.0,
+        "balanced_agreement": 92.85995875788451
+      }
+    },
+    "hybrid_cnn_entangled": {
+      "label": "CNN with a 4-qubit entangling layer",
+      "family": "gate",
+      "recall": [
+        65.49019607843137,
+        92.82407407407408,
+        63.82823871906842
+      ],
+      "balanced_agreement": 74.04750295719128,
+      "agreement": 79.40857717912989,
+      "industrial_patches_called": {
+        "Industrial": 65.49019607843137,
+        "Residential": 32.94117647058824,
+        "Rest": 1.5686274509803921
+      },
+      "residential_patches_called": {
+        "Industrial": 3.153935185185185,
+        "Residential": 92.82407407407408,
+        "Rest": 4.021990740740741
+      },
+      "balanced_agreement_std": 15.710054028273058,
+      "training_runs": 3,
+      "industrial_only": {
+        "industrial_recall": 64.58333333333333,
+        "balanced_agreement": 73.74521537549194
+      }
+    },
+    "hybrid_cnn_product": {
+      "label": "CNN with a 4-qubit layer, no entanglement",
+      "family": "gate",
+      "recall": [
+        97.6470588235294,
+        97.4537037037037,
+        94.0684133915575
+      ],
+      "balanced_agreement": 96.38972530626354,
+      "agreement": 96.02105589100479,
+      "industrial_patches_called": {
+        "Industrial": 97.6470588235294,
+        "Residential": 0.39215686274509803,
+        "Rest": 1.9607843137254903
+      },
+      "residential_patches_called": {
+        "Industrial": 2.0833333333333335,
+        "Residential": 97.4537037037037,
+        "Rest": 0.46296296296296297
+      },
+      "balanced_agreement_std": 0.5561196990322385,
+      "training_runs": 3,
+      "industrial_only": {
+        "industrial_recall": 96.875,
+        "balanced_agreement": 96.13237236508708
+      }
+    },
+    "cnn_control": {
+      "label": "CNN with a classical 4-unit layer",
+      "family": "classical",
+      "recall": [
+        97.6470588235294,
+        95.7175925925926,
+        95.08733624454148
+      ],
+      "balanced_agreement": 96.15066255355448,
+      "agreement": 95.5256231614801,
+      "industrial_patches_called": {
+        "Industrial": 97.6470588235294,
+        "Residential": 0.39215686274509803,
+        "Rest": 1.9607843137254903
+      },
+      "residential_patches_called": {
+        "Industrial": 3.501157407407407,
+        "Residential": 95.7175925925926,
+        "Rest": 0.78125
+      },
+      "balanced_agreement_std": 0.24187625014418807,
+      "training_runs": 3,
+      "industrial_only": {
+        "industrial_recall": 96.875,
+        "balanced_agreement": 95.89330961237802
+      }
+    }
+  }
+}

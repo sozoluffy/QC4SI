@@ -1,0 +1,31 @@
+{
+  "paper": [
+    "Riet et al. 2025, Quantum annealing for linear spectral unmixing: A proof-of-concept"
+  ],
+  "what_is_simulated": "The paper's QUBO formulation, solved by classical simulated annealing and by exhaustive search. Mixtures are artificial, built from mean spectra of four Pavia University classes.",
+  "setup": {
+    "endmembers": [
+      "Meadows",
+      "Asphalt",
+      "Bare soil",
+      "Metal sheets"
+    ],
+    "pixels": 2304,
+    "bits_per_abundance": 4,
+    "qubo_variables": 16,
+    "snr_db": 30.0
+  },
+  "metrics": {
+    "abundance_rmse_simulated_annealing": 0.08521895935912355,
+    "abundance_rmse_exact_qubo_optimum": 0.0848853025385159,
+    "abundance_rmse_fully_constrained_least_squares": 0.030711690231602976,
+    "pixels_where_annealing_reached_the_optimum": 0.9809027777777778,
+    "exact_optimum_rmse_by_bits": {
+      "2": 0.18020229103481838,
+      "3": 0.1410831497457573,
+      "4": 0.0848853025385159
+    },
+    "mean_abundance_sum_simulated_annealing": 1.0
+  },
+  "runtime_seconds": 158.5
+}

@@ -1,0 +1,84 @@
+{
+  "paper": [
+    "Kotsuki, Kawasaki, Ohashi (2024). Quantum data assimilation: a new approach to solving data assimilation on quantum annealers. Nonlinear Processes in Geophysics 31, 237-245."
+  ],
+  "what_is_simulated": "Classical only: the incremental 4D-Var cost of a 40-variable Lorenz-96 model is rewritten as a QUBO over 320 (or 200) bits and minimized with simulated annealing, which stands in for a D-Wave quantum annealer; no quantum hardware or quantum dynamics is simulated. The comparison is with L-BFGS on the same quadratic cost, cycled over 100 windows of a truth run with noisy observations.",
+  "metrics": {
+    "self_checks": {
+      "tangent_linear_vs_finite_difference_max_error": 1.359271917245053e-09,
+      "quadratic_form_relative_error": 0.0,
+      "qubo_energy_vs_cost_relative_error": 3.322232659249151e-16,
+      "tiny_instance_bits": 16,
+      "tiny_instance_annealing_minus_brute_force_energy_max": 6.661338147750939e-16
+    },
+    "setup": {
+      "variables": 40,
+      "forcing": 8.0,
+      "window_hours": 24,
+      "observations_per_window": 160,
+      "observation_error_std": 1.0,
+      "background_error_std": 0.3,
+      "cycles": 100,
+      "spinup_cycles_excluded_from_means": 20,
+      "outer_loops": 1,
+      "annealing": {
+        "solver": "classical simulated annealing (qc4eo.anneal.solve_qubo), standing in for a D-Wave annealer",
+        "num_reads": 8,
+        "num_sweeps": 60
+      }
+    },
+    "quantization": {
+      "increment_step": 0.05,
+      "quantization_floor_rms_per_component": 0.014433756729740645,
+      "note": "rms error of rounding a continuous increment to a grid of this step (step / sqrt(12))"
+    },
+    "climatological_std": 3.6562300629135738,
+    "no_assimilation": {
+      "rmse_mean": 5.076920525401125
+    },
+    "lbfgs": {
+      "analysis_rmse_mean": 0.2275809286956302,
+      "background_rmse_mean": 0.279236470681797,
+      "cost_above_minimum_mean": 5.950795411990839e-15,
+      "cost_reduction_available_mean": 11.904970184605277,
+      "max_abs_difference_from_direct_solve": 4.2199816044363736e-08
+    },
+    "qubo_signed": {
+      "bits_per_variable": 8,
+      "total_bits": 320,
+      "representable_range": [
+        -0.75,
+        0.75
+      ],
+      "analysis_rmse_mean": 0.2302762205184592,
+      "background_rmse_mean": 0.2819185662645897,
+      "analysis_rmse_relative_to_lbfgs": 1.011843223587657,
+      "cost_above_minimum_mean": 0.08482132375293805,
+      "cost_above_minimum_if_exact_solution_is_rounded_to_grid_mean": 0.06885526526438168,
+      "fraction_of_available_cost_reduction_achieved": 0.9929250157063454,
+      "rms_difference_from_exact_increment_mean": 0.016754372405010792,
+      "rms_difference_relative_to_quantization_floor": 1.1607769701763462,
+      "components_outside_range_after_spinup": 1,
+      "components_outside_range_first_cycle": 0
+    },
+    "qubo_offset_binary": {
+      "bits_per_variable": 5,
+      "total_bits": 200,
+      "representable_range": [
+        -0.8,
+        0.75
+      ],
+      "analysis_rmse_mean": 0.2380168558196274,
+      "background_rmse_mean": 0.2870466247582527,
+      "analysis_rmse_relative_to_lbfgs": 1.0458558947966783,
+      "cost_above_minimum_mean": 0.8360237347604059,
+      "cost_above_minimum_if_exact_solution_is_rounded_to_grid_mean": 0.06987175267334811,
+      "fraction_of_available_cost_reduction_achieved": 0.9313376966186713,
+      "rms_difference_from_exact_increment_mean": 0.05240559023572435,
+      "rms_difference_relative_to_quantization_floor": 3.630765795556401,
+      "components_outside_range_after_spinup": 0,
+      "components_outside_range_first_cycle": 0
+    }
+  },
+  "runtime_seconds": 39.91
+}

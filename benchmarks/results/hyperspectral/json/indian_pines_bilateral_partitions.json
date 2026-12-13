@@ -1,0 +1,548 @@
+{
+  "partitions": {
+    "101": {
+      "train_blocks": [
+        3,
+        9,
+        12,
+        14,
+        15,
+        20,
+        28,
+        34,
+        38,
+        39,
+        40,
+        43,
+        44,
+        45,
+        46,
+        49,
+        51,
+        52,
+        54,
+        58,
+        59,
+        60,
+        63,
+        66,
+        72,
+        73,
+        74,
+        81,
+        82,
+        86
+      ],
+      "eligibility_attempts": 45,
+      "runs": [
+        {
+          "seed": 0,
+          "selected_feature": "mean3",
+          "svm": {
+            "svc__C": 1000,
+            "svc__gamma": 0.001
+          },
+          "filter": [
+            3,
+            1.0,
+            1.0
+          ],
+          "baseline": {
+            "overall_accuracy": 66.14173228346456,
+            "average_accuracy": 63.37690447608648,
+            "kappa": 60.71942630101953,
+            "per_class_accuracy": [
+              63.85,
+              37.22,
+              44.83,
+              56.34,
+              92.52,
+              69.85,
+              52.82,
+              60.85,
+              92.13
+            ]
+          },
+          "selected": {
+            "overall_accuracy": 67.60404949381328,
+            "average_accuracy": 65.06661545623186,
+            "kappa": 62.39470920361385,
+            "per_class_accuracy": [
+              66.4,
+              29.26,
+              57.76,
+              57.46,
+              94.29,
+              71.01,
+              56.96,
+              58.31,
+              94.15
+            ]
+          }
+        },
+        {
+          "seed": 1,
+          "selected_feature": "mean3",
+          "svm": {
+            "svc__C": 1000,
+            "svc__gamma": 0.001
+          },
+          "filter": [
+            9,
+            0.5,
+            1.0
+          ],
+          "baseline": {
+            "overall_accuracy": 67.98971557126788,
+            "average_accuracy": 66.64476416921296,
+            "kappa": 62.95987401556733,
+            "per_class_accuracy": [
+              63.13,
+              52.59,
+              52.59,
+              59.72,
+              94.49,
+              69.72,
+              54.54,
+              62.54,
+              90.5
+            ]
+          },
+          "selected": {
+            "overall_accuracy": 71.6856821468745,
+            "average_accuracy": 70.28972899255875,
+            "kappa": 67.19698024700406,
+            "per_class_accuracy": [
+              65.76,
+              53.33,
+              62.93,
+              60.85,
+              99.8,
+              71.91,
+              60.64,
+              61.13,
+              96.26
+            ]
+          }
+        },
+        {
+          "seed": 2,
+          "selected_feature": "mean3",
+          "svm": {
+            "svc__C": 1000,
+            "svc__gamma": 0.001
+          },
+          "filter": [
+            5,
+            1.0,
+            1.0
+          ],
+          "baseline": {
+            "overall_accuracy": 67.41121645508598,
+            "average_accuracy": 65.56656909566256,
+            "kappa": 62.30016749215854,
+            "per_class_accuracy": [
+              65.76,
+              54.44,
+              45.69,
+              58.59,
+              94.29,
+              67.4,
+              50.31,
+              62.54,
+              91.07
+            ]
+          },
+          "selected": {
+            "overall_accuracy": 70.4965450747228,
+            "average_accuracy": 69.11412438823103,
+            "kappa": 65.84049402870852,
+            "per_class_accuracy": [
+              68.4,
+              56.11,
+              58.62,
+              58.87,
+              97.64,
+              71.01,
+              55.09,
+              62.54,
+              93.76
+            ]
+          }
+        }
+      ],
+      "summary": {
+        "baseline_mean": 67.1808881032728,
+        "baseline_std": 0.7718155739280456,
+        "selected_mean": 69.92875890513686,
+        "selected_std": 1.7140044981297846,
+        "paired_delta_mean": 2.747870801864053,
+        "paired_delta_std": 0.9425871156242378
+      }
+    },
+    "102": {
+      "train_blocks": [
+        0,
+        1,
+        2,
+        6,
+        7,
+        14,
+        15,
+        20,
+        22,
+        28,
+        32,
+        34,
+        36,
+        38,
+        42,
+        44,
+        45,
+        47,
+        48,
+        51,
+        60,
+        64,
+        65,
+        71,
+        81,
+        87,
+        90,
+        93,
+        94,
+        98
+      ],
+      "eligibility_attempts": 43,
+      "runs": [
+        {
+          "seed": 0,
+          "selected_feature": "mean3",
+          "svm": {
+            "svc__C": 100,
+            "svc__gamma": "scale"
+          },
+          "filter": [
+            3,
+            4.0,
+            1.0
+          ],
+          "baseline": {
+            "overall_accuracy": 74.56037514654162,
+            "average_accuracy": 72.88714292344507,
+            "kappa": 69.93075913325174,
+            "per_class_accuracy": [
+              69.5,
+              62.4,
+              50.86,
+              86.8,
+              97.62,
+              73.52,
+              69.63,
+              55.77,
+              89.88
+            ]
+          },
+          "selected": {
+            "overall_accuracy": 79.31669737062468,
+            "average_accuracy": 77.04090286952696,
+            "kappa": 75.41456786669283,
+            "per_class_accuracy": [
+              73.13,
+              65.04,
+              62.07,
+              89.74,
+              98.57,
+              77.28,
+              79.06,
+              55.77,
+              92.71
+            ]
+          }
+        },
+        {
+          "seed": 1,
+          "selected_feature": "mean3",
+          "svm": {
+            "svc__C": 1000,
+            "svc__gamma": 0.001
+          },
+          "filter": [
+            5,
+            1.0,
+            1.0
+          ],
+          "baseline": {
+            "overall_accuracy": 71.59604756322224,
+            "average_accuracy": 71.38692034305615,
+            "kappa": 66.6123867691126,
+            "per_class_accuracy": [
+              60.2,
+              62.8,
+              52.59,
+              84.75,
+              94.77,
+              74.96,
+              63.42,
+              58.79,
+              90.18
+            ]
+          },
+          "selected": {
+            "overall_accuracy": 77.0725171663038,
+            "average_accuracy": 75.70674823024369,
+            "kappa": 72.90870132133689,
+            "per_class_accuracy": [
+              69.61,
+              60.37,
+              60.34,
+              89.15,
+              95.01,
+              82.78,
+              72.85,
+              59.34,
+              91.9
+            ]
+          }
+        },
+        {
+          "seed": 2,
+          "selected_feature": "mean3",
+          "svm": {
+            "svc__C": 10000,
+            "svc__gamma": 0.001
+          },
+          "filter": [
+            5,
+            "inf",
+            1.0
+          ],
+          "baseline": {
+            "overall_accuracy": 73.52202311170659,
+            "average_accuracy": 72.90219013047464,
+            "kappa": 68.64479733835788,
+            "per_class_accuracy": [
+              69.05,
+              63.82,
+              61.21,
+              85.92,
+              97.86,
+              68.6,
+              68.5,
+              52.2,
+              88.97
+            ]
+          },
+          "selected": {
+            "overall_accuracy": 76.38586501423548,
+            "average_accuracy": 72.93375368614883,
+            "kappa": 71.88781022092306,
+            "per_class_accuracy": [
+              71.66,
+              63.21,
+              56.03,
+              86.51,
+              94.54,
+              72.36,
+              79.06,
+              44.78,
+              88.26
+            ]
+          }
+        }
+      ],
+      "summary": {
+        "baseline_mean": 73.22614860715682,
+        "baseline_std": 1.22813294533856,
+        "selected_mean": 77.59169318372132,
+        "selected_std": 1.2515596611456739,
+        "paired_delta_mean": 4.365544576564503,
+        "paired_delta_std": 1.1018125227018378
+      }
+    },
+    "103": {
+      "train_blocks": [
+        0,
+        2,
+        6,
+        9,
+        12,
+        14,
+        21,
+        24,
+        29,
+        30,
+        31,
+        35,
+        39,
+        40,
+        43,
+        48,
+        50,
+        51,
+        59,
+        60,
+        62,
+        68,
+        72,
+        73,
+        80,
+        85,
+        88,
+        94,
+        97,
+        98
+      ],
+      "eligibility_attempts": 42,
+      "runs": [
+        {
+          "seed": 0,
+          "selected_feature": "mean3",
+          "svm": {
+            "svc__C": 1000,
+            "svc__gamma": 0.001
+          },
+          "filter": [
+            9,
+            1.0,
+            1.0
+          ],
+          "baseline": {
+            "overall_accuracy": 64.66505246166263,
+            "average_accuracy": 64.46741975644179,
+            "kappa": 58.43868584790401,
+            "per_class_accuracy": [
+              47.92,
+              47.35,
+              76.03,
+              20.23,
+              93.15,
+              69.42,
+              61.22,
+              78.81,
+              86.07
+            ]
+          },
+          "selected": {
+            "overall_accuracy": 65.84342211460856,
+            "average_accuracy": 67.74073651366676,
+            "kappa": 59.71773262738833,
+            "per_class_accuracy": [
+              47.39,
+              39.59,
+              100.0,
+              20.81,
+              97.29,
+              68.84,
+              65.44,
+              86.09,
+              84.21
+            ]
+          }
+        },
+        {
+          "seed": 1,
+          "selected_feature": "spectra",
+          "svm": {
+            "svc__C": 100,
+            "svc__gamma": 0.001
+          },
+          "filter": [
+            7,
+            0.5,
+            1.0
+          ],
+          "baseline": {
+            "overall_accuracy": 63.454398708636,
+            "average_accuracy": 61.72688375589669,
+            "kappa": 57.07420708138409,
+            "per_class_accuracy": [
+              48.6,
+              45.71,
+              76.86,
+              15.03,
+              91.56,
+              68.84,
+              57.0,
+              60.93,
+              91.01
+            ]
+          },
+          "selected": {
+            "overall_accuracy": 70.04035512510089,
+            "average_accuracy": 69.38248712256404,
+            "kappa": 64.61747447942967,
+            "per_class_accuracy": [
+              53.59,
+              44.69,
+              100.0,
+              12.72,
+              99.68,
+              70.43,
+              68.13,
+              79.47,
+              95.72
+            ]
+          }
+        },
+        {
+          "seed": 2,
+          "selected_feature": "spectra",
+          "svm": {
+            "svc__C": 100,
+            "svc__gamma": "scale"
+          },
+          "filter": [
+            5,
+            1.0,
+            1.0
+          ],
+          "baseline": {
+            "overall_accuracy": 62.48587570621469,
+            "average_accuracy": 60.10448390565683,
+            "kappa": 55.82865610864991,
+            "per_class_accuracy": [
+              51.02,
+              46.33,
+              66.12,
+              13.29,
+              90.13,
+              72.17,
+              51.49,
+              58.94,
+              91.45
+            ]
+          },
+          "selected": {
+            "overall_accuracy": 70.92816787732042,
+            "average_accuracy": 68.82653848220035,
+            "kappa": 65.3947068380874,
+            "per_class_accuracy": [
+              56.08,
+              43.27,
+              100.0,
+              9.25,
+              98.89,
+              72.32,
+              69.42,
+              72.85,
+              97.37
+            ]
+          }
+        }
+      ],
+      "summary": {
+        "baseline_mean": 63.535108958837775,
+        "baseline_std": 0.8914738512661191,
+        "selected_mean": 68.93731503900996,
+        "selected_std": 2.2175336061334265,
+        "paired_delta_mean": 5.402206080172182,
+        "paired_delta_std": 3.0813515683286403
+      }
+    }
+  },
+  "protocol": "Three distinct 30/70 block partitions (seeds 101, 102, 103), same nine classes, 100 training pixels/class, three draws. First random partition satisfying at least 100 labeled pixels of each class on each side, using class counts from all labels; no model scores in partition choice. Independently tune models on training-only grouped folds.",
+  "selection": "Among spectra/3x3/5x5/differences and C/gamma grid, then bilateral radius and range on same spatial training folds; scaler/PCA refit per fold. Save selections before evaluating held-out labels.",
+  "limitations": "One scene and overlapping test sets across partitions; label-informed partition eligibility. Smoothing uses target pixels without their labels, confined to each block. Class frequencies and regions vary across splits.",
+  "paper": "https://vision.soe.ucsc.edu/node/77"
+}

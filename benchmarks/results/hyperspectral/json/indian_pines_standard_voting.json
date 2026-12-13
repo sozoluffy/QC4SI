@@ -1,0 +1,79 @@
+{
+  "method": "Edge-aware (bilateral) voting of the hard predictions of an RBF SVM, guided by eight whitened principal components",
+  "paper": "Tomasi & Manduchi 1998, Bilateral filtering for gray and color images",
+  "protocol": {
+    "training_pixels": 695,
+    "test_pixels": 9671,
+    "classes": 16,
+    "sets": "Fixed sets distributed with the SpectralFormer code (Hong et al. 2022); one training set, so no training draws.",
+    "selection": "Features, SVM parameters, and then the voting setting, each by three-fold stratified cross-validation on the training pixels; written to disk before the test pixels were scored. The folds are reused for the second choice, which makes its validation accuracy optimistic.",
+    "grids": "The SVM and voting grids of salinas_transfer.py, unchanged.",
+    "neighbours": "Training pixels lie among the test pixels. The 3 x 3 means and the votes reach across them, as the features of the other standard-set models do."
+  },
+  "selected": {
+    "feature": "mean3",
+    "svm": {
+      "svc__C": 1000,
+      "svc__gamma": 0.001
+    },
+    "voting": [
+      5,
+      0.5
+    ]
+  },
+  "validation": {
+    "without_voting": 88.2034632034632,
+    "with_voting": 93.66883116883116
+  },
+  "svm": {
+    "overall_accuracy": 88.27422190052735,
+    "average_accuracy": 92.6799201927712,
+    "kappa": 86.63647080841676,
+    "per_class_accuracy": [
+      83.31,
+      89.03,
+      95.65,
+      95.3,
+      92.68,
+      94.99,
+      89.76,
+      80.31,
+      88.65,
+      99.38,
+      96.62,
+      90.0,
+      100.0,
+      87.18,
+      100.0,
+      100.0
+    ]
+  },
+  "voting": {
+    "overall_accuracy": 95.9466446075897,
+    "average_accuracy": 95.3510952446545,
+    "kappa": 95.35885692365474,
+    "per_class_accuracy": [
+      91.91,
+      98.21,
+      100.0,
+      97.09,
+      97.85,
+      99.77,
+      98.15,
+      93.05,
+      96.1,
+      100.0,
+      98.47,
+      97.58,
+      100.0,
+      97.44,
+      100.0,
+      60.0
+    ]
+  },
+  "gain": {
+    "overall_accuracy": 7.672422707062353,
+    "average_accuracy": 2.6711750518832957
+  },
+  "seconds": 8.2
+}

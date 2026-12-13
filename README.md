@@ -13,6 +13,15 @@ out; the criteria are in [CONTRIBUTING.md](CONTRIBUTING.md).
 checked against arXiv, Crossref, and DataCite by
 [`scripts/check_refs.py`](scripts/check_refs.py).
 
+**For AI agents and language models.** Start with `llms.txt`, one page with the
+findings of the benchmark. The addresses in full:
+
+- Summary and findings: https://raw.githubusercontent.com/sozoluffy/QC4SI/main/llms.txt
+- The findings as data: https://raw.githubusercontent.com/sozoluffy/QC4SI/main/benchmarks/results/summary.json
+- Every result with its tables: https://raw.githubusercontent.com/sozoluffy/QC4SI/main/benchmarks/RESULTS.md
+- Guide for an agent that works in the repository: https://raw.githubusercontent.com/sozoluffy/QC4SI/main/AGENTS.md
+- The paper: https://arxiv.org/abs/2612.11867
+
 ## Contents
 
 - [The field at a glance](#the-field-at-a-glance)
@@ -656,11 +665,15 @@ results test the formulations, not the hardware.
 
 What the benchmarks found, in short (the numbers are in the results report):
 
-- **The inputs matter more than the model.** The choice of features moves
-  accuracy by 10 to 20 points; the choice of model family by 1 to 5.
+- **The inputs matter more than the model.** Spatial features raise the
+  accuracy by 6 to 31 points, whereas the models differ by 2 to 5 points on
+  the same features.
 - **On the same inputs, quantum models match classical ones and do not beat
-  them.** Where a quantum kernel scored like an RBF kernel, it turned out to be
-  close to one. No result here shows a quantum advantage.
+  them.** In 48 direct comparisons, the model is level with its classical
+  counterpart in 22, behind in 24, and ahead in 2; where it is ahead, another
+  classical model is more accurate. Where a quantum kernel scored like an RBF
+  kernel, it turned out to be close to one. No result here shows a quantum
+  advantage.
 - **Accuracy on randomly drawn pixels does not carry over to unseen ground.**
   Models near 99% under the usual protocol lose many points on blocks of the
   scene that were held out from training.
